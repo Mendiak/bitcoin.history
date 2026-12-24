@@ -1,6 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-currency="usd">
 <head>
+<script>
+(function(){try{var c=localStorage.getItem('bitcoinHistoryCurrency');if(c!=='usd'&&c!=='eur'){var l=(navigator.language||'en-US').toLowerCase().split('-');var lang=l[0],region=l[1]||'';var regions=['es','fr','de','it','pt','nl','be','at','ie','fi','gr','ee','lv','lt','lu','mt','cy','sk','si','hr'];var nonEur=['us','ca','au','nz','gb','mx','ar','cl','co','pe','ve','uy','py','bo','ec','cr','pa','do','gt','hn','ni','sv','pr','br','cu','jp','cn','kr','in','id','ph','th','vn','tr','ru','ua'];var eurLangs=['es','fr','de','it','pt','nl','ca','gl','eu','fi','el','sv','da','no','nb','is','pl','cs','sk','hu','ro','bg','hr','sl','et','lv','lt','mt','ga'];c=regions.indexOf(region)>-1||(eurLangs.indexOf(lang)>-1&&nonEur.indexOf(region)===-1)?'eur':'usd';}document.documentElement.setAttribute('data-currency',c);}catch(e){}})();
+</script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Bitcoin Price Data and Methodology | Bitcoin History</title>
@@ -61,6 +64,11 @@ a:hover{color:var(--fg)}
 .nav a{color:var(--fg);text-decoration:none;opacity:.82}
 .nav a:hover{opacity:1;color:var(--accent)}
 .nav .lang{border:1px solid var(--border);border-radius:999px;padding:3px 11px;font-size:12px;font-family:ui-monospace,"JetBrains Mono",Consolas,monospace;letter-spacing:.08em;text-transform:uppercase}
+.cur-switch{display:inline-flex;align-items:center;gap:2px}
+.cur-btn{font-family:ui-monospace,"JetBrains Mono",Consolas,monospace;font-size:11px;letter-spacing:.08em;padding:3px 9px;border:1px solid var(--border);border-radius:999px;background:transparent;color:var(--muted);cursor:pointer;line-height:1.5}
+.cur-btn:hover{color:var(--fg);border-color:var(--accent)}
+.cur-btn.active{background:var(--accent);border-color:var(--accent);color:#09090b;font-weight:700}
+html[data-currency='usd'] [data-currency-view='eur'],html[data-currency='eur'] [data-currency-view='usd']{display:none !important}
 main{padding:40px 0 72px}
 .crumbs{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 28px;padding:0;font-size:13px;color:var(--muted)}
 .crumbs a{color:var(--muted)}
@@ -162,7 +170,8 @@ details .answer{padding-top:10px;color:var(--muted);font-size:15px}
 @media print{.site-header,.site-footer,.btn-row,.pager,.year-chips{display:none}body{background:#fff;color:#000}}</style>
 </head>
 <body>
-<a class="skip" href="#contenido">Skip to content</a>
+<div class="currency-view" data-currency-view="usd">
+<a class="skip" href="#contenido-usd">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="/"><span class="btc" aria-hidden="true">₿</span>Bitcoin History</a>
@@ -171,11 +180,15 @@ details .answer{padding-top:10px;color:var(--muted);font-size:15px}
       <a href="/halving.html">Halving</a>
       <a href="/en/data.html">Data</a>
       <a href="/en/cycles.html">Cycles</a>
+      <span class="cur-switch" role="group" aria-label="Currency and format">
+        <button type="button" class="cur-btn active" data-currency-set="usd" aria-pressed="true" title="US dollars, American format">USD</button>
+        <button type="button" class="cur-btn" data-currency-set="eur" aria-pressed="false" title="Euros, European format">EUR</button>
+      </span>
       <a class="lang" href="/datos.html" hreflang="es">ES</a>
     </nav>
   </div>
 </header>
-<main id="contenido">
+<main id="contenido-usd">
   <div class="wrap">
     <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Home</a></li><li aria-current="page">Data and methodology</li></ol></nav>
     <header class="hero">
@@ -260,7 +273,7 @@ details .answer{padding-top:10px;color:var(--muted);font-size:15px}
 <footer class="site-footer">
   <div class="wrap">
     <div>
-      <span class="label">Data</span><br />
+      <span class="label">Data · BTC / USD</span><br />
       Daily BTC/USD closes updated to December 24, 2026.
     </div>
     <div>
@@ -272,5 +285,125 @@ details .answer{padding-top:10px;color:var(--muted);font-size:15px}
     </div>
   </div>
 </footer>
+</div>
+<div class="currency-view" data-currency-view="eur">
+<a class="skip" href="#contenido-eur">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="btc" aria-hidden="true">₿</span>Bitcoin History</a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="/">Chart</a>
+      <a href="/halving.html">Halving</a>
+      <a href="/en/data.html">Data</a>
+      <a href="/en/cycles.html">Cycles</a>
+      <span class="cur-switch" role="group" aria-label="Currency and format">
+        <button type="button" class="cur-btn" data-currency-set="usd" aria-pressed="false" title="US dollars, American format">USD</button>
+        <button type="button" class="cur-btn active" data-currency-set="eur" aria-pressed="true" title="Euros, European format">EUR</button>
+      </span>
+      <a class="lang" href="/datos.html" hreflang="es">ES</a>
+    </nav>
+  </div>
+</header>
+<main id="contenido-eur">
+  <div class="wrap">
+    <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Home</a></li><li aria-current="page">Data and methodology</li></ol></nav>
+    <header class="hero">
+      <span class="label">Open data</span>
+      <h1>Data and methodology</h1>
+      <p class="lead">This project publishes a daily series of Bitcoin closing prices in US dollars from July 17, 2010 to December 24, 2026, paired with 61 documented historical events and 15 market cycles. In this view amounts are converted to euros at historical ECB EUR/USD rates. Everything is downloadable and auditable.</p>
+    </header>
+
+    <section aria-label="Dataset summary">
+      <div class="cards">
+        <div class="stat"><span class="label">Daily closes</span><div class="value">5.993</div><div class="sub">Jul 17, 2010 → Dec 24, 2026</div></div>
+<div class="stat"><span class="label">All-time high</span><div class="value">106.805,83 €</div><div class="sub">October 6, 2025</div></div>
+<div class="stat"><span class="label">All-time low</span><div class="value">0,0381 €</div><div class="sub">July 17, 2010</div></div>
+<div class="stat"><span class="label">Documented events</span><div class="value">61</div><div class="sub">with linked sources</div></div>
+<div class="stat"><span class="label">Market cycles</span><div class="value">15</div><div class="sub">bull and bear phases</div></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="archivos">
+      <div class="accent-line"><span class="label">Downloads</span></div>
+      <h2 id="archivos">Dataset files</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>All files are open JSON except the XML sitemap.</caption>
+          <thead><tr><th scope="col">File</th><th scope="col">Contents</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a href="/bitcoin-price-history.json"><span class="mono">bitcoin-price-history.json</span></a></th><td style="text-align:left;white-space:normal">5.993 daily closes [timestamp_ms, usd_price]</td></tr>
+<tr><th scope="row"><a href="/events.json"><span class="mono">events.json</span></a></th><td style="text-align:left;white-space:normal">61 events with bilingual title, description and sources</td></tr>
+<tr><th scope="row"><a href="/market-cycles.json"><span class="mono">market-cycles.json</span></a></th><td style="text-align:left;white-space:normal">15 market cycles (dates, type and description)</td></tr>
+<tr><th scope="row"><a href="/sitemap.xml"><span class="mono">sitemap.xml</span></a></th><td style="text-align:left;white-space:normal">Index of every page in the archive</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="btn-row">
+        <a class="btn" href="/bitcoin-price-history.json" download>Download prices (JSON)</a>
+        <a class="btn ghost" href="/events.json" download>Download events (JSON)</a>
+        <a class="btn ghost" href="https://github.com/Mendiak/bitcoin.history" target="_blank" rel="noopener noreferrer">View code on GitHub</a>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="construccion">
+      <div class="accent-line"><span class="label">Process</span></div>
+      <h2 id="construccion">How the series is built</h2>
+      <ol>
+        <li>Historical closes from 2010 to 2014 come from Kaggle and Bitcoinity.</li>
+        <li>Later days are filled with daily Coinbase (BTC-USD) candles, using the 23:59 UTC close.</li>
+        <li>A GitHub Actions workflow runs daily at 03:17 UTC, appends missing closes and regenerates the static pages in this archive.</li>
+        <li>The 61 events are an editorial selection with Spanish and English descriptions and linked sources. The 15 cycles are a manual delimitation of bull and bear phases.</li>
+      </ol>
+    </section>
+
+    <section class="section" aria-labelledby="limitaciones">
+      <div class="accent-line"><span class="label">Transparency</span></div>
+      <h2 id="limitaciones">Methodology and limitations</h2>
+      <ul>
+        <li>The source series is <strong>nominal US dollars</strong>; in this view it is converted to euros at historical ECB exchange rates, not adjusted for inflation.</li>
+        <li>Each point is a <strong>daily close</strong>, not an intraday high or low. The highs and lows on the yearly pages are also daily closes.</li>
+        <li>Event impact figures (+30, +90 and +365 days) are descriptive statistics: correlation is not causation.</li>
+        <li>The last day of the series may be revised while the market is still open.</li>
+        <li>The 2026 period is partial and runs through December 24, 2026.</li>
+      </ul>
+      <div class="note">Spotted an error in an event or a source? The dataset is open: feel free to open an issue or a pull request on GitHub.</div>
+    </section>
+
+    <section class="section" aria-labelledby="anios">
+      <div class="accent-line"><span class="label">By year</span></div>
+      <h2 id="anios">Bitcoin price year by year</h2>
+      <p>Each year has its own page with a chart, monthly table, historical events and FAQs.</p>
+      <ul class="year-chips">
+        <li><a href="/en/bitcoin-price-2010.html">2010</a></li><li><a href="/en/bitcoin-price-2011.html">2011</a></li><li><a href="/en/bitcoin-price-2012.html">2012</a></li><li><a href="/en/bitcoin-price-2013.html">2013</a></li><li><a href="/en/bitcoin-price-2014.html">2014</a></li><li><a href="/en/bitcoin-price-2015.html">2015</a></li><li><a href="/en/bitcoin-price-2016.html">2016</a></li><li><a href="/en/bitcoin-price-2017.html">2017</a></li><li><a href="/en/bitcoin-price-2018.html">2018</a></li><li><a href="/en/bitcoin-price-2019.html">2019</a></li><li><a href="/en/bitcoin-price-2020.html">2020</a></li><li><a href="/en/bitcoin-price-2021.html">2021</a></li><li><a href="/en/bitcoin-price-2022.html">2022</a></li><li><a href="/en/bitcoin-price-2023.html">2023</a></li><li><a href="/en/bitcoin-price-2024.html">2024</a></li><li><a href="/en/bitcoin-price-2025.html">2025</a></li><li><a href="/en/bitcoin-price-2026.html">2026</a></li>
+      </ul>
+    </section>
+
+    <section class="section" aria-label="FAQ">
+      <h2>Frequently asked questions</h2><details><summary>Where does the price data come from?</summary><div class="answer">The historical series combines daily closes from Kaggle and Bitcoinity for 2010-2014 with daily Coinbase (BTC-USD) candles for later dates. Each day is added using the UTC close.</div></details>
+<details><summary>How often is the data updated?</summary><div class="answer">A GitHub Actions workflow runs every day at 03:17 UTC and appends any missing closes. The current series runs through December 24, 2026.</div></details>
+<details><summary>Are prices adjusted for inflation?</summary><div class="answer">No. All prices are nominal US dollars. A bitcoin from 2013 expressed in today’s dollars would be a different figure.</div></details>
+<details><summary>Can I reuse the data?</summary><div class="answer">Yes. The project is released under the ISC licence. You may download the JSON files and cite the source by linking to bitcoin-history.vercel.app.</div></details>
+    </section>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <span class="label">Data · BTC / EUR</span><br />
+      Daily BTC/USD closes converted to EUR at historical ECB exchange rates. Updated to December 24, 2026.
+    </div>
+    <div>
+      <a href="/">Interactive chart</a> ·
+      <a href="/en/data.html">Methodology</a> ·
+      <a href="https://github.com/Mendiak/bitcoin.history" target="_blank" rel="noopener noreferrer">GitHub</a> ·
+      <a href="https://github.com/Mendiak/bitcoin.history/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">ISC</a><br />
+      © 2026 Mikel Aramendia
+    </div>
+  </div>
+</footer>
+</div>
+<script>
+document.addEventListener('click',function(e){var b=e.target&&e.target.closest?e.target.closest('[data-currency-set]'):null;if(!b)return;var c=b.getAttribute('data-currency-set');if(c!=='usd'&&c!=='eur')return;try{localStorage.setItem('bitcoinHistoryCurrency',c);}catch(_){}document.documentElement.setAttribute('data-currency',c);var all=document.querySelectorAll('[data-currency-set]');for(var i=0;i<all.length;i++){var on=all[i].getAttribute('data-currency-set')===c;all[i].classList.toggle('active',on);all[i].setAttribute('aria-pressed',on?'true':'false');}});
+</script>
 </body>
 </html>

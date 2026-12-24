@@ -3,6 +3,8 @@
  * Se monta dentro de `<footer id="site-footer">` desde `initUI()`.
  * Los textos usan `data-i18n-key`, así que se traducen solos al cambiar de idioma.
  */
+import { state } from './state.js';
+
 const FOOTER_YEAR = new Date().getFullYear();
 
 const PAGE_LINKS = [
@@ -31,7 +33,7 @@ export function renderFooter() {
             <div class="md:col-span-5">
                 <a href="/" class="inline-flex items-baseline gap-2 text-base font-semibold tracking-tight text-foreground transition-colors hover:text-bitcoin-orange">
                     <span>Bitcoin History</span>
-                    <span class="font-mono text-xs font-normal text-muted-foreground">BTC / USD</span>
+                    <span id="footer-currency-badge" class="font-mono text-xs font-normal text-muted-foreground">BTC / ${state.currency === 'eur' ? 'EUR' : 'USD'}</span>
                 </a>
                 <p class="mt-3 max-w-sm text-[15px] leading-relaxed text-muted-foreground" data-i18n-key="footerTagline"></p>
                 <p class="mt-4 max-w-md text-[13px] leading-relaxed text-muted-foreground" data-i18n-key="dataSource"></p>

@@ -1,6 +1,7 @@
 import { state } from './state.js';
 import * as d3 from 'd3';
 import { applyDateLocale } from './dateLocale.js';
+import { updateCurrencyButtons } from './currency.js';
 
 export let translations = {};
 
@@ -185,6 +186,9 @@ export const setLanguage = (lang, callbacks = {}) => {
     d3.select('#lang-en')
         .classed('active', lang === 'en')
         .attr('aria-pressed', String(lang === 'en'));
+
+    // Etiquetas y estado de los botones de moneda (USD/EUR)
+    updateCurrencyButtons();
 
     // --- MEJORAS SEO ---
     if (translations[lang]) {

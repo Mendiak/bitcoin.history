@@ -1,6 +1,7 @@
 import * as d3 from 'd3';
 import { state } from './state.js';
 import { getTranslation } from './i18n.js';
+import { formatPrice, formatInteger } from './currency.js';
 
 export function calculateStats(priceData, livePrice = null) {
     if (!priceData || !priceData.prices) return { ath: 0, athDate: null, currentPrice: 0, daysSinceGenesis: 0 };
@@ -14,6 +15,8 @@ export function calculateStats(priceData, livePrice = null) {
 
     // Use livePrice if available, otherwise fallback to last data point
     const currentPrice = livePrice ? livePrice : prices[prices.length - 1];
+    const lastPoint = priceData.prices[priceData.prices.length - 1];
+    const currentDate = livePrice ? new Date() : lastPoint ? new Date(lastPoint[0]) : new Date();
     const isLive = !!livePrice;
 
     // Genesis Date: 2009-01-03
@@ -25,13 +28,13 @@ export function calculateStats(priceData, livePrice = null) {
         ath,
         athDate,
         currentPrice,
+        currentDate,
         daysSinceGenesis,
         isLive,
     };
 }
 
-const formatDayCount = (value) =>
-    new Intl.NumberFormat(state.lang === 'es' ? 'es-ES' : 'en-US', { useGrouping: 'always' }).format(value);
+const formatDayCount = (value) => formatInteger(value);
 
 export function renderStats(stats, containerId) {
     const container = document.getElementById(containerId);
@@ -39,12 +42,13 @@ export function renderStats(stats, containerId) {
 
     const formatDate = d3.utcFormat(state.lang === 'es' ? '%d %b %Y' : '%b %d, %Y');
     const athDate = stats.athDate ? formatDate(stats.athDate) : '';
+    const currentDate = stats.currentDate || new Date();
 
     container.innerHTML = `
         <div class="grid grid-cols-1 gap-8 border-b border-border py-10 sm:grid-cols-3 sm:gap-10">
             <div>
                 <p class="editorial-label mb-3">${getTranslation('statATHSub')}</p>
-                <p class="font-mono text-3xl font-semibold tracking-tight text-bitcoin-orange sm:text-4xl">${d3.format('$,.0f')(stats.ath)}</p>
+                <p class="font-mono text-3xl font-semibold tracking-tight text-bitcoin-orange sm:text-4xl">${formatPrice(stats.ath, stats.athDate, { min: 0, max: 0 })}</p>
                 ${athDate ? `<p class="mt-2 text-sm text-muted-foreground">${athDate}</p>` : ''}
             </div>
             <div>
@@ -63,7 +67,7 @@ export function renderStats(stats, containerId) {
                             : ''
                     }
                 </p>
-                <p class="font-mono text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">${d3.format('$,.2f')(stats.currentPrice)}</p>
+                <p class="font-mono text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">${formatPrice(stats.currentPrice, currentDate, { min: 2, max: 2 })}</p>
             </div>
         </div>
     `;

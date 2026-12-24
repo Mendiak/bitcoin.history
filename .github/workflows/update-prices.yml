@@ -28,6 +28,9 @@ jobs:
       - name: Update daily prices
         run: node scripts/update-prices.mjs
 
+      - name: Update EUR/USD rates (ECB)
+        run: node scripts/update-eur-rates.mjs
+
       - name: Generate static pages (years, data, cycles, sitemap)
         run: node scripts/generate-pages.mjs
 

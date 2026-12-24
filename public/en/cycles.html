@@ -1,6 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-currency="usd">
 <head>
+<script>
+(function(){try{var c=localStorage.getItem('bitcoinHistoryCurrency');if(c!=='usd'&&c!=='eur'){var l=(navigator.language||'en-US').toLowerCase().split('-');var lang=l[0],region=l[1]||'';var regions=['es','fr','de','it','pt','nl','be','at','ie','fi','gr','ee','lv','lt','lu','mt','cy','sk','si','hr'];var nonEur=['us','ca','au','nz','gb','mx','ar','cl','co','pe','ve','uy','py','bo','ec','cr','pa','do','gt','hn','ni','sv','pr','br','cu','jp','cn','kr','in','id','ph','th','vn','tr','ru','ua'];var eurLangs=['es','fr','de','it','pt','nl','ca','gl','eu','fi','el','sv','da','no','nb','is','pl','cs','sk','hu','ro','bg','hr','sl','et','lv','lt','mt','ga'];c=regions.indexOf(region)>-1||(eurLangs.indexOf(lang)>-1&&nonEur.indexOf(region)===-1)?'eur':'usd';}document.documentElement.setAttribute('data-currency',c);}catch(e){}})();
+</script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Bitcoin Market Cycles: Bull and Bear Phases Since 2010 | Bitcoin History</title>
@@ -61,6 +64,11 @@ a:hover{color:var(--fg)}
 .nav a{color:var(--fg);text-decoration:none;opacity:.82}
 .nav a:hover{opacity:1;color:var(--accent)}
 .nav .lang{border:1px solid var(--border);border-radius:999px;padding:3px 11px;font-size:12px;font-family:ui-monospace,"JetBrains Mono",Consolas,monospace;letter-spacing:.08em;text-transform:uppercase}
+.cur-switch{display:inline-flex;align-items:center;gap:2px}
+.cur-btn{font-family:ui-monospace,"JetBrains Mono",Consolas,monospace;font-size:11px;letter-spacing:.08em;padding:3px 9px;border:1px solid var(--border);border-radius:999px;background:transparent;color:var(--muted);cursor:pointer;line-height:1.5}
+.cur-btn:hover{color:var(--fg);border-color:var(--accent)}
+.cur-btn.active{background:var(--accent);border-color:var(--accent);color:#09090b;font-weight:700}
+html[data-currency='usd'] [data-currency-view='eur'],html[data-currency='eur'] [data-currency-view='usd']{display:none !important}
 main{padding:40px 0 72px}
 .crumbs{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 28px;padding:0;font-size:13px;color:var(--muted)}
 .crumbs a{color:var(--muted)}
@@ -162,7 +170,8 @@ details .answer{padding-top:10px;color:var(--muted);font-size:15px}
 @media print{.site-header,.site-footer,.btn-row,.pager,.year-chips{display:none}body{background:#fff;color:#000}}</style>
 </head>
 <body>
-<a class="skip" href="#contenido">Skip to content</a>
+<div class="currency-view" data-currency-view="usd">
+<a class="skip" href="#contenido-usd">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="/"><span class="btc" aria-hidden="true">₿</span>Bitcoin History</a>
@@ -171,11 +180,15 @@ details .answer{padding-top:10px;color:var(--muted);font-size:15px}
       <a href="/halving.html">Halving</a>
       <a href="/en/data.html">Data</a>
       <a href="/en/cycles.html">Cycles</a>
+      <span class="cur-switch" role="group" aria-label="Currency and format">
+        <button type="button" class="cur-btn active" data-currency-set="usd" aria-pressed="true" title="US dollars, American format">USD</button>
+        <button type="button" class="cur-btn" data-currency-set="eur" aria-pressed="false" title="Euros, European format">EUR</button>
+      </span>
       <a class="lang" href="/ciclos.html" hreflang="es">ES</a>
     </nav>
   </div>
 </header>
-<main id="contenido">
+<main id="contenido-usd">
   <div class="wrap">
     <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Home</a></li><li aria-current="page">Market cycles</li></ol></nav>
     <header class="hero">
@@ -498,7 +511,7 @@ details .answer{padding-top:10px;color:var(--muted);font-size:15px}
 <footer class="site-footer">
   <div class="wrap">
     <div>
-      <span class="label">Data</span><br />
+      <span class="label">Data · BTC / USD</span><br />
       Daily BTC/USD closes updated to December 24, 2026.
     </div>
     <div>
@@ -510,5 +523,363 @@ details .answer{padding-top:10px;color:var(--muted);font-size:15px}
     </div>
   </div>
 </footer>
+</div>
+<div class="currency-view" data-currency-view="eur">
+<a class="skip" href="#contenido-eur">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="btc" aria-hidden="true">₿</span>Bitcoin History</a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="/">Chart</a>
+      <a href="/halving.html">Halving</a>
+      <a href="/en/data.html">Data</a>
+      <a href="/en/cycles.html">Cycles</a>
+      <span class="cur-switch" role="group" aria-label="Currency and format">
+        <button type="button" class="cur-btn" data-currency-set="usd" aria-pressed="false" title="US dollars, American format">USD</button>
+        <button type="button" class="cur-btn active" data-currency-set="eur" aria-pressed="true" title="Euros, European format">EUR</button>
+      </span>
+      <a class="lang" href="/ciclos.html" hreflang="es">ES</a>
+    </nav>
+  </div>
+</header>
+<main id="contenido-eur">
+  <div class="wrap">
+    <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Home</a></li><li aria-current="page">Market cycles</li></ol></nav>
+    <header class="hero">
+      <span class="label">Cycles</span>
+      <h1>Bitcoin Market Cycles</h1>
+      <p class="lead">Bitcoin has historically moved in multi-year bull and bear phases. This page collects the 15 cycles identified since 2010, with their duration, change and context. Data updated to December 24, 2026. Prices converted to EUR at historical ECB EUR/USD rates.</p>
+    </header>
+
+    <section aria-label="Cycle summary">
+      <div class="cards">
+        <div class="stat"><span class="label">Bull phases</span><div class="value">8</div><div class="sub">average duration: 434 days</div></div>
+<div class="stat"><span class="label">Bear phases</span><div class="value">7</div><div class="sub">average duration: 306 days</div></div>
+<div class="stat"><span class="label">Biggest bull</span><div class="value"><span class="pos">+44.259,3%</span></div><div class="sub">2010-08-05 → 2011-06-09</div></div>
+<div class="stat"><span class="label">Deepest bear</span><div class="value"><span class="neg">−91,4%</span></div><div class="sub">2011-06-10 → 2011-11-20</div></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="tabla-ciclos">
+      <div class="accent-line"><span class="label">Table</span></div>
+      <h2 id="tabla-ciclos">Every cycle, in numbers</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>Change measured between the first and last close of each phase; high and low within the period. Prices converted to EUR at historical ECB EUR/USD rates.</caption>
+          <thead><tr>
+            <th scope="col">Type</th><th scope="col">Cycle</th><th scope="col">Start</th><th scope="col">End</th><th scope="col">Days</th><th scope="col">Start €</th><th scope="col">End €</th><th scope="col">Change</th><th scope="col">Low</th><th scope="col">High</th>
+          </tr></thead>
+          <tbody><tr>
+  <td><span class="badge">Bull</span></td>
+  <th scope="row">First Historical Bull Run</th>
+  <td>2010-08-05</td>
+  <td>2011-06-09</td>
+  <td>309</td>
+  <td>0,0456 €</td>
+  <td>20,21 €</td>
+  <td class="pos">+44.259,3%</td>
+  <td>0,0446 €</td>
+  <td>20,21 €</td>
+</tr>
+<tr>
+  <td><span class="badge">Bear</span></td>
+  <th scope="row">First Bear Market</th>
+  <td>2011-06-10</td>
+  <td>2011-11-20</td>
+  <td>164</td>
+  <td>18,32 €</td>
+  <td>1,575 €</td>
+  <td class="neg">−91,4%</td>
+  <td>1,575 €</td>
+  <td>18,32 €</td>
+</tr>
+<tr>
+  <td><span class="badge">Bull</span></td>
+  <th scope="row">2013 Bull Run</th>
+  <td>2012-11-28</td>
+  <td>2013-12-05</td>
+  <td>373</td>
+  <td>9,464 €</td>
+  <td>761,29 €</td>
+  <td class="pos">+7.944,1%</td>
+  <td>9,464 €</td>
+  <td>841,01 €</td>
+</tr>
+<tr>
+  <td><span class="badge">Bear</span></td>
+  <th scope="row">2014–2015 Bear Market</th>
+  <td>2013-12-06</td>
+  <td>2015-01-15</td>
+  <td>406</td>
+  <td>585,62 €</td>
+  <td>186,91 €</td>
+  <td class="neg">−68,1%</td>
+  <td>153,54 €</td>
+  <td>701,72 €</td>
+</tr>
+<tr>
+  <td><span class="badge">Bull</span></td>
+  <th scope="row">2017 Bull Run</th>
+  <td>2015-01-16</td>
+  <td>2017-12-17</td>
+  <td>1067</td>
+  <td>178,29 €</td>
+  <td>15.823,53 €</td>
+  <td class="pos">+8.775,3%</td>
+  <td>171,35 €</td>
+  <td>15.862,73 €</td>
+</tr>
+<tr>
+  <td><span class="badge">Bear</span></td>
+  <th scope="row">2018 Crypto Winter</th>
+  <td>2017-12-18</td>
+  <td>2018-12-16</td>
+  <td>364</td>
+  <td>15.725,20 €</td>
+  <td>2.841,03 €</td>
+  <td class="neg">−81,9%</td>
+  <td>2.793,83 €</td>
+  <td>15.725,20 €</td>
+</tr>
+<tr>
+  <td><span class="badge">Bull</span></td>
+  <th scope="row">2019 Mini Bull Run</th>
+  <td>2018-12-17</td>
+  <td>2019-06-27</td>
+  <td>193</td>
+  <td>3.115,26 €</td>
+  <td>9.514,63 €</td>
+  <td class="pos">+205,4%</td>
+  <td>2.955,77 €</td>
+  <td>12.179,20 €</td>
+</tr>
+<tr>
+  <td><span class="badge">Bear</span></td>
+  <th scope="row">Correction and COVID-19 Crash</th>
+  <td>2019-06-28</td>
+  <td>2020-03-17</td>
+  <td>264</td>
+  <td>10.825,95 €</td>
+  <td>4.916,30 €</td>
+  <td class="neg">−54,6%</td>
+  <td>4.439,81 €</td>
+  <td>11.164,67 €</td>
+</tr>
+<tr>
+  <td><span class="badge">Bull</span></td>
+  <th scope="row">2021 Bull Run</th>
+  <td>2020-03-18</td>
+  <td>2021-11-11</td>
+  <td>604</td>
+  <td>4.892,25 €</td>
+  <td>56.539,83 €</td>
+  <td class="pos">+1.055,7%</td>
+  <td>4.892,25 €</td>
+  <td>58.637,86 €</td>
+</tr>
+<tr>
+  <td><span class="badge">Bear</span></td>
+  <th scope="row">2022 Bear Market</th>
+  <td>2021-11-12</td>
+  <td>2022-11-22</td>
+  <td>376</td>
+  <td>55.825,04 €</td>
+  <td>15.693,97 €</td>
+  <td class="neg">−71,9%</td>
+  <td>15.570,94 €</td>
+  <td>56.022,28 €</td>
+</tr>
+<tr>
+  <td><span class="badge">Bull</span></td>
+  <th scope="row">Post-FTX Rally and Pre-Halving 2024</th>
+  <td>2022-11-23</td>
+  <td>2024-03-14</td>
+  <td>478</td>
+  <td>16.004,79 €</td>
+  <td>63.468,07 €</td>
+  <td class="pos">+296,6%</td>
+  <td>15.441,10 €</td>
+  <td>67.161,51 €</td>
+</tr>
+<tr>
+  <td><span class="badge">Bear</span></td>
+  <th scope="row">Pre-Halving Correction and Consolidation</th>
+  <td>2024-03-15</td>
+  <td>2024-08-06</td>
+  <td>145</td>
+  <td>63.322,96 €</td>
+  <td>52.034,79 €</td>
+  <td class="neg">−17,8%</td>
+  <td>48.771,68 €</td>
+  <td>66.283,04 €</td>
+</tr>
+<tr>
+  <td><span class="badge">Bull</span></td>
+  <th scope="row">Post-Halving 2024 Bull Run</th>
+  <td>2024-08-07</td>
+  <td>2025-10-06</td>
+  <td>426</td>
+  <td>50.138,99 €</td>
+  <td>106.805,83 €</td>
+  <td class="pos">+113,0%</td>
+  <td>48.170,90 €</td>
+  <td>106.805,83 €</td>
+</tr>
+<tr>
+  <td><span class="badge">Bear</span></td>
+  <th scope="row">2025-2026 Bear Market</th>
+  <td>2025-10-07</td>
+  <td>2026-12-05</td>
+  <td>425</td>
+  <td>104.058,58 €</td>
+  <td>39.832,85 €</td>
+  <td class="neg">−61,7%</td>
+  <td>39.832,85 €</td>
+  <td>106.085,33 €</td>
+</tr>
+<tr>
+  <td><span class="badge">Bull</span></td>
+  <th scope="row">Rebound from the December Low</th>
+  <td>2026-12-06</td>
+  <td>2026-12-24</td>
+  <td>19</td>
+  <td>42.950,19 €</td>
+  <td>45.057,99 €</td>
+  <td class="pos">+4,9%</td>
+  <td>41.089,61 €</td>
+  <td>46.359,48 €</td>
+</tr></tbody>
+        </table>
+      </div>
+      <p class="note">The last cycle (2026-12-06 → 2026-12-24) is an early rebound from the December 5, 2026 low. Cycle dates are an editorial delimitation, not investment advice.</p>
+    </section>
+
+    <section class="section" aria-labelledby="fases">
+      <div class="accent-line"><span class="label">Phases</span></div>
+      <h2 id="fases">Every cycle explained</h2>
+      <div class="event-list">
+        <article class="event">
+  <div class="event-meta"><span class="badge">Bull</span><span class="mono" style="font-size:12px;color:var(--muted)">2026-12-06 → 2026-12-24 · 19 days</span><span class="pos" style="font-weight:700">+4,9%</span></div>
+  <h3>Rebound from the December Low</h3>
+  <p>First days of recovery after the $43,023 low: the price bounced to around $48,100 in late December 2026. It is an early rebound; whether it becomes a new bull cycle remains to be confirmed.</p>
+  <p style="margin-top:8px;font-size:13px">42.950,19 € → 45.057,99 € · low 41.089,61 € (Dec 16, 2026) · high 46.359,48 € (Dec 9, 2026)</p>
+</article>
+<article class="event">
+  <div class="event-meta"><span class="badge">Bear</span><span class="mono" style="font-size:12px;color:var(--muted)">2025-10-07 → 2026-12-05 · 425 days</span><span class="neg" style="font-weight:700">−61,7%</span></div>
+  <h3>2025-2026 Bear Market</h3>
+  <p>After the October 2025 peak at $124,728, Bitcoin entered a prolonged bear market: a correction to $58,524 in June, failed rebounds and, finally, a low of $43,023 on December 5, 2026, 65% below the peak. Macro uncertainty and the December quantum scare marked the end of the decline.</p>
+  <p style="margin-top:8px;font-size:13px">104.058,58 € → 39.832,85 € · low 39.832,85 € (Dec 5, 2026) · high 106.085,33 € (Oct 8, 2025)</p>
+</article>
+<article class="event">
+  <div class="event-meta"><span class="badge">Bull</span><span class="mono" style="font-size:12px;color:var(--muted)">2024-08-07 → 2025-10-06 · 426 days</span><span class="pos" style="font-weight:700">+113,0%</span></div>
+  <h3>Post-Halving 2024 Bull Run</h3>
+  <p>The typical expansion phase following a halving, with growing demand from institutional investors through ETFs.</p>
+  <p style="margin-top:8px;font-size:13px">50.138,99 € → 106.805,83 € · low 48.170,90 € (Sep 6, 2024) · high 106.805,83 € (Oct 6, 2025)</p>
+</article>
+<article class="event">
+  <div class="event-meta"><span class="badge">Bear</span><span class="mono" style="font-size:12px;color:var(--muted)">2024-03-15 → 2024-08-06 · 145 days</span><span class="neg" style="font-weight:700">−17,8%</span></div>
+  <h3>Pre-Halving Correction and Consolidation</h3>
+  <p>A 'profit-taking' phase and doubts before the real impact of the supply reduction. The market prepared for the next phase of the cycle.</p>
+  <p style="margin-top:8px;font-size:13px">63.322,96 € → 52.034,79 € · low 48.771,68 € (Aug 5, 2024) · high 66.283,04 € (Apr 8, 2024)</p>
+</article>
+<article class="event">
+  <div class="event-meta"><span class="badge">Bull</span><span class="mono" style="font-size:12px;color:var(--muted)">2022-11-23 → 2024-03-14 · 478 days</span><span class="pos" style="font-weight:700">+296,6%</span></div>
+  <h3>Post-FTX Rally and Pre-Halving 2024</h3>
+  <p>Recovery driven by the anticipation of spot ETFs and the fourth halving. Bitcoin regained its strength after the 'crypto winter'.</p>
+  <p style="margin-top:8px;font-size:13px">16.004,79 € → 63.468,07 € · low 15.441,10 € (Nov 28, 2022) · high 67.161,51 € (Mar 13, 2024)</p>
+</article>
+<article class="event">
+  <div class="event-meta"><span class="badge">Bear</span><span class="mono" style="font-size:12px;color:var(--muted)">2021-11-12 → 2022-11-22 · 376 days</span><span class="neg" style="font-weight:700">−71,9%</span></div>
+  <h3>2022 Bear Market</h3>
+  <p>Marked by the collapse of Terra/Luna and FTX. A tough year that cleared the market of insolvent actors and reinforced the importance of self-custody.</p>
+  <p style="margin-top:8px;font-size:13px">55.825,04 € → 15.693,97 € · low 15.570,94 € (Nov 21, 2022) · high 56.022,28 € (Nov 13, 2021)</p>
+</article>
+<article class="event">
+  <div class="event-meta"><span class="badge">Bull</span><span class="mono" style="font-size:12px;color:var(--muted)">2020-03-18 → 2021-11-11 · 604 days</span><span class="pos" style="font-weight:700">+1.055,7%</span></div>
+  <h3>2021 Bull Run</h3>
+  <p>The era of institutional adoption (Tesla, MicroStrategy) and El Salvador as a pioneer country. Bitcoin reached new all-time highs above 60,000 dollars.</p>
+  <p style="margin-top:8px;font-size:13px">4.892,25 € → 56.539,83 € · low 4.892,25 € (Mar 18, 2020) · high 58.637,86 € (Nov 10, 2021)</p>
+</article>
+<article class="event">
+  <div class="event-meta"><span class="badge">Bear</span><span class="mono" style="font-size:12px;color:var(--muted)">2019-06-28 → 2020-03-17 · 264 days</span><span class="neg" style="font-weight:700">−54,6%</span></div>
+  <h3>Correction and COVID-19 Crash</h3>
+  <p>A correction phase that culminated in the global pandemic panic, where Bitcoin proved its resilience by recovering quickly.</p>
+  <p style="margin-top:8px;font-size:13px">10.825,95 € → 4.916,30 € · low 4.439,81 € (Mar 16, 2020) · high 11.164,67 € (Jul 9, 2019)</p>
+</article>
+<article class="event">
+  <div class="event-meta"><span class="badge">Bull</span><span class="mono" style="font-size:12px;color:var(--muted)">2018-12-17 → 2019-06-27 · 193 days</span><span class="pos" style="font-weight:700">+205,4%</span></div>
+  <h3>2019 Mini Bull Run</h3>
+  <p>An unexpected recovery driven by institutional interest and the announcement of projects like Libra (Facebook).</p>
+  <p style="margin-top:8px;font-size:13px">3.115,26 € → 9.514,63 € · low 2.955,77 € (Feb 6, 2019) · high 12.179,20 € (Jun 26, 2019)</p>
+</article>
+<article class="event">
+  <div class="event-meta"><span class="badge">Bear</span><span class="mono" style="font-size:12px;color:var(--muted)">2017-12-18 → 2018-12-16 · 364 days</span><span class="neg" style="font-weight:700">−81,9%</span></div>
+  <h3>2018 Crypto Winter</h3>
+  <p>Following the ICO bubble, the market entered a phase of disillusionment. However, the foundations for future institutional infrastructure were laid.</p>
+  <p style="margin-top:8px;font-size:13px">15.725,20 € → 2.841,03 € · low 2.793,83 € (Dec 15, 2018) · high 15.725,20 € (Dec 18, 2017)</p>
+</article>
+<article class="event">
+  <div class="event-meta"><span class="badge">Bull</span><span class="mono" style="font-size:12px;color:var(--muted)">2015-01-16 → 2017-12-17 · 1067 days</span><span class="pos" style="font-weight:700">+8.775,3%</span></div>
+  <h3>2017 Bull Run</h3>
+  <p>The explosion of the retail market and ICOs. Bitcoin neared 20,000 dollars and became a regular topic of conversation worldwide.</p>
+  <p style="margin-top:8px;font-size:13px">178,29 € → 15.823,53 € · low 171,35 € (Jan 17, 2015) · high 15.862,73 € (Dec 16, 2017)</p>
+</article>
+<article class="event">
+  <div class="event-meta"><span class="badge">Bear</span><span class="mono" style="font-size:12px;color:var(--muted)">2013-12-06 → 2015-01-15 · 406 days</span><span class="neg" style="font-weight:700">−68,1%</span></div>
+  <h3>2014–2015 Bear Market</h3>
+  <p>A dark period dominated by the collapse of Mt. Gox and doubts about Bitcoin's security. It was a time of silent technical building.</p>
+  <p style="margin-top:8px;font-size:13px">585,62 € → 186,91 € · low 153,54 € (Jan 14, 2015) · high 701,72 € (Dec 10, 2013)</p>
+</article>
+<article class="event">
+  <div class="event-meta"><span class="badge">Bull</span><span class="mono" style="font-size:12px;color:var(--muted)">2012-11-28 → 2013-12-05 · 373 days</span><span class="pos" style="font-weight:700">+7.944,1%</span></div>
+  <h3>2013 Bull Run</h3>
+  <p>Marked by the first halving and the rise of Mt. Gox. Bitcoin exceeded 1,000 dollars for the first time, gaining global media attention.</p>
+  <p style="margin-top:8px;font-size:13px">9,464 € → 761,29 € · low 9,464 € (Nov 28, 2012) · high 841,01 € (Dec 4, 2013)</p>
+</article>
+<article class="event">
+  <div class="event-meta"><span class="badge">Bear</span><span class="mono" style="font-size:12px;color:var(--muted)">2011-06-10 → 2011-11-20 · 164 days</span><span class="neg" style="font-weight:700">−91,4%</span></div>
+  <h3>First Bear Market</h3>
+  <p>A brutal correction following the initial euphoria. The price dropped by 90%, testing the patience of early investors for the first time.</p>
+  <p style="margin-top:8px;font-size:13px">18,32 € → 1,575 € · low 1,575 € (Nov 20, 2011) · high 18,32 € (Jun 10, 2011)</p>
+</article>
+<article class="event">
+  <div class="event-meta"><span class="badge">Bull</span><span class="mono" style="font-size:12px;color:var(--muted)">2010-08-05 → 2011-06-09 · 309 days</span><span class="pos" style="font-weight:700">+44.259,3%</span></div>
+  <h3>First Historical Bull Run</h3>
+  <p>The first major bull cycle. Bitcoin went from being worth a few cents to nearly 30 dollars, attracting the first adopters outside the original cryptographic circle.</p>
+  <p style="margin-top:8px;font-size:13px">0,0456 € → 20,21 € · low 0,0446 € (Oct 4, 2010) · high 20,21 € (Jun 9, 2011)</p>
+</article>
+      </div>
+    </section>
+
+    <section class="section" aria-label="FAQ">
+      <h2>Frequently asked questions</h2><details><summary>How many market cycles has Bitcoin had?</summary><div class="answer">Since 2010 there have been 8 bull phases and 7 bear phases, with an average duration of 434 days for bulls and 306 days for bears (including the partial December 2026 rebound).</div></details>
+<details><summary>What has been Bitcoin's biggest bear market?</summary><div class="answer">The biggest drop from the start to the end of a bear phase was 91,40%, between June 10, 2011 and November 20, 2011 (from 18,32 € to 1,575 €).</div></details>
+<details><summary>How are cycles defined on this page?</summary><div class="answer">The dates are an editorial delimitation based on the major highs and lows of the price series. They are not an absolute truth or investment advice; other analysts use different definitions.</div></details>
+    </section>
+
+    <section class="section" aria-label="Explore">
+      <p>Explore the <a href="/">interactive chart</a>, the <a href="/en/data.html">dataset and methodology</a>, or the <a href="/en/bitcoin-price-2026.html">2026</a> and earlier year pages.</p>
+    </section>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <span class="label">Data · BTC / EUR</span><br />
+      Daily BTC/USD closes converted to EUR at historical ECB exchange rates. Updated to December 24, 2026.
+    </div>
+    <div>
+      <a href="/">Interactive chart</a> ·
+      <a href="/en/data.html">Methodology</a> ·
+      <a href="https://github.com/Mendiak/bitcoin.history" target="_blank" rel="noopener noreferrer">GitHub</a> ·
+      <a href="https://github.com/Mendiak/bitcoin.history/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">ISC</a><br />
+      © 2026 Mikel Aramendia
+    </div>
+  </div>
+</footer>
+</div>
+<script>
+document.addEventListener('click',function(e){var b=e.target&&e.target.closest?e.target.closest('[data-currency-set]'):null;if(!b)return;var c=b.getAttribute('data-currency-set');if(c!=='usd'&&c!=='eur')return;try{localStorage.setItem('bitcoinHistoryCurrency',c);}catch(_){}document.documentElement.setAttribute('data-currency',c);var all=document.querySelectorAll('[data-currency-set]');for(var i=0;i<all.length;i++){var on=all[i].getAttribute('data-currency-set')===c;all[i].classList.toggle('active',on);all[i].setAttribute('aria-pressed',on?'true':'false');}});
+</script>
 </body>
 </html>

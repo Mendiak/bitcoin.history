@@ -1,6 +1,13 @@
 import * as d3 from 'd3';
 import { state } from './state.js';
-import { translations } from './i18n.js';
+import { translations, getTranslation } from './i18n.js';
+import {
+    toDisplayCurrency,
+    formatAdaptivePriceDisplay,
+    formatCompactCurrency,
+    formatPercent,
+    formatInteger,
+} from './currency.js';
 
 const DAY_MS = 86400000;
 
@@ -12,7 +19,10 @@ let pageData = { series: [], cycles: [] };
 
 function buildSeries(priceData) {
     return (priceData?.prices || [])
-        .map(([ts, price]) => ({ date: new Date(ts), price }))
+        .map(([ts, usd]) => {
+            const date = new Date(ts);
+            return { date, usd, price: toDisplayCurrency(usd, date) };
+        })
         .filter((d) => Number.isFinite(d.price) && d.price > 0)
         .sort((a, b) => a.date - b.date);
 }
@@ -43,36 +53,25 @@ function enrichCycles(cyclesData, series) {
 }
 
 function makeFormatters(lang) {
-    const formatLocale =
-        lang === 'es' ? d3.formatLocale({ decimal: ',', thousands: '.', grouping: [3], currency: ['', '$'] }) : null;
-    const fmt = (specifier) => (formatLocale ? formatLocale.format(specifier) : d3.format(specifier));
     const fmtDate = d3.utcFormat(lang === 'es' ? '%d %b %Y' : '%b %d, %Y');
-    const price = (value) => {
-        if (value == null) return '—';
-        const formatted = value >= 1000 ? fmt(',.0f')(value) : fmt(',.2f')(value);
-        return `$${formatted}`;
-    };
+    const price = (value) => formatAdaptivePriceDisplay(value);
     const pct = (value) => {
         if (value == null) return '—';
-        const spec = Math.abs(value) >= 100 ? '+,.0f' : '+,.1f';
-        return `${fmt(spec)(value)}%`;
+        const digits = Math.abs(value) >= 100 ? 0 : 1;
+        return formatPercent(value, { digits, sign: true });
     };
-    const axisPrice = (value) => {
-        if (value >= 1000) return `$${fmt('~s')(value)}`;
-        if (value >= 1) return `$${fmt('~g')(value)}`;
-        return `$${fmt('.2~f')(value)}`;
-    };
+    const axisPrice = (value) => formatCompactCurrency(value);
     return { fmtDate, price, pct, axisPrice };
 }
 
 const cycleName = (cycle) => cycle['label_' + state.lang] || cycle.label;
 const cycleDescription = (cycle) => cycle['description_' + state.lang] || cycle.description_es || '';
 
-function renderSummary(cycles, f, t, lang) {
+function renderSummary(cycles, f, t) {
     const el = document.getElementById('cycles-summary');
     if (!el || !cycles.length) return;
 
-    const number = new Intl.NumberFormat(lang === 'es' ? 'es-ES' : 'en-US', { useGrouping: 'always' });
+    const dayCount = (value) => formatInteger(value);
     const bull = cycles.filter((c) => c.type === 'bull' && c.changePct != null);
     const bear = cycles.filter((c) => c.type === 'bear' && c.changePct != null);
     const biggestBull = bull.length ? bull.reduce((a, b) => (b.changePct > a.changePct ? b : a)) : null;
@@ -94,7 +93,7 @@ function renderSummary(cycles, f, t, lang) {
     el.innerHTML = [
         biggestBull && card(t.cyclesSummaryBull, f.pct(biggestBull.changePct), cycleName(biggestBull), 'bull'),
         deepestBear && card(t.cyclesSummaryBear, f.pct(deepestBear.changePct), cycleName(deepestBear), 'bear'),
-        card(t.cyclesSummaryLongest, `${number.format(longest.days)} ${t.cyclesDays}`, cycleName(longest)),
+        card(t.cyclesSummaryLongest, `${dayCount(longest.days)} ${t.cyclesDays}`, cycleName(longest)),
         card(
             t.cyclesSummaryLast,
             f.pct(last.changePct),
@@ -106,11 +105,11 @@ function renderSummary(cycles, f, t, lang) {
         .join('');
 }
 
-function renderList(cycles, f, t, lang) {
+function renderList(cycles, f, t) {
     const el = document.getElementById('cycles-list');
     if (!el) return;
 
-    const number = new Intl.NumberFormat(lang === 'es' ? 'es-ES' : 'en-US', { useGrouping: 'always' });
+    const dayCount = (value) => formatInteger(value);
 
     el.innerHTML = cycles
         .map((cycle) => {
@@ -126,7 +125,7 @@ function renderList(cycles, f, t, lang) {
                                 <h3 class="font-heading text-lg font-semibold tracking-tight">${cycleName(cycle)}</h3>
                                 <span class="editorial-label ${isBull ? 'cycle-bull' : 'cycle-bear'}">${typeLabel}</span>
                             </div>
-                            <p class="mt-1 font-mono text-xs text-muted-foreground">${f.fmtDate(cycle.start)} → ${f.fmtDate(cycle.end)} · ${number.format(cycle.days)} ${t.cyclesDays}${cycle.changePct == null ? ` · ${t.cyclesNoData}` : ''}</p>
+                            <p class="mt-1 font-mono text-xs text-muted-foreground">${f.fmtDate(cycle.start)} → ${f.fmtDate(cycle.end)} · ${dayCount(cycle.days)} ${t.cyclesDays}${cycle.changePct == null ? ` · ${t.cyclesNoData}` : ''}</p>
                         </div>
                     </div>
                     <dl class="flex flex-wrap gap-x-8 gap-y-2 text-sm lg:justify-end">
@@ -286,12 +285,11 @@ function renderChart(series, cycles, f, t) {
                    </span>`
                 : '';
 
-            tooltip
-                .html(
-                    `<span class="font-mono text-xs text-muted-foreground">${f.fmtDate(point.date)}</span>
+            tooltip.html(
+                `<span class="font-mono text-xs text-muted-foreground">${f.fmtDate(point.date)}</span>
                      <strong class="block font-mono text-base">${f.price(point.price)}</strong>
                      ${phaseHtml}`
-                );
+            );
             const tipNode = tooltip.node();
             const tipW = tipNode.offsetWidth;
             const margin = 8;
@@ -303,7 +301,10 @@ function renderChart(series, cycles, f, t) {
             left = Math.max(minLeft, Math.min(left, maxLeft));
             let top = event.pageY - 28;
             if (top < minTop) top = event.pageY + 18;
-            tooltip.style('left', `${Math.round(left)}px`).style('top', `${Math.round(top)}px`).style('opacity', 1);
+            tooltip
+                .style('left', `${Math.round(left)}px`)
+                .style('top', `${Math.round(top)}px`)
+                .style('opacity', 1);
         })
         .on('pointerleave', () => {
             focusLine.style('opacity', 0);
@@ -317,9 +318,23 @@ function renderAll() {
     if (!series.length || !cycles.length) return;
     const t = translations[state.lang] || {};
     const f = makeFormatters(state.lang);
-    renderSummary(cycles, f, t, state.lang);
-    renderList(cycles, f, t, state.lang);
+    renderSummary(cycles, f, t);
+    renderList(cycles, f, t);
     renderChart(series, cycles, f, t);
+    updateCyclesNote();
+}
+
+function updateCyclesNote() {
+    const noteEl = document.querySelector('[data-i18n-key="cyclesDataNote"]');
+    if (!noteEl) return;
+    if (state.currency === 'eur') {
+        noteEl.textContent =
+            state.lang === 'es'
+                ? 'Precios de cierre diario convertidos a euros con el tipo de cambio histórico EUR/USD del BCE. La variación compara el primer y el último cierre dentro de cada fase.'
+                : 'Daily close prices converted to euros at historical ECB EUR/USD rates. Change compares the first and last close within each phase.';
+    } else {
+        noteEl.textContent = getTranslation('cyclesDataNote');
+    }
 }
 
 function setupResize() {

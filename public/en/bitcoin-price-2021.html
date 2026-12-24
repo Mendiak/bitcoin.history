@@ -1,6 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-currency="usd">
 <head>
+<script>
+(function(){try{var c=localStorage.getItem('bitcoinHistoryCurrency');if(c!=='usd'&&c!=='eur'){var l=(navigator.language||'en-US').toLowerCase().split('-');var lang=l[0],region=l[1]||'';var regions=['es','fr','de','it','pt','nl','be','at','ie','fi','gr','ee','lv','lt','lu','mt','cy','sk','si','hr'];var nonEur=['us','ca','au','nz','gb','mx','ar','cl','co','pe','ve','uy','py','bo','ec','cr','pa','do','gt','hn','ni','sv','pr','br','cu','jp','cn','kr','in','id','ph','th','vn','tr','ru','ua'];var eurLangs=['es','fr','de','it','pt','nl','ca','gl','eu','fi','el','sv','da','no','nb','is','pl','cs','sk','hu','ro','bg','hr','sl','et','lv','lt','mt','ga'];c=regions.indexOf(region)>-1||(eurLangs.indexOf(lang)>-1&&nonEur.indexOf(region)===-1)?'eur':'usd';}document.documentElement.setAttribute('data-currency',c);}catch(e){}})();
+</script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Bitcoin Price in 2021: High, Low and Yearly Close | Bitcoin History</title>
@@ -61,6 +64,11 @@ a:hover{color:var(--fg)}
 .nav a{color:var(--fg);text-decoration:none;opacity:.82}
 .nav a:hover{opacity:1;color:var(--accent)}
 .nav .lang{border:1px solid var(--border);border-radius:999px;padding:3px 11px;font-size:12px;font-family:ui-monospace,"JetBrains Mono",Consolas,monospace;letter-spacing:.08em;text-transform:uppercase}
+.cur-switch{display:inline-flex;align-items:center;gap:2px}
+.cur-btn{font-family:ui-monospace,"JetBrains Mono",Consolas,monospace;font-size:11px;letter-spacing:.08em;padding:3px 9px;border:1px solid var(--border);border-radius:999px;background:transparent;color:var(--muted);cursor:pointer;line-height:1.5}
+.cur-btn:hover{color:var(--fg);border-color:var(--accent)}
+.cur-btn.active{background:var(--accent);border-color:var(--accent);color:#09090b;font-weight:700}
+html[data-currency='usd'] [data-currency-view='eur'],html[data-currency='eur'] [data-currency-view='usd']{display:none !important}
 main{padding:40px 0 72px}
 .crumbs{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 28px;padding:0;font-size:13px;color:var(--muted)}
 .crumbs a{color:var(--muted)}
@@ -162,7 +170,8 @@ details .answer{padding-top:10px;color:var(--muted);font-size:15px}
 @media print{.site-header,.site-footer,.btn-row,.pager,.year-chips{display:none}body{background:#fff;color:#000}}</style>
 </head>
 <body>
-<a class="skip" href="#contenido">Skip to content</a>
+<div class="currency-view" data-currency-view="usd">
+<a class="skip" href="#contenido-usd">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="/"><span class="btc" aria-hidden="true">₿</span>Bitcoin History</a>
@@ -171,11 +180,15 @@ details .answer{padding-top:10px;color:var(--muted);font-size:15px}
       <a href="/halving.html">Halving</a>
       <a href="/en/data.html">Data</a>
       <a href="/en/cycles.html">Cycles</a>
+      <span class="cur-switch" role="group" aria-label="Currency and format">
+        <button type="button" class="cur-btn active" data-currency-set="usd" aria-pressed="true" title="US dollars, American format">USD</button>
+        <button type="button" class="cur-btn" data-currency-set="eur" aria-pressed="false" title="Euros, European format">EUR</button>
+      </span>
       <a class="lang" href="/precio-bitcoin-2021.html" hreflang="es">ES</a>
     </nav>
   </div>
 </header>
-<main id="contenido">
+<main id="contenido-usd">
   <div class="wrap">
     <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Home</a></li><li><a href="/en/bitcoin-price-2010.html">Price by year</a></li><li aria-current="page">2021</li></ol></nav>
     <header class="hero">
@@ -205,7 +218,7 @@ details .answer{padding-top:10px;color:var(--muted);font-size:15px}
       <figure class="chart">
 <svg viewBox="0 0 760 250" role="img" aria-label="Line chart of Bitcoin's price during 2021: low $29,130.21 and high $67,773.76. Includes 6 numbered historical events on the curve." preserveAspectRatio="xMidYMid meet">
   <defs>
-    <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+    <linearGradient id="areaGrad-usd" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="var(--accent)" stop-opacity=".28" />
       <stop offset="100%" stop-color="var(--accent)" stop-opacity="0" />
     </linearGradient>
@@ -214,7 +227,7 @@ details .answer{padding-top:10px;color:var(--muted);font-size:15px}
   <line x1="62" y1="152.7" x2="744" y2="152.7" stroke="currentColor" stroke-opacity=".13" stroke-dasharray="3 4" /><text x="54" y="156.2" text-anchor="end" font-size="10.5" fill="currentColor" fill-opacity=".62">$41.2K</text>
   <line x1="62" y1="85.3" x2="744" y2="85.3" stroke="currentColor" stroke-opacity=".13" stroke-dasharray="3 4" /><text x="54" y="88.8" text-anchor="end" font-size="10.5" fill="currentColor" fill-opacity=".62">$55.7K</text>
   <line x1="62" y1="18.0" x2="744" y2="18.0" stroke="currentColor" stroke-opacity=".13" stroke-dasharray="3 4" /><text x="54" y="21.5" text-anchor="end" font-size="10.5" fill="currentColor" fill-opacity=".62">$70.1K</text>
-  <path d="M62.0,209.2 L63.9,191.0 L65.7,192.2 L67.6,199.6 L69.5,188.9 L71.4,180.2 L73.2,163.4 L75.1,158.7 L77.0,155.0 L78.9,167.4 L80.7,193.4 L82.6,181.7 L84.5,178.5 L86.4,161.7 L88.2,179.7 L90.1,174.8 L92.0,178.6 L93.9,178.1 L95.7,175.0 L97.6,180.6 L99.5,197.0 L101.3,189.5 L103.2,194.8 L105.1,196.5 L107.0,188.0 L108.8,194.4 L110.7,206.4 L112.6,192.5 L114.5,181.0 L116.3,184.8 L118.2,193.5 L120.1,187.7 L122.0,180.3 L123.8,171.6 L125.7,171.5 L127.6,170.5 L129.5,156.9 L131.3,166.3 L133.2,145.8 L135.1,125.4 L136.9,134.4 L138.8,122.5 L140.7,124.3 L142.6,126.5 L144.4,117.5 L146.3,119.5 L148.2,118.0 L150.1,105.1 L151.9,103.4 L153.8,86.8 L155.7,78.4 L157.6,73.5 L159.4,96.7 L161.3,126.4 L163.2,113.6 L165.0,113.6 L166.9,124.3 L168.8,125.0 L170.7,141.1 L172.5,118.6 L174.4,122.5 L176.3,105.8 L178.2,123.1 L180.0,118.8 L181.9,118.7 L183.8,109.9 L185.7,108.1 L187.5,93.5 L189.4,80.4 L191.3,76.7 L193.2,77.4 L195.0,63.7 L196.9,65.5 L198.8,80.8 L200.6,84.8 L202.5,74.9 L204.4,77.8 L206.3,70.3 L208.1,68.5 L210.0,76.4 L211.9,85.7 L213.8,88.4 L215.6,89.8 L217.5,101.6 L219.4,93.7 L221.3,84.5 L223.1,87.4 L225.0,76.0 L226.9,69.2 L228.8,71.7 L230.6,70.2 L232.5,70.4 L234.4,71.5 L236.2,74.6 L238.1,69.6 L240.0,73.2 L241.9,83.2 L243.7,75.6 L245.6,72.7 L247.5,67.2 L249.4,66.7 L251.2,64.9 L253.1,50.9 L255.0,55.1 L256.9,48.9 L258.7,56.5 L260.6,61.6 L262.5,84.6 L264.4,83.6 L266.2,80.8 L268.1,86.0 L270.0,98.0 L271.8,107.4 L273.7,108.4 L275.6,114.5 L277.5,92.6 L279.3,89.2 L281.2,86.3 L283.1,98.3 L285.0,78.6 L286.8,75.3 L288.7,79.6 L290.6,76.4 L292.5,90.3 L294.3,78.2 L296.2,82.9 L298.1,76.1 L300.0,69.1 L301.8,77.5 L303.7,85.2 L305.6,80.4 L307.4,90.8 L309.3,118.5 L311.2,110.8 L313.1,120.8 L314.9,132.5 L316.8,138.7 L318.7,143.1 L320.6,161.2 L322.4,157.4 L324.3,176.7 L326.2,170.7 L328.1,190.6 L329.9,160.1 L331.8,170.7 L333.7,165.2 L335.5,163.9 L337.4,178.0 L339.3,186.2 L341.2,176.6 L343.0,172.9 L344.9,177.3 L346.8,168.3 L348.7,165.0 L350.5,173.2 L352.4,178.2 L354.3,178.2 L356.2,178.8 L358.0,191.5 L359.9,175.8 L361.8,173.8 L363.7,171.2 L365.5,178.3 L367.4,169.2 L369.3,159.9 L371.1,158.5 L373.0,164.6 L374.9,169.2 L376.8,180.2 L378.6,177.4 L380.5,179.4 L382.4,193.0 L384.3,193.9 L386.1,191.6 L388.0,182.4 L389.9,194.6 L391.8,197.7 L393.6,191.9 L395.5,184.3 L397.4,175.2 L399.3,182.8 L401.1,190.6 L403.0,189.4 L404.9,182.9 L406.7,179.1 L408.6,185.8 L410.5,186.3 L412.4,183.4 L414.2,191.1 L416.1,189.0 L418.0,189.2 L419.9,186.9 L421.7,191.9 L423.6,194.4 L425.5,192.3 L427.4,197.9 L429.2,196.1 L431.1,196.5 L433.0,197.4 L434.9,201.7 L436.7,206.1 L438.6,197.4 L440.5,193.9 L442.3,194.5 L444.2,187.0 L446.1,184.7 L448.0,161.4 L449.8,168.6 L451.7,156.5 L453.6,159.9 L455.5,158.9 L457.3,152.2 L459.2,152.6 L461.1,162.2 L463.0,167.9 L464.8,159.6 L466.7,155.2 L468.6,144.8 L470.5,139.7 L472.3,141.0 L474.2,130.3 L476.1,132.6 L477.9,128.2 L479.8,137.9 L481.7,128.3 L483.6,125.3 L485.4,128.7 L487.3,130.0 L489.2,132.9 L491.1,135.6 L492.9,127.1 L494.8,117.8 L496.7,116.5 L498.6,117.9 L500.4,115.4 L502.3,119.9 L504.2,117.9 L506.0,125.9 L507.9,119.5 L509.8,117.9 L511.7,117.2 L513.5,118.1 L515.4,124.3 L517.3,120.4 L519.2,114.8 L521.0,109.1 L522.9,111.7 L524.8,108.4 L526.7,103.6 L528.5,127.2 L530.4,128.3 L532.3,127.7 L534.2,132.1 L536.0,133.4 L537.9,130.8 L539.8,136.2 L541.6,128.2 L543.5,120.6 L545.4,123.6 L547.3,123.5 L549.1,119.8 L551.0,124.0 L552.9,140.3 L554.8,149.0 L556.6,142.3 L558.5,135.9 L560.4,147.2 L562.3,146.0 L564.1,143.2 L566.0,144.2 L567.9,151.1 L569.8,152.9 L571.6,141.9 L573.5,120.9 L575.4,119.8 L577.2,117.3 L579.1,114.6 L581.0,106.1 L582.9,88.1 L584.7,93.1 L586.6,89.8 L588.5,90.0 L590.4,86.1 L592.2,76.8 L594.1,87.0 L596.0,77.8 L597.9,75.0 L599.7,58.3 L601.6,61.2 L603.5,62.7 L605.4,58.4 L607.2,45.3 L609.1,35.2 L611.0,52.1 L612.8,60.3 L614.7,60.4 L616.6,62.0 L618.5,52.6 L620.3,55.9 L622.2,69.2 L624.1,59.0 L626.0,53.1 L627.8,56.9 L629.7,61.7 L631.6,58.1 L633.5,48.2 L635.3,51.8 L637.2,59.1 L639.1,59.7 L641.0,59.3 L642.8,53.4 L644.7,37.3 L646.6,34.5 L648.4,28.8 L650.3,42.7 L652.2,46.9 L654.1,45.8 L655.9,46.4 L657.8,47.3 L659.7,65.3 L661.6,62.9 L663.4,74.3 L665.3,74.7 L667.2,67.5 L669.1,67.4 L670.9,81.5 L672.8,77.0 L674.7,80.0 L676.5,69.0 L678.4,92.6 L680.3,88.3 L682.2,92.2 L684.0,71.1 L685.9,72.8 L687.8,76.7 L689.7,80.3 L691.5,89.0 L693.4,116.7 L695.3,115.6 L697.2,115.3 L699.0,107.3 L700.9,109.0 L702.8,122.2 L704.7,121.8 L706.5,117.9 L708.4,109.3 L710.3,123.5 L712.1,127.3 L714.0,121.9 L715.9,121.1 L717.8,125.7 L719.6,126.9 L721.5,125.1 L723.4,129.2 L725.3,118.9 L727.1,118.4 L729.0,109.1 L730.9,104.2 L732.8,107.0 L734.6,109.9 L736.5,103.8 L738.4,122.0 L740.3,123.2 L742.1,121.7 L744.0,127.4 L744.0,220 L62.0,220 Z" fill="url(#areaGrad)" />
+  <path d="M62.0,209.2 L63.9,191.0 L65.7,192.2 L67.6,199.6 L69.5,188.9 L71.4,180.2 L73.2,163.4 L75.1,158.7 L77.0,155.0 L78.9,167.4 L80.7,193.4 L82.6,181.7 L84.5,178.5 L86.4,161.7 L88.2,179.7 L90.1,174.8 L92.0,178.6 L93.9,178.1 L95.7,175.0 L97.6,180.6 L99.5,197.0 L101.3,189.5 L103.2,194.8 L105.1,196.5 L107.0,188.0 L108.8,194.4 L110.7,206.4 L112.6,192.5 L114.5,181.0 L116.3,184.8 L118.2,193.5 L120.1,187.7 L122.0,180.3 L123.8,171.6 L125.7,171.5 L127.6,170.5 L129.5,156.9 L131.3,166.3 L133.2,145.8 L135.1,125.4 L136.9,134.4 L138.8,122.5 L140.7,124.3 L142.6,126.5 L144.4,117.5 L146.3,119.5 L148.2,118.0 L150.1,105.1 L151.9,103.4 L153.8,86.8 L155.7,78.4 L157.6,73.5 L159.4,96.7 L161.3,126.4 L163.2,113.6 L165.0,113.6 L166.9,124.3 L168.8,125.0 L170.7,141.1 L172.5,118.6 L174.4,122.5 L176.3,105.8 L178.2,123.1 L180.0,118.8 L181.9,118.7 L183.8,109.9 L185.7,108.1 L187.5,93.5 L189.4,80.4 L191.3,76.7 L193.2,77.4 L195.0,63.7 L196.9,65.5 L198.8,80.8 L200.6,84.8 L202.5,74.9 L204.4,77.8 L206.3,70.3 L208.1,68.5 L210.0,76.4 L211.9,85.7 L213.8,88.4 L215.6,89.8 L217.5,101.6 L219.4,93.7 L221.3,84.5 L223.1,87.4 L225.0,76.0 L226.9,69.2 L228.8,71.7 L230.6,70.2 L232.5,70.4 L234.4,71.5 L236.2,74.6 L238.1,69.6 L240.0,73.2 L241.9,83.2 L243.7,75.6 L245.6,72.7 L247.5,67.2 L249.4,66.7 L251.2,64.9 L253.1,50.9 L255.0,55.1 L256.9,48.9 L258.7,56.5 L260.6,61.6 L262.5,84.6 L264.4,83.6 L266.2,80.8 L268.1,86.0 L270.0,98.0 L271.8,107.4 L273.7,108.4 L275.6,114.5 L277.5,92.6 L279.3,89.2 L281.2,86.3 L283.1,98.3 L285.0,78.6 L286.8,75.3 L288.7,79.6 L290.6,76.4 L292.5,90.3 L294.3,78.2 L296.2,82.9 L298.1,76.1 L300.0,69.1 L301.8,77.5 L303.7,85.2 L305.6,80.4 L307.4,90.8 L309.3,118.5 L311.2,110.8 L313.1,120.8 L314.9,132.5 L316.8,138.7 L318.7,143.1 L320.6,161.2 L322.4,157.4 L324.3,176.7 L326.2,170.7 L328.1,190.6 L329.9,160.1 L331.8,170.7 L333.7,165.2 L335.5,163.9 L337.4,178.0 L339.3,186.2 L341.2,176.6 L343.0,172.9 L344.9,177.3 L346.8,168.3 L348.7,165.0 L350.5,173.2 L352.4,178.2 L354.3,178.2 L356.2,178.8 L358.0,191.5 L359.9,175.8 L361.8,173.8 L363.7,171.2 L365.5,178.3 L367.4,169.2 L369.3,159.9 L371.1,158.5 L373.0,164.6 L374.9,169.2 L376.8,180.2 L378.6,177.4 L380.5,179.4 L382.4,193.0 L384.3,193.9 L386.1,191.6 L388.0,182.4 L389.9,194.6 L391.8,197.7 L393.6,191.9 L395.5,184.3 L397.4,175.2 L399.3,182.8 L401.1,190.6 L403.0,189.4 L404.9,182.9 L406.7,179.1 L408.6,185.8 L410.5,186.3 L412.4,183.4 L414.2,191.1 L416.1,189.0 L418.0,189.2 L419.9,186.9 L421.7,191.9 L423.6,194.4 L425.5,192.3 L427.4,197.9 L429.2,196.1 L431.1,196.5 L433.0,197.4 L434.9,201.7 L436.7,206.1 L438.6,197.4 L440.5,193.9 L442.3,194.5 L444.2,187.0 L446.1,184.7 L448.0,161.4 L449.8,168.6 L451.7,156.5 L453.6,159.9 L455.5,158.9 L457.3,152.2 L459.2,152.6 L461.1,162.2 L463.0,167.9 L464.8,159.6 L466.7,155.2 L468.6,144.8 L470.5,139.7 L472.3,141.0 L474.2,130.3 L476.1,132.6 L477.9,128.2 L479.8,137.9 L481.7,128.3 L483.6,125.3 L485.4,128.7 L487.3,130.0 L489.2,132.9 L491.1,135.6 L492.9,127.1 L494.8,117.8 L496.7,116.5 L498.6,117.9 L500.4,115.4 L502.3,119.9 L504.2,117.9 L506.0,125.9 L507.9,119.5 L509.8,117.9 L511.7,117.2 L513.5,118.1 L515.4,124.3 L517.3,120.4 L519.2,114.8 L521.0,109.1 L522.9,111.7 L524.8,108.4 L526.7,103.6 L528.5,127.2 L530.4,128.3 L532.3,127.7 L534.2,132.1 L536.0,133.4 L537.9,130.8 L539.8,136.2 L541.6,128.2 L543.5,120.6 L545.4,123.6 L547.3,123.5 L549.1,119.8 L551.0,124.0 L552.9,140.3 L554.8,149.0 L556.6,142.3 L558.5,135.9 L560.4,147.2 L562.3,146.0 L564.1,143.2 L566.0,144.2 L567.9,151.1 L569.8,152.9 L571.6,141.9 L573.5,120.9 L575.4,119.8 L577.2,117.3 L579.1,114.6 L581.0,106.1 L582.9,88.1 L584.7,93.1 L586.6,89.8 L588.5,90.0 L590.4,86.1 L592.2,76.8 L594.1,87.0 L596.0,77.8 L597.9,75.0 L599.7,58.3 L601.6,61.2 L603.5,62.7 L605.4,58.4 L607.2,45.3 L609.1,35.2 L611.0,52.1 L612.8,60.3 L614.7,60.4 L616.6,62.0 L618.5,52.6 L620.3,55.9 L622.2,69.2 L624.1,59.0 L626.0,53.1 L627.8,56.9 L629.7,61.7 L631.6,58.1 L633.5,48.2 L635.3,51.8 L637.2,59.1 L639.1,59.7 L641.0,59.3 L642.8,53.4 L644.7,37.3 L646.6,34.5 L648.4,28.8 L650.3,42.7 L652.2,46.9 L654.1,45.8 L655.9,46.4 L657.8,47.3 L659.7,65.3 L661.6,62.9 L663.4,74.3 L665.3,74.7 L667.2,67.5 L669.1,67.4 L670.9,81.5 L672.8,77.0 L674.7,80.0 L676.5,69.0 L678.4,92.6 L680.3,88.3 L682.2,92.2 L684.0,71.1 L685.9,72.8 L687.8,76.7 L689.7,80.3 L691.5,89.0 L693.4,116.7 L695.3,115.6 L697.2,115.3 L699.0,107.3 L700.9,109.0 L702.8,122.2 L704.7,121.8 L706.5,117.9 L708.4,109.3 L710.3,123.5 L712.1,127.3 L714.0,121.9 L715.9,121.1 L717.8,125.7 L719.6,126.9 L721.5,125.1 L723.4,129.2 L725.3,118.9 L727.1,118.4 L729.0,109.1 L730.9,104.2 L732.8,107.0 L734.6,109.9 L736.5,103.8 L738.4,122.0 L740.3,123.2 L742.1,121.7 L744.0,127.4 L744.0,220 L62.0,220 Z" fill="url(#areaGrad-usd)" />
   <path d="M62.0,209.2 L63.9,191.0 L65.7,192.2 L67.6,199.6 L69.5,188.9 L71.4,180.2 L73.2,163.4 L75.1,158.7 L77.0,155.0 L78.9,167.4 L80.7,193.4 L82.6,181.7 L84.5,178.5 L86.4,161.7 L88.2,179.7 L90.1,174.8 L92.0,178.6 L93.9,178.1 L95.7,175.0 L97.6,180.6 L99.5,197.0 L101.3,189.5 L103.2,194.8 L105.1,196.5 L107.0,188.0 L108.8,194.4 L110.7,206.4 L112.6,192.5 L114.5,181.0 L116.3,184.8 L118.2,193.5 L120.1,187.7 L122.0,180.3 L123.8,171.6 L125.7,171.5 L127.6,170.5 L129.5,156.9 L131.3,166.3 L133.2,145.8 L135.1,125.4 L136.9,134.4 L138.8,122.5 L140.7,124.3 L142.6,126.5 L144.4,117.5 L146.3,119.5 L148.2,118.0 L150.1,105.1 L151.9,103.4 L153.8,86.8 L155.7,78.4 L157.6,73.5 L159.4,96.7 L161.3,126.4 L163.2,113.6 L165.0,113.6 L166.9,124.3 L168.8,125.0 L170.7,141.1 L172.5,118.6 L174.4,122.5 L176.3,105.8 L178.2,123.1 L180.0,118.8 L181.9,118.7 L183.8,109.9 L185.7,108.1 L187.5,93.5 L189.4,80.4 L191.3,76.7 L193.2,77.4 L195.0,63.7 L196.9,65.5 L198.8,80.8 L200.6,84.8 L202.5,74.9 L204.4,77.8 L206.3,70.3 L208.1,68.5 L210.0,76.4 L211.9,85.7 L213.8,88.4 L215.6,89.8 L217.5,101.6 L219.4,93.7 L221.3,84.5 L223.1,87.4 L225.0,76.0 L226.9,69.2 L228.8,71.7 L230.6,70.2 L232.5,70.4 L234.4,71.5 L236.2,74.6 L238.1,69.6 L240.0,73.2 L241.9,83.2 L243.7,75.6 L245.6,72.7 L247.5,67.2 L249.4,66.7 L251.2,64.9 L253.1,50.9 L255.0,55.1 L256.9,48.9 L258.7,56.5 L260.6,61.6 L262.5,84.6 L264.4,83.6 L266.2,80.8 L268.1,86.0 L270.0,98.0 L271.8,107.4 L273.7,108.4 L275.6,114.5 L277.5,92.6 L279.3,89.2 L281.2,86.3 L283.1,98.3 L285.0,78.6 L286.8,75.3 L288.7,79.6 L290.6,76.4 L292.5,90.3 L294.3,78.2 L296.2,82.9 L298.1,76.1 L300.0,69.1 L301.8,77.5 L303.7,85.2 L305.6,80.4 L307.4,90.8 L309.3,118.5 L311.2,110.8 L313.1,120.8 L314.9,132.5 L316.8,138.7 L318.7,143.1 L320.6,161.2 L322.4,157.4 L324.3,176.7 L326.2,170.7 L328.1,190.6 L329.9,160.1 L331.8,170.7 L333.7,165.2 L335.5,163.9 L337.4,178.0 L339.3,186.2 L341.2,176.6 L343.0,172.9 L344.9,177.3 L346.8,168.3 L348.7,165.0 L350.5,173.2 L352.4,178.2 L354.3,178.2 L356.2,178.8 L358.0,191.5 L359.9,175.8 L361.8,173.8 L363.7,171.2 L365.5,178.3 L367.4,169.2 L369.3,159.9 L371.1,158.5 L373.0,164.6 L374.9,169.2 L376.8,180.2 L378.6,177.4 L380.5,179.4 L382.4,193.0 L384.3,193.9 L386.1,191.6 L388.0,182.4 L389.9,194.6 L391.8,197.7 L393.6,191.9 L395.5,184.3 L397.4,175.2 L399.3,182.8 L401.1,190.6 L403.0,189.4 L404.9,182.9 L406.7,179.1 L408.6,185.8 L410.5,186.3 L412.4,183.4 L414.2,191.1 L416.1,189.0 L418.0,189.2 L419.9,186.9 L421.7,191.9 L423.6,194.4 L425.5,192.3 L427.4,197.9 L429.2,196.1 L431.1,196.5 L433.0,197.4 L434.9,201.7 L436.7,206.1 L438.6,197.4 L440.5,193.9 L442.3,194.5 L444.2,187.0 L446.1,184.7 L448.0,161.4 L449.8,168.6 L451.7,156.5 L453.6,159.9 L455.5,158.9 L457.3,152.2 L459.2,152.6 L461.1,162.2 L463.0,167.9 L464.8,159.6 L466.7,155.2 L468.6,144.8 L470.5,139.7 L472.3,141.0 L474.2,130.3 L476.1,132.6 L477.9,128.2 L479.8,137.9 L481.7,128.3 L483.6,125.3 L485.4,128.7 L487.3,130.0 L489.2,132.9 L491.1,135.6 L492.9,127.1 L494.8,117.8 L496.7,116.5 L498.6,117.9 L500.4,115.4 L502.3,119.9 L504.2,117.9 L506.0,125.9 L507.9,119.5 L509.8,117.9 L511.7,117.2 L513.5,118.1 L515.4,124.3 L517.3,120.4 L519.2,114.8 L521.0,109.1 L522.9,111.7 L524.8,108.4 L526.7,103.6 L528.5,127.2 L530.4,128.3 L532.3,127.7 L534.2,132.1 L536.0,133.4 L537.9,130.8 L539.8,136.2 L541.6,128.2 L543.5,120.6 L545.4,123.6 L547.3,123.5 L549.1,119.8 L551.0,124.0 L552.9,140.3 L554.8,149.0 L556.6,142.3 L558.5,135.9 L560.4,147.2 L562.3,146.0 L564.1,143.2 L566.0,144.2 L567.9,151.1 L569.8,152.9 L571.6,141.9 L573.5,120.9 L575.4,119.8 L577.2,117.3 L579.1,114.6 L581.0,106.1 L582.9,88.1 L584.7,93.1 L586.6,89.8 L588.5,90.0 L590.4,86.1 L592.2,76.8 L594.1,87.0 L596.0,77.8 L597.9,75.0 L599.7,58.3 L601.6,61.2 L603.5,62.7 L605.4,58.4 L607.2,45.3 L609.1,35.2 L611.0,52.1 L612.8,60.3 L614.7,60.4 L616.6,62.0 L618.5,52.6 L620.3,55.9 L622.2,69.2 L624.1,59.0 L626.0,53.1 L627.8,56.9 L629.7,61.7 L631.6,58.1 L633.5,48.2 L635.3,51.8 L637.2,59.1 L639.1,59.7 L641.0,59.3 L642.8,53.4 L644.7,37.3 L646.6,34.5 L648.4,28.8 L650.3,42.7 L652.2,46.9 L654.1,45.8 L655.9,46.4 L657.8,47.3 L659.7,65.3 L661.6,62.9 L663.4,74.3 L665.3,74.7 L667.2,67.5 L669.1,67.4 L670.9,81.5 L672.8,77.0 L674.7,80.0 L676.5,69.0 L678.4,92.6 L680.3,88.3 L682.2,92.2 L684.0,71.1 L685.9,72.8 L687.8,76.7 L689.7,80.3 L691.5,89.0 L693.4,116.7 L695.3,115.6 L697.2,115.3 L699.0,107.3 L700.9,109.0 L702.8,122.2 L704.7,121.8 L706.5,117.9 L708.4,109.3 L710.3,123.5 L712.1,127.3 L714.0,121.9 L715.9,121.1 L717.8,125.7 L719.6,126.9 L721.5,125.1 L723.4,129.2 L725.3,118.9 L727.1,118.4 L729.0,109.1 L730.9,104.2 L732.8,107.0 L734.6,109.9 L736.5,103.8 L738.4,122.0 L740.3,123.2 L742.1,121.7 L744.0,127.4" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
   <g class="evt-point cat-adoption" transform="translate(133.2,145.8)" tabindex="0" role="img" aria-label="#1 · Feb 8, 2021 — Tesla Buys BTC: Tesla invests $1.5B in Bitcoin and announces it will accept it as payment. Elon Musk at it again!" data-marker="1" data-title="Tesla Buys BTC" data-date="Feb 8, 2021" data-desc="Tesla invests $1.5B in Bitcoin and announces it will accept it as payment. Elon Musk at it again!">
     <title>#1 · Feb 8, 2021 — Tesla Buys BTC: Tesla invests $1.5B in Bitcoin and announces it will accept it as payment. Elon Musk at it again!</title>
@@ -434,7 +447,7 @@ details .answer{padding-top:10px;color:var(--muted);font-size:15px}
 <footer class="site-footer">
   <div class="wrap">
     <div>
-      <span class="label">Data</span><br />
+      <span class="label">Data · BTC / USD</span><br />
       Daily BTC/USD closes updated to December 24, 2026.
     </div>
     <div>
@@ -446,6 +459,297 @@ details .answer{padding-top:10px;color:var(--muted);font-size:15px}
     </div>
   </div>
 </footer>
+</div>
+<div class="currency-view" data-currency-view="eur">
+<a class="skip" href="#contenido-eur">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="btc" aria-hidden="true">₿</span>Bitcoin History</a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="/">Chart</a>
+      <a href="/halving.html">Halving</a>
+      <a href="/en/data.html">Data</a>
+      <a href="/en/cycles.html">Cycles</a>
+      <span class="cur-switch" role="group" aria-label="Currency and format">
+        <button type="button" class="cur-btn" data-currency-set="usd" aria-pressed="false" title="US dollars, American format">USD</button>
+        <button type="button" class="cur-btn active" data-currency-set="eur" aria-pressed="true" title="Euros, European format">EUR</button>
+      </span>
+      <a class="lang" href="/precio-bitcoin-2021.html" hreflang="es">ES</a>
+    </nav>
+  </div>
+</header>
+<main id="contenido-eur">
+  <div class="wrap">
+    <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Home</a></li><li><a href="/en/bitcoin-price-2010.html">Price by year</a></li><li aria-current="page">2021</li></ol></nav>
+    <header class="hero">
+      <span class="label">Historical archive</span>
+      <h1>Bitcoin Price in 2021</h1>
+      <p class="lead">Bitcoin opened 2021 at 23.739,08 € and closed at 41.187,18 €, +73,5% from the opening price.</p>
+      <ul class="year-chips" aria-label="Available years">
+        <li><a href="/en/bitcoin-price-2010.html">2010</a></li><li><a href="/en/bitcoin-price-2011.html">2011</a></li><li><a href="/en/bitcoin-price-2012.html">2012</a></li><li><a href="/en/bitcoin-price-2013.html">2013</a></li><li><a href="/en/bitcoin-price-2014.html">2014</a></li><li><a href="/en/bitcoin-price-2015.html">2015</a></li><li><a href="/en/bitcoin-price-2016.html">2016</a></li><li><a href="/en/bitcoin-price-2017.html">2017</a></li><li><a href="/en/bitcoin-price-2018.html">2018</a></li><li><a href="/en/bitcoin-price-2019.html">2019</a></li><li><a href="/en/bitcoin-price-2020.html">2020</a></li><li><a href="/en/bitcoin-price-2021.html" aria-current="page">2021</a></li><li><a href="/en/bitcoin-price-2022.html">2022</a></li><li><a href="/en/bitcoin-price-2023.html">2023</a></li><li><a href="/en/bitcoin-price-2024.html">2024</a></li><li><a href="/en/bitcoin-price-2025.html">2025</a></li><li><a href="/en/bitcoin-price-2026.html">2026</a></li>
+      </ul>
+    </header>
+
+    <section aria-label="Year summary">
+      <div class="cards">
+        <div class="stat"><span class="label">Open</span><div class="value">23.739,08 €</div><div class="sub">Jan 1</div></div>
+<div class="stat"><span class="label">Close</span><div class="value">41.187,18 €</div><div class="sub">Dec 31</div></div>
+<div class="stat"><span class="label">Yearly change</span><div class="value"><span class="pos">+73,5%</span></div><div class="sub">close vs. open</div></div>
+<div class="stat"><span class="label">High</span><div class="value">58.637,86 €</div><div class="sub">November 10</div></div>
+<div class="stat"><span class="label">Low</span><div class="value">23.739,08 €</div><div class="sub">January 1</div></div>
+<div class="stat"><span class="label">Max drawdown</span><div class="value"><span class="neg">−52,3%</span></div><div class="sub">Apr 15 → Jul 20</div></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="grafico-2021">
+      <div class="accent-line"><span class="label">Chart</span></div>
+      <h2 id="grafico-2021">Bitcoin price evolution in 2021</h2>
+      <p>Daily closing prices converted to euros at historical ECB EUR/USD rates, not adjusted for inflation. The 58.637,86 € high on November 10, 2021 was a new all-time high at the time.</p>
+      <figure class="chart">
+<svg viewBox="0 0 760 250" role="img" aria-label="Line chart of Bitcoin's price during 2021: low 23.739,08 € and high 58.637,86 €. Includes 6 numbered historical events on the curve." preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <linearGradient id="areaGrad-eur" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--accent)" stop-opacity=".28" />
+      <stop offset="100%" stop-color="var(--accent)" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <line x1="62" y1="220.0" x2="744" y2="220.0" stroke="currentColor" stroke-opacity=".13" stroke-dasharray="3 4" /><text x="54" y="223.5" text-anchor="end" font-size="10.5" fill="currentColor" fill-opacity=".62">21,6 mil €</text>
+  <line x1="62" y1="152.7" x2="744" y2="152.7" stroke="currentColor" stroke-opacity=".13" stroke-dasharray="3 4" /><text x="54" y="156.2" text-anchor="end" font-size="10.5" fill="currentColor" fill-opacity=".62">34,7 mil €</text>
+  <line x1="62" y1="85.3" x2="744" y2="85.3" stroke="currentColor" stroke-opacity=".13" stroke-dasharray="3 4" /><text x="54" y="88.8" text-anchor="end" font-size="10.5" fill="currentColor" fill-opacity=".62">47,7 mil €</text>
+  <line x1="62" y1="18.0" x2="744" y2="18.0" stroke="currentColor" stroke-opacity=".13" stroke-dasharray="3 4" /><text x="54" y="21.5" text-anchor="end" font-size="10.5" fill="currentColor" fill-opacity=".62">60,7 mil €</text>
+  <path d="M62.0,209.2 L63.9,192.8 L65.7,193.9 L67.6,200.8 L69.5,190.9 L71.4,183.8 L73.2,167.9 L75.1,163.3 L77.0,160.0 L78.9,171.2 L80.7,193.7 L82.6,183.0 L84.5,180.2 L86.4,164.4 L88.2,180.8 L90.1,176.3 L92.0,179.8 L93.9,178.5 L95.7,176.6 L97.6,181.3 L99.5,196.9 L101.3,190.1 L103.2,195.0 L105.1,196.5 L107.0,188.6 L108.8,194.5 L110.7,205.1 L112.6,192.1 L114.5,182.1 L116.3,185.5 L118.2,193.5 L120.1,187.6 L122.0,180.3 L123.8,171.9 L125.7,171.6 L127.6,170.5 L129.5,157.9 L131.3,166.6 L133.2,148.3 L135.1,130.9 L136.9,139.5 L138.8,128.9 L140.7,129.9 L142.6,131.9 L144.4,123.7 L146.3,125.9 L148.2,124.8 L150.1,111.5 L151.9,110.3 L153.8,96.2 L155.7,88.6 L157.6,84.1 L159.4,105.1 L161.3,132.4 L163.2,120.7 L165.0,122.2 L166.9,130.2 L168.8,130.8 L170.7,145.4 L172.5,123.8 L174.4,126.9 L176.3,111.9 L178.2,127.6 L180.0,121.9 L181.9,121.9 L183.8,113.7 L185.7,110.6 L187.5,97.6 L189.4,85.3 L191.3,83.5 L193.2,83.4 L195.0,70.7 L196.9,72.4 L198.8,86.3 L200.6,90.2 L202.5,80.5 L204.4,83.4 L206.3,75.9 L208.1,74.3 L210.0,81.6 L211.9,91.0 L213.8,92.6 L215.6,92.8 L217.5,103.4 L219.4,95.6 L221.3,86.9 L223.1,89.6 L225.0,79.0 L226.9,71.6 L228.8,73.6 L230.6,72.7 L232.5,72.9 L234.4,73.9 L236.2,76.8 L238.1,72.2 L240.0,77.0 L241.9,87.8 L243.7,80.5 L245.6,78.1 L247.5,73.0 L249.4,72.5 L251.2,71.2 L253.1,58.0 L255.0,63.4 L256.9,57.9 L258.7,65.2 L260.6,69.9 L262.5,91.1 L264.4,91.3 L266.2,89.0 L268.1,92.9 L270.0,104.7 L271.8,113.7 L273.7,114.6 L275.6,120.2 L277.5,100.5 L279.3,97.4 L281.2,94.4 L283.1,106.5 L285.0,87.6 L286.8,84.5 L288.7,88.5 L290.6,84.7 L292.5,97.2 L294.3,85.7 L296.2,91.1 L298.1,84.8 L300.0,78.4 L301.8,86.1 L303.7,95.3 L305.6,91.0 L307.4,99.4 L309.3,124.2 L311.2,117.9 L313.1,126.9 L314.9,137.7 L316.8,143.6 L318.7,148.8 L320.6,165.1 L322.4,161.6 L324.3,178.8 L326.2,173.4 L328.1,191.5 L329.9,164.1 L331.8,174.4 L333.7,168.9 L335.5,167.4 L337.4,179.5 L339.3,186.9 L341.2,178.2 L343.0,175.5 L344.9,179.8 L346.8,171.2 L348.7,168.2 L350.5,174.8 L352.4,179.3 L354.3,179.3 L356.2,180.4 L358.0,192.2 L359.9,178.1 L361.8,176.0 L363.7,173.0 L365.5,179.5 L367.4,171.2 L369.3,162.5 L371.1,161.2 L373.0,167.0 L374.9,168.6 L376.8,178.4 L378.6,175.7 L380.5,177.6 L382.4,190.2 L384.3,191.0 L386.1,189.6 L388.0,180.9 L389.9,192.3 L391.8,195.2 L393.6,189.9 L395.5,182.3 L397.4,173.5 L399.3,180.6 L401.1,187.8 L403.0,186.0 L404.9,179.9 L406.7,176.4 L408.6,183.2 L410.5,183.3 L412.4,180.5 L414.2,187.8 L416.1,186.1 L418.0,186.2 L419.9,184.1 L421.7,188.7 L423.6,190.9 L425.5,188.6 L427.4,193.8 L429.2,192.0 L431.1,192.4 L433.0,193.3 L434.9,196.9 L436.7,201.1 L438.6,192.9 L440.5,189.7 L442.3,190.1 L444.2,183.0 L446.1,180.9 L448.0,159.3 L449.8,166.3 L451.7,155.0 L453.6,159.1 L455.5,158.4 L457.3,152.2 L459.2,152.5 L461.1,161.5 L463.0,166.7 L464.8,158.7 L466.7,154.4 L468.6,144.0 L470.5,139.2 L472.3,140.4 L474.2,129.6 L476.1,131.1 L477.9,126.9 L479.8,136.3 L481.7,127.7 L483.6,125.0 L485.4,128.2 L487.3,129.5 L489.2,132.1 L491.1,133.9 L492.9,125.5 L494.8,116.2 L496.7,115.0 L498.6,116.3 L500.4,114.7 L502.3,119.5 L504.2,117.5 L506.0,125.6 L507.9,119.4 L509.8,118.0 L511.7,117.3 L513.5,118.8 L515.4,125.2 L517.3,121.2 L519.2,116.5 L521.0,111.7 L522.9,114.1 L524.8,111.1 L526.7,106.4 L528.5,128.4 L530.4,128.8 L532.3,128.5 L534.2,132.6 L536.0,133.8 L537.9,131.5 L539.8,135.4 L541.6,128.5 L543.5,121.6 L545.4,123.4 L547.3,123.5 L549.1,120.1 L551.0,124.0 L552.9,138.2 L554.8,146.9 L556.6,140.4 L558.5,134.1 L560.4,144.8 L562.3,143.7 L564.1,141.1 L566.0,141.6 L567.9,147.9 L569.8,149.2 L571.6,137.5 L573.5,117.8 L575.4,116.8 L577.2,114.4 L579.1,112.4 L581.0,103.7 L582.9,85.2 L584.7,90.5 L586.6,87.5 L588.5,87.6 L590.4,83.9 L592.2,75.1 L594.1,84.5 L596.0,75.9 L597.9,74.1 L599.7,58.1 L601.6,60.9 L603.5,62.3 L605.4,58.2 L607.2,47.0 L609.1,36.6 L611.0,53.0 L612.8,60.6 L614.7,60.7 L616.6,62.3 L618.5,52.7 L620.3,56.2 L622.2,68.8 L624.1,58.6 L626.0,54.2 L627.8,57.8 L629.7,62.3 L631.6,57.4 L633.5,48.5 L635.3,51.3 L637.2,58.1 L639.1,57.5 L641.0,57.1 L642.8,51.4 L644.7,37.5 L646.6,34.8 L648.4,28.8 L650.3,39.7 L652.2,43.4 L654.1,42.3 L655.9,42.9 L657.8,43.7 L659.7,59.3 L661.6,55.6 L663.4,67.5 L665.3,66.1 L667.2,59.1 L669.1,59.0 L670.9,73.0 L672.8,68.1 L674.7,69.9 L676.5,59.5 L678.4,84.2 L680.3,80.0 L682.2,83.8 L684.0,62.7 L685.9,66.5 L687.8,69.1 L689.7,73.2 L691.5,80.7 L693.4,107.8 L695.3,106.8 L697.2,106.4 L699.0,97.8 L700.9,100.4 L702.8,113.6 L704.7,112.5 L706.5,108.7 L708.4,100.2 L710.3,114.3 L712.1,118.5 L714.0,112.3 L715.9,113.0 L717.8,117.4 L719.6,118.6 L721.5,116.8 L723.4,119.7 L725.3,110.1 L727.1,109.7 L729.0,100.8 L730.9,96.1 L732.8,98.8 L734.6,101.7 L736.5,95.6 L738.4,113.9 L740.3,114.5 L742.1,113.6 L744.0,119.0 L744.0,220 L62.0,220 Z" fill="url(#areaGrad-eur)" />
+  <path d="M62.0,209.2 L63.9,192.8 L65.7,193.9 L67.6,200.8 L69.5,190.9 L71.4,183.8 L73.2,167.9 L75.1,163.3 L77.0,160.0 L78.9,171.2 L80.7,193.7 L82.6,183.0 L84.5,180.2 L86.4,164.4 L88.2,180.8 L90.1,176.3 L92.0,179.8 L93.9,178.5 L95.7,176.6 L97.6,181.3 L99.5,196.9 L101.3,190.1 L103.2,195.0 L105.1,196.5 L107.0,188.6 L108.8,194.5 L110.7,205.1 L112.6,192.1 L114.5,182.1 L116.3,185.5 L118.2,193.5 L120.1,187.6 L122.0,180.3 L123.8,171.9 L125.7,171.6 L127.6,170.5 L129.5,157.9 L131.3,166.6 L133.2,148.3 L135.1,130.9 L136.9,139.5 L138.8,128.9 L140.7,129.9 L142.6,131.9 L144.4,123.7 L146.3,125.9 L148.2,124.8 L150.1,111.5 L151.9,110.3 L153.8,96.2 L155.7,88.6 L157.6,84.1 L159.4,105.1 L161.3,132.4 L163.2,120.7 L165.0,122.2 L166.9,130.2 L168.8,130.8 L170.7,145.4 L172.5,123.8 L174.4,126.9 L176.3,111.9 L178.2,127.6 L180.0,121.9 L181.9,121.9 L183.8,113.7 L185.7,110.6 L187.5,97.6 L189.4,85.3 L191.3,83.5 L193.2,83.4 L195.0,70.7 L196.9,72.4 L198.8,86.3 L200.6,90.2 L202.5,80.5 L204.4,83.4 L206.3,75.9 L208.1,74.3 L210.0,81.6 L211.9,91.0 L213.8,92.6 L215.6,92.8 L217.5,103.4 L219.4,95.6 L221.3,86.9 L223.1,89.6 L225.0,79.0 L226.9,71.6 L228.8,73.6 L230.6,72.7 L232.5,72.9 L234.4,73.9 L236.2,76.8 L238.1,72.2 L240.0,77.0 L241.9,87.8 L243.7,80.5 L245.6,78.1 L247.5,73.0 L249.4,72.5 L251.2,71.2 L253.1,58.0 L255.0,63.4 L256.9,57.9 L258.7,65.2 L260.6,69.9 L262.5,91.1 L264.4,91.3 L266.2,89.0 L268.1,92.9 L270.0,104.7 L271.8,113.7 L273.7,114.6 L275.6,120.2 L277.5,100.5 L279.3,97.4 L281.2,94.4 L283.1,106.5 L285.0,87.6 L286.8,84.5 L288.7,88.5 L290.6,84.7 L292.5,97.2 L294.3,85.7 L296.2,91.1 L298.1,84.8 L300.0,78.4 L301.8,86.1 L303.7,95.3 L305.6,91.0 L307.4,99.4 L309.3,124.2 L311.2,117.9 L313.1,126.9 L314.9,137.7 L316.8,143.6 L318.7,148.8 L320.6,165.1 L322.4,161.6 L324.3,178.8 L326.2,173.4 L328.1,191.5 L329.9,164.1 L331.8,174.4 L333.7,168.9 L335.5,167.4 L337.4,179.5 L339.3,186.9 L341.2,178.2 L343.0,175.5 L344.9,179.8 L346.8,171.2 L348.7,168.2 L350.5,174.8 L352.4,179.3 L354.3,179.3 L356.2,180.4 L358.0,192.2 L359.9,178.1 L361.8,176.0 L363.7,173.0 L365.5,179.5 L367.4,171.2 L369.3,162.5 L371.1,161.2 L373.0,167.0 L374.9,168.6 L376.8,178.4 L378.6,175.7 L380.5,177.6 L382.4,190.2 L384.3,191.0 L386.1,189.6 L388.0,180.9 L389.9,192.3 L391.8,195.2 L393.6,189.9 L395.5,182.3 L397.4,173.5 L399.3,180.6 L401.1,187.8 L403.0,186.0 L404.9,179.9 L406.7,176.4 L408.6,183.2 L410.5,183.3 L412.4,180.5 L414.2,187.8 L416.1,186.1 L418.0,186.2 L419.9,184.1 L421.7,188.7 L423.6,190.9 L425.5,188.6 L427.4,193.8 L429.2,192.0 L431.1,192.4 L433.0,193.3 L434.9,196.9 L436.7,201.1 L438.6,192.9 L440.5,189.7 L442.3,190.1 L444.2,183.0 L446.1,180.9 L448.0,159.3 L449.8,166.3 L451.7,155.0 L453.6,159.1 L455.5,158.4 L457.3,152.2 L459.2,152.5 L461.1,161.5 L463.0,166.7 L464.8,158.7 L466.7,154.4 L468.6,144.0 L470.5,139.2 L472.3,140.4 L474.2,129.6 L476.1,131.1 L477.9,126.9 L479.8,136.3 L481.7,127.7 L483.6,125.0 L485.4,128.2 L487.3,129.5 L489.2,132.1 L491.1,133.9 L492.9,125.5 L494.8,116.2 L496.7,115.0 L498.6,116.3 L500.4,114.7 L502.3,119.5 L504.2,117.5 L506.0,125.6 L507.9,119.4 L509.8,118.0 L511.7,117.3 L513.5,118.8 L515.4,125.2 L517.3,121.2 L519.2,116.5 L521.0,111.7 L522.9,114.1 L524.8,111.1 L526.7,106.4 L528.5,128.4 L530.4,128.8 L532.3,128.5 L534.2,132.6 L536.0,133.8 L537.9,131.5 L539.8,135.4 L541.6,128.5 L543.5,121.6 L545.4,123.4 L547.3,123.5 L549.1,120.1 L551.0,124.0 L552.9,138.2 L554.8,146.9 L556.6,140.4 L558.5,134.1 L560.4,144.8 L562.3,143.7 L564.1,141.1 L566.0,141.6 L567.9,147.9 L569.8,149.2 L571.6,137.5 L573.5,117.8 L575.4,116.8 L577.2,114.4 L579.1,112.4 L581.0,103.7 L582.9,85.2 L584.7,90.5 L586.6,87.5 L588.5,87.6 L590.4,83.9 L592.2,75.1 L594.1,84.5 L596.0,75.9 L597.9,74.1 L599.7,58.1 L601.6,60.9 L603.5,62.3 L605.4,58.2 L607.2,47.0 L609.1,36.6 L611.0,53.0 L612.8,60.6 L614.7,60.7 L616.6,62.3 L618.5,52.7 L620.3,56.2 L622.2,68.8 L624.1,58.6 L626.0,54.2 L627.8,57.8 L629.7,62.3 L631.6,57.4 L633.5,48.5 L635.3,51.3 L637.2,58.1 L639.1,57.5 L641.0,57.1 L642.8,51.4 L644.7,37.5 L646.6,34.8 L648.4,28.8 L650.3,39.7 L652.2,43.4 L654.1,42.3 L655.9,42.9 L657.8,43.7 L659.7,59.3 L661.6,55.6 L663.4,67.5 L665.3,66.1 L667.2,59.1 L669.1,59.0 L670.9,73.0 L672.8,68.1 L674.7,69.9 L676.5,59.5 L678.4,84.2 L680.3,80.0 L682.2,83.8 L684.0,62.7 L685.9,66.5 L687.8,69.1 L689.7,73.2 L691.5,80.7 L693.4,107.8 L695.3,106.8 L697.2,106.4 L699.0,97.8 L700.9,100.4 L702.8,113.6 L704.7,112.5 L706.5,108.7 L708.4,100.2 L710.3,114.3 L712.1,118.5 L714.0,112.3 L715.9,113.0 L717.8,117.4 L719.6,118.6 L721.5,116.8 L723.4,119.7 L725.3,110.1 L727.1,109.7 L729.0,100.8 L730.9,96.1 L732.8,98.8 L734.6,101.7 L736.5,95.6 L738.4,113.9 L740.3,114.5 L742.1,113.6 L744.0,119.0" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <g class="evt-point cat-adoption" transform="translate(133.2,148.3)" tabindex="0" role="img" aria-label="#1 · Feb 8, 2021 — Tesla Buys BTC: Tesla invests $1.5B in Bitcoin and announces it will accept it as payment. Elon Musk at it again!" data-marker="1" data-title="Tesla Buys BTC" data-date="Feb 8, 2021" data-desc="Tesla invests $1.5B in Bitcoin and announces it will accept it as payment. Elon Musk at it again!">
+    <title>#1 · Feb 8, 2021 — Tesla Buys BTC: Tesla invests $1.5B in Bitcoin and announces it will accept it as payment. Elon Musk at it again!</title>
+    <circle class="evt-halo" r="11" />
+    <circle class="evt-dot" r="5.5" />
+    <text class="evt-num" x="0.0" y="-12.0" text-anchor="middle">1</text>
+  </g>
+  <g class="evt-point cat-adoption" transform="translate(255.0,63.4)" tabindex="0" role="img" aria-label="#2 · Apr 14, 2021 — Coinbase on NASDAQ: Coinbase becomes the first major crypto company to go public. A bridge between Wall Street and the crypto space!" data-marker="2" data-title="Coinbase on NASDAQ" data-date="Apr 14, 2021" data-desc="Coinbase becomes the first major crypto company to go public. A bridge between Wall Street and the crypto space!">
+    <title>#2 · Apr 14, 2021 — Coinbase on NASDAQ: Coinbase becomes the first major crypto company to go public. A bridge between Wall Street and the crypto space!</title>
+    <circle class="evt-halo" r="11" />
+    <circle class="evt-dot" r="5.5" />
+    <text class="evt-num" x="0.0" y="-12.0" text-anchor="middle">2</text>
+  </g>
+  <g class="evt-point cat-regulation" transform="translate(324.3,178.8)" tabindex="0" role="img" aria-label="#3 · May 21, 2021 — China Bans Mining: China orders the shutdown of Bitcoin mining farms. The great miner exodus to the West!" data-marker="3" data-title="China Bans Mining" data-date="May 21, 2021" data-desc="China orders the shutdown of Bitcoin mining farms. The great miner exodus to the West!">
+    <title>#3 · May 21, 2021 — China Bans Mining: China orders the shutdown of Bitcoin mining farms. The great miner exodus to the West!</title>
+    <circle class="evt-halo" r="11" />
+    <circle class="evt-dot" r="5.5" />
+    <text class="evt-num" x="0.0" y="-12.0" text-anchor="middle">3</text>
+  </g>
+  <g class="evt-point cat-adoption" transform="translate(359.9,178.1)" tabindex="0" role="img" aria-label="#4 · Jun 9, 2021 — Bitcoin Legal in El Salvador: El Salvador becomes the first country to accept Bitcoin as official currency. A bold national experiment!" data-marker="4" data-title="Bitcoin Legal in El Salvador" data-date="Jun 9, 2021" data-desc="El Salvador becomes the first country to accept Bitcoin as official currency. A bold national experiment!">
+    <title>#4 · Jun 9, 2021 — Bitcoin Legal in El Salvador: El Salvador becomes the first country to accept Bitcoin as official currency. A bold national experiment!</title>
+    <circle class="evt-halo" r="11" />
+    <circle class="evt-dot" r="5.5" />
+    <text class="evt-num" x="0.0" y="-12.0" text-anchor="middle">4</text>
+  </g>
+  <g class="evt-point cat-market" transform="translate(648.4,28.8)" tabindex="0" role="img" aria-label="#5 · Nov 10, 2021 — All-Time High (ATH): BTC reaches $68,789.63, its all-time high to date. The summit of the mountain, for now!" data-marker="5" data-title="All-Time High (ATH)" data-date="Nov 10, 2021" data-desc="BTC reaches $68,789.63, its all-time high to date. The summit of the mountain, for now!">
+    <title>#5 · Nov 10, 2021 — All-Time High (ATH): BTC reaches $68,789.63, its all-time high to date. The summit of the mountain, for now!</title>
+    <circle class="evt-halo" r="11" />
+    <circle class="evt-dot" r="5.5" />
+    <text class="evt-num" x="0.0" y="-12.0" text-anchor="middle">5</text>
+  </g>
+  <g class="evt-point cat-technology" transform="translate(655.9,42.9)" tabindex="0" role="img" aria-label="#6 · Nov 14, 2021 — Taproot Activation: Taproot is activated, Bitcoin's biggest upgrade in years. Better privacy and more efficient smart contracts!" data-marker="6" data-title="Taproot Activation" data-date="Nov 14, 2021" data-desc="Taproot is activated, Bitcoin's biggest upgrade in years. Better privacy and more efficient smart contracts!">
+    <title>#6 · Nov 14, 2021 — Taproot Activation: Taproot is activated, Bitcoin's biggest upgrade in years. Better privacy and more efficient smart contracts!</title>
+    <circle class="evt-halo" r="11" />
+    <circle class="evt-dot" r="5.5" />
+    <text class="evt-num" x="0.0" y="-12.0" text-anchor="middle">6</text>
+  </g>
+  <text x="62.0" y="242" text-anchor="start" font-size="10.5" fill="currentColor" fill-opacity=".62">Jan 1</text>
+  <text x="288.7" y="242" text-anchor="middle" font-size="10.5" fill="currentColor" fill-opacity=".62">May 2</text>
+  <text x="517.3" y="242" text-anchor="middle" font-size="10.5" fill="currentColor" fill-opacity=".62">Sep 1</text>
+  <text x="744.0" y="242" text-anchor="end" font-size="10.5" fill="currentColor" fill-opacity=".62">Dec 31</text>
+</svg>
+<figcaption>Daily closes in EUR · 2021 · Numbered points: the year's historical events from the database (hover for details).</figcaption>
+</figure>
+    </section>
+
+    <section class="section" aria-labelledby="meses-2021">
+      <div class="accent-line"><span class="label">Monthly table</span></div>
+      <h2 id="meses-2021">Bitcoin price month by month in 2021</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>Monthly open, close, high and low (EUR). Change measured from the month's open to its close.</caption>
+          <thead><tr><th scope="col">Month</th><th scope="col">Open</th><th scope="col">Close</th><th scope="col">High</th><th scope="col">Low</th><th scope="col">Change</th></tr></thead>
+          <tbody><tr>
+  <th scope="row">January</th>
+  <td>23.739,08 €</td>
+  <td>26.769,47 €</td>
+  <td>33.248,26 €</td>
+  <td>23.739,08 €</td>
+  <td class="pos">+12,8%</td>
+</tr>
+<tr>
+  <th scope="row">February</th>
+  <td>27.918,97 €</td>
+  <td>36.073,36 €</td>
+  <td>47.938,64 €</td>
+  <td>27.918,97 €</td>
+  <td class="pos">+29,2%</td>
+</tr>
+<tr>
+  <th scope="row">March</th>
+  <td>40.267,42 €</td>
+  <td>49.963,72 €</td>
+  <td>50.527,82 €</td>
+  <td>39.526,44 €</td>
+  <td class="pos">+24,1%</td>
+</tr>
+<tr>
+  <th scope="row">April</th>
+  <td>50.144,49 €</td>
+  <td>47.258,94 €</td>
+  <td>53.016,58 €</td>
+  <td>40.953,64 €</td>
+  <td class="neg">−5,8%</td>
+</tr>
+<tr>
+  <th scope="row">May</th>
+  <td>47.858,61 €</td>
+  <td>30.249,51 €</td>
+  <td>49.050,55 €</td>
+  <td>27.159,02 €</td>
+  <td class="neg">−36,8%</td>
+</tr>
+<tr>
+  <th scope="row">June</th>
+  <td>29.419,03 €</td>
+  <td>29.266,74 €</td>
+  <td>33.020,21 €</td>
+  <td>26.438,78 €</td>
+  <td class="neg">−0,5%</td>
+</tr>
+<tr>
+  <th scope="row">July</th>
+  <td>27.869,44 €</td>
+  <td>34.761,63 €</td>
+  <td>34.761,63 €</td>
+  <td>25.299,56 €</td>
+  <td class="pos">+24,7%</td>
+</tr>
+<tr>
+  <th scope="row">August</th>
+  <td>34.698,42 €</td>
+  <td>39.987,63 €</td>
+  <td>42.011,22 €</td>
+  <td>31.960,27 €</td>
+  <td class="pos">+15,2%</td>
+</tr>
+<tr>
+  <th scope="row">September</th>
+  <td>40.756,72 €</td>
+  <td>37.602,45 €</td>
+  <td>43.619,56 €</td>
+  <td>35.347,62 €</td>
+  <td class="neg">−7,7%</td>
+</tr>
+<tr>
+  <th scope="row">October</th>
+  <td>41.419,23 €</td>
+  <td>52.152,01 €</td>
+  <td>57.134,71 €</td>
+  <td>41.419,23 €</td>
+  <td class="pos">+25,9%</td>
+</tr>
+<tr>
+  <th scope="row">November</th>
+  <td>53.115,06 €</td>
+  <td>51.350,20 €</td>
+  <td>58.637,86 €</td>
+  <td>47.912,94 €</td>
+  <td class="neg">−3,3%</td>
+</tr>
+<tr>
+  <th scope="row">December</th>
+  <td>50.836,90 €</td>
+  <td>41.187,18 €</td>
+  <td>50.836,90 €</td>
+  <td>41.047,14 €</td>
+  <td class="neg">−19,0%</td>
+</tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="eventos-2021">
+  <div class="accent-line"><span class="label">Context</span></div>
+  <h2 id="eventos-2021">Historical events in 2021</h2>
+  <p>The numbered points on the chart match the 6 events marked with the same number in this list.</p>
+  <ul class="event-list">
+    <li class="event">
+      <div class="event-meta"><time datetime="2021-02-08">February 8, 2021</time><span class="marker-num cat-adoption" title="Chart point">1</span><span class="badge">Adoption</span></div>
+      <h3>Tesla Buys BTC</h3>
+      <p>Tesla invests $1.5B in Bitcoin and announces it will accept it as payment. Elon Musk at it again!</p>
+      <a class="src" href="https://www.cnbc.com/2021/02/08/tesla-buys-1point5-billion-in-bitcoin.html" target="_blank" rel="noopener noreferrer">News on Tesla's Purchase →</a>
+    </li>
+    <li class="event">
+      <div class="event-meta"><time datetime="2021-04-14">April 14, 2021</time><span class="marker-num cat-adoption" title="Chart point">2</span><span class="badge">Adoption</span></div>
+      <h3>Coinbase on NASDAQ</h3>
+      <p>Coinbase becomes the first major crypto company to go public. A bridge between Wall Street and the crypto space!</p>
+      <a class="src" href="https://www.nytimes.com/live/2021/04/14/business/stock-market-today" target="_blank" rel="noopener noreferrer">News on Coinbase's Listing →</a>
+    </li>
+    <li class="event">
+      <div class="event-meta"><time datetime="2021-05-21">May 21, 2021</time><span class="marker-num cat-regulation" title="Chart point">3</span><span class="badge">Regulation</span></div>
+      <h3>China Bans Mining</h3>
+      <p>China orders the shutdown of Bitcoin mining farms. The great miner exodus to the West!</p>
+      <a class="src" href="https://www.galaxy.com/insights/research/examining-the-latest-china-bitcoin-ban" target="_blank" rel="noopener noreferrer">Galaxy Digital Report →</a>
+    </li>
+    <li class="event">
+      <div class="event-meta"><time datetime="2021-06-09">June 9, 2021</time><span class="marker-num cat-adoption" title="Chart point">4</span><span class="badge">Adoption</span></div>
+      <h3>Bitcoin Legal in El Salvador</h3>
+      <p>El Salvador becomes the first country to accept Bitcoin as official currency. A bold national experiment!</p>
+      <a class="src" href="https://www.nytimes.com/es/2021/09/07/espanol/bitcoin-el-salvador.html" target="_blank" rel="noopener noreferrer">News on the Law in El Salvador →</a>
+    </li>
+    <li class="event">
+      <div class="event-meta"><time datetime="2021-11-10">November 10, 2021</time><span class="marker-num cat-market" title="Chart point">5</span><span class="badge">Market</span></div>
+      <h3>All-Time High (ATH)</h3>
+      <p>BTC reaches $68,789.63, its all-time high to date. The summit of the mountain, for now!</p>
+      <a class="src" href="https://coinmarketcap.com/currencies/bitcoin/historical-data/" target="_blank" rel="noopener noreferrer">All-Time High on CoinMarketCap →</a>
+    </li>
+    <li class="event">
+      <div class="event-meta"><time datetime="2021-11-14">November 14, 2021</time><span class="marker-num cat-technology" title="Chart point">6</span><span class="badge">Technology</span></div>
+      <h3>Taproot Activation</h3>
+      <p>Taproot is activated, Bitcoin's biggest upgrade in years. Better privacy and more efficient smart contracts!</p>
+      <a class="src" href="https://www.blockchain.com/explorer/blocks/btc/709632" target="_blank" rel="noopener noreferrer">Block Explorer →</a>
+    </li>
+  </ul>
+</section>
+
+    <section class="section" aria-labelledby="contexto-2021">
+      <div class="accent-line"><span class="label">Perspective</span></div>
+      <h2 id="contexto-2021">Bitcoin in 2021 in perspective</h2>
+      <p>At the close of 2021, Bitcoin was up 108.146.525% from the first price in this series (0,0381 € on July 17, 2010). Its global all-time high is 106.805,83 €, reached on October 6, 2025.</p>
+      <p>Compared with the all-time high of 106.805,83 €, the 2021 close was 61,44% below it.</p>
+      <p>See also the <a href="/">interactive event timeline</a>, the <a href="/en/data.html">data methodology</a> and the <a href="/en/cycles.html">market cycles</a>.</p>
+      <div class="pager">
+        <a href="/en/bitcoin-price-2020.html">← Bitcoin in 2020</a>
+        <a href="/en/bitcoin-price-2022.html">Bitcoin in 2022 →</a>
+      </div>
+    </section>
+
+    <section class="section" aria-label="FAQ">
+      <h2>Frequently asked questions</h2><details><summary>How much was Bitcoin worth in 2021?</summary><div class="answer">Bitcoin started 2021 at 23.739,08 € and ended it at 41.187,18 €. Its high was 58.637,86 € on November 10, 2021 and its low was 23.739,08 € on January 1, 2021.</div></details>
+<details><summary>Did Bitcoin rise or fall in 2021?</summary><div class="answer">Bitcoin ended 2021 up 73,50% from its opening price. The best month was February (+29,2%) and the worst was May (−36,8%). The largest peak-to-trough drop within the year was 52,28%.</div></details>
+<details><summary>What was Bitcoin's all-time high in 2021?</summary><div class="answer">The 58.637,86 € high on November 10, 2021 was a new all-time high at the time.</div></details>
+    </section>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <span class="label">Data · BTC / EUR</span><br />
+      Daily BTC/USD closes converted to EUR at historical ECB exchange rates. Updated to December 24, 2026.
+    </div>
+    <div>
+      <a href="/">Interactive chart</a> ·
+      <a href="/en/data.html">Methodology</a> ·
+      <a href="https://github.com/Mendiak/bitcoin.history" target="_blank" rel="noopener noreferrer">GitHub</a> ·
+      <a href="https://github.com/Mendiak/bitcoin.history/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">ISC</a><br />
+      © 2026 Mikel Aramendia
+    </div>
+  </div>
+</footer>
+</div>
 <script>
 (() => {
   const points = document.querySelectorAll('figure.chart svg .evt-point');
@@ -540,6 +844,9 @@ details .answer{padding-top:10px;color:var(--muted);font-size:15px}
   });
   window.addEventListener('scroll', hide, { passive: true });
 })();
+</script>
+<script>
+document.addEventListener('click',function(e){var b=e.target&&e.target.closest?e.target.closest('[data-currency-set]'):null;if(!b)return;var c=b.getAttribute('data-currency-set');if(c!=='usd'&&c!=='eur')return;try{localStorage.setItem('bitcoinHistoryCurrency',c);}catch(_){}document.documentElement.setAttribute('data-currency',c);var all=document.querySelectorAll('[data-currency-set]');for(var i=0;i<all.length;i++){var on=all[i].getAttribute('data-currency-set')===c;all[i].classList.toggle('active',on);all[i].setAttribute('aria-pressed',on?'true':'false');}});
 </script>
 </body>
 </html>

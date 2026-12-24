@@ -1,15 +1,18 @@
 import * as d3 from 'd3';
 import { getTranslation } from './i18n.js';
 import { trackEvent } from './utils.js';
+import { formatNumber, formatInteger } from './currency.js';
 
 const halvingData = [
-    { year: 2009, reward: 50, inflation: '100%', supply: '1,300,000', era: 'Genesis' },
-    { year: 2012, reward: 25, inflation: '12%', supply: '10,500,000', era: '1st Halving' },
-    { year: 2016, reward: 12.5, inflation: '4%', supply: '15,750,000', era: '2nd Halving' },
-    { year: 2020, reward: 6.25, inflation: '1.8%', supply: '18,375,000', era: '3rd Halving' },
-    { year: 2024, reward: 3.125, inflation: '0.8%', supply: '19,687,500', era: '4th Halving' },
-    { year: 2028, reward: 1.5625, inflation: '0.4%', supply: '20,343,750', era: '5th Halving' },
+    { year: 2009, reward: 50, inflation: 100, supply: 1300000, era: 'Genesis' },
+    { year: 2012, reward: 25, inflation: 12, supply: 10500000, era: '1st Halving' },
+    { year: 2016, reward: 12.5, inflation: 4, supply: 15750000, era: '2nd Halving' },
+    { year: 2020, reward: 6.25, inflation: 1.8, supply: 18375000, era: '3rd Halving' },
+    { year: 2024, reward: 3.125, inflation: 0.8, supply: 19687500, era: '4th Halving' },
+    { year: 2028, reward: 1.5625, inflation: 0.4, supply: 20343750, era: '5th Halving' },
 ];
+
+const formatBtc = (value) => formatNumber(value, 0, 4);
 
 let currentEraIndex = 4; // Empezamos en 2024
 
@@ -65,14 +68,15 @@ function updateUI() {
 
 function updateEraInfo() {
     const data = halvingData[currentEraIndex];
-    document.getElementById('current-reward').textContent = `${data.reward} BTC`;
-    document.getElementById('current-inflation').textContent = data.inflation;
-    document.getElementById('total-supply').textContent = `${data.supply} BTC`;
+    const rewardText = formatBtc(data.reward);
+    document.getElementById('current-reward').textContent = `${rewardText} BTC`;
+    document.getElementById('current-inflation').textContent = `${formatNumber(data.inflation, 0, 1)}%`;
+    document.getElementById('total-supply').textContent = `${formatInteger(data.supply)} BTC`;
 
     // Actualizar indicador visual estático
     const emissionRateEl = document.getElementById('current-emission-rate');
     if (emissionRateEl) {
-        emissionRateEl.textContent = data.reward;
+        emissionRateEl.textContent = rewardText;
     }
 
     // Inyectar la historia de la era
@@ -87,7 +91,7 @@ function updateEraInfo() {
         const isPast = data.year <= new Date().getFullYear();
         const key = isPast ? 'halvingDescPast' : 'halvingDescFuture';
         let translation = getTranslation(key);
-        translation = translation.replace('{year}', data.year).replace('{reward}', data.reward);
+        translation = translation.replace('{year}', data.year).replace('{reward}', rewardText);
         desc.textContent = translation;
     }
 }
@@ -153,7 +157,12 @@ function renderEmissionChart() {
     // Ejes
     svg.append('g')
         .attr('transform', `translate(0,${height - margin.bottom})`)
-        .call(d3.axisBottom(x).ticks(isSmall ? 4 : 5).tickFormat(d3.format('d')))
+        .call(
+            d3
+                .axisBottom(x)
+                .ticks(isSmall ? 4 : 5)
+                .tickFormat(d3.format('d'))
+        )
         .attr('class', 'emission-chart-axis');
 
     svg.append('g')
@@ -162,7 +171,7 @@ function renderEmissionChart() {
             d3
                 .axisLeft(y)
                 .ticks(isSmall ? 4 : 5)
-                .tickFormat((d) => d / 1000000 + 'M')
+                .tickFormat((d) => `${formatNumber(d / 1000000, 0, 1)}M`)
         )
         .attr('class', 'emission-chart-axis');
 
@@ -215,16 +224,15 @@ function renderEmissionChart() {
             focus.attr('transform', `translate(${x(d.year)},0)`);
             focus.select('circle').attr('cy', y(d.supply));
 
-            tooltip
-                .html(
-                    `
+            tooltip.html(
+                `
                 <div class="flex items-baseline gap-2">
                     <strong class="font-mono text-sm text-bitcoin-orange">${d.year}</strong>
-                    <span class="font-mono text-sm font-medium text-foreground">${Math.floor(d.supply).toLocaleString()} BTC</span>
+                    <span class="font-mono text-sm font-medium text-foreground">${formatInteger(Math.floor(d.supply))} BTC</span>
                 </div>
                 <div class="mt-0.5 text-xs text-muted-foreground">${getTranslation('chartTooltipSupply').replace(/[:：]\s*$/, '')}</div>
             `
-                );
+            );
             const tipW = tooltip.node().offsetWidth;
             const margin = 8;
             const minLeft = window.scrollX + margin;
@@ -232,9 +240,7 @@ function renderEmissionChart() {
             let left = event.pageX + 15;
             if (left > maxLeft) left = event.pageX - tipW - 15;
             left = Math.max(minLeft, Math.min(left, maxLeft));
-            tooltip
-                .style('left', `${Math.round(left)}px`)
-                .style('top', `${Math.round(event.pageY - 28)}px`);
+            tooltip.style('left', `${Math.round(left)}px`).style('top', `${Math.round(event.pageY - 28)}px`);
         });
 }
 

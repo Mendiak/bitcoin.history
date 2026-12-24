@@ -32,6 +32,7 @@ Most Bitcoin charts answer *"how much was it worth?"*. This one tries to answer 
 - **Market cycles** overlaid as bull/bear bands, with legend.
 - **Live price** in the stats strip (Coinbase → Kraken → CoinGecko fallbacks).
 - **Bilingual** Spanish/English, including dates, chart axes and number formatting.
+- **USD / EUR modes**: an independent `USD` / `EUR` switch (remembered in `localStorage`) shows prices in US dollars with American formatting (`1,234.56 $`) or in euros with European formatting (`1.234,56 €`), converting each historical price with the ECB EUR/USD rate for its date. Available on every page, including the static yearly archive and the data/cycles pages.
 - **Light and dark themes**, following system preference with manual override.
 - **Dataset transparency**: visible data cutoff date and a link to the raw JSON.
 - **Accessibility**: keyboard-accessible timeline, focus states, ARIA labelling of the chart, `prefers-reduced-motion` respected.
@@ -46,19 +47,21 @@ Most Bitcoin charts answer *"how much was it worth?"*. This one tries to answer 
 | Daily BTC/USD close | `public/bitcoin-price-history.json` | 2010-07-17 → today | Kaggle, Bitcoinity, extended with Coinbase candles |
 | Events | `public/events.json` | 2008 → 2026 | 61 curated events, with per-event sources |
 | Market cycles | `public/market-cycles.json` | 2010 → 2026 | 15 curated phases |
+| EUR/USD daily rates | `public/eur-usd-history.json` | 2010-07-01 → today | European Central Bank via Frankfurter (`frankfurter.app`) |
 | UI copy | `public/translations.json` | — | ES/EN |
 
-A GitHub Actions workflow (`.github/workflows/update-prices.yml`) runs every day at 03:17 UTC, appends the missing daily candles, regenerates the static pages/sitemap and commits only when something changes.
+A GitHub Actions workflow (`.github/workflows/update-prices.yml`) runs every day at 03:17 UTC, appends the missing daily candles, refreshes the EUR/USD rates, regenerates the static pages/sitemap and commits only when something changes.
 
 The static pages and `sitemap.xml` / `llms.txt` are generated from the JSON datasets by `scripts/generate-pages.mjs`; it also runs automatically before `npm run build` (`prebuild`).
 
 ```bash
 npm run update:prices            # append missing daily closes
 npm run update:prices -- --dry-run
+npm run update:rates             # refresh EUR/USD history from the ECB
 npm run generate:pages           # rebuild year/data/cycle pages + sitemap + llms.txt
 ```
 
-Historical closes are UTC-based. The price series is nominal USD, not inflation-adjusted. Event impact figures are descriptive statistics; correlation is not causation.
+Historical closes are UTC-based. The source price series is nominal USD, not inflation-adjusted. EUR figures are converted per date with the ECB EUR/USD reference rate and are not inflation-adjusted either. Event impact figures are descriptive statistics; correlation is not causation.
 
 ## Tech stack
 
@@ -100,6 +103,7 @@ npm run lint
 │   └── assets/
 ├── scripts/
 │   ├── update-prices.mjs      # Coinbase candles → JSON
+│   ├── update-eur-rates.mjs   # ECB EUR/USD history → JSON
 │   ├── generate-pages.mjs     # year/data/cycle pages + sitemap + llms.txt
 │   └── indexnow.mjs
 ├── src/
@@ -113,6 +117,7 @@ npm run lint
 │       ├── ui.js              # timeline, filters, modals, impact
 │       ├── stats.js           # ATH, network age, live price
 │       ├── i18n.js            # translations + JSON-LD
+│       ├── currency.js        # USD/EUR toggle, rates and number formatting
 │       ├── dateLocale.js      # d3 locales (es/en)
 │       ├── data.js            # loading + live price sources
 │       ├── halving.js         # emission infographic

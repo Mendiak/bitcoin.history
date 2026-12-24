@@ -1,6 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-currency="usd">
 <head>
+<script>
+(function(){try{var c=localStorage.getItem('bitcoinHistoryCurrency');if(c!=='usd'&&c!=='eur'){var l=(navigator.language||'en-US').toLowerCase().split('-');var lang=l[0],region=l[1]||'';var regions=['es','fr','de','it','pt','nl','be','at','ie','fi','gr','ee','lv','lt','lu','mt','cy','sk','si','hr'];var nonEur=['us','ca','au','nz','gb','mx','ar','cl','co','pe','ve','uy','py','bo','ec','cr','pa','do','gt','hn','ni','sv','pr','br','cu','jp','cn','kr','in','id','ph','th','vn','tr','ru','ua'];var eurLangs=['es','fr','de','it','pt','nl','ca','gl','eu','fi','el','sv','da','no','nb','is','pl','cs','sk','hu','ro','bg','hr','sl','et','lv','lt','mt','ga'];c=regions.indexOf(region)>-1||(eurLangs.indexOf(lang)>-1&&nonEur.indexOf(region)===-1)?'eur':'usd';}document.documentElement.setAttribute('data-currency',c);}catch(e){}})();
+</script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Bitcoin Price in 2010: High, Low and Yearly Close | Bitcoin History</title>
@@ -61,6 +64,11 @@ a:hover{color:var(--fg)}
 .nav a{color:var(--fg);text-decoration:none;opacity:.82}
 .nav a:hover{opacity:1;color:var(--accent)}
 .nav .lang{border:1px solid var(--border);border-radius:999px;padding:3px 11px;font-size:12px;font-family:ui-monospace,"JetBrains Mono",Consolas,monospace;letter-spacing:.08em;text-transform:uppercase}
+.cur-switch{display:inline-flex;align-items:center;gap:2px}
+.cur-btn{font-family:ui-monospace,"JetBrains Mono",Consolas,monospace;font-size:11px;letter-spacing:.08em;padding:3px 9px;border:1px solid var(--border);border-radius:999px;background:transparent;color:var(--muted);cursor:pointer;line-height:1.5}
+.cur-btn:hover{color:var(--fg);border-color:var(--accent)}
+.cur-btn.active{background:var(--accent);border-color:var(--accent);color:#09090b;font-weight:700}
+html[data-currency='usd'] [data-currency-view='eur'],html[data-currency='eur'] [data-currency-view='usd']{display:none !important}
 main{padding:40px 0 72px}
 .crumbs{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 28px;padding:0;font-size:13px;color:var(--muted)}
 .crumbs a{color:var(--muted)}
@@ -162,7 +170,8 @@ details .answer{padding-top:10px;color:var(--muted);font-size:15px}
 @media print{.site-header,.site-footer,.btn-row,.pager,.year-chips{display:none}body{background:#fff;color:#000}}</style>
 </head>
 <body>
-<a class="skip" href="#contenido">Skip to content</a>
+<div class="currency-view" data-currency-view="usd">
+<a class="skip" href="#contenido-usd">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="/"><span class="btc" aria-hidden="true">₿</span>Bitcoin History</a>
@@ -171,11 +180,15 @@ details .answer{padding-top:10px;color:var(--muted);font-size:15px}
       <a href="/halving.html">Halving</a>
       <a href="/en/data.html">Data</a>
       <a href="/en/cycles.html">Cycles</a>
+      <span class="cur-switch" role="group" aria-label="Currency and format">
+        <button type="button" class="cur-btn active" data-currency-set="usd" aria-pressed="true" title="US dollars, American format">USD</button>
+        <button type="button" class="cur-btn" data-currency-set="eur" aria-pressed="false" title="Euros, European format">EUR</button>
+      </span>
       <a class="lang" href="/precio-bitcoin-2010.html" hreflang="es">ES</a>
     </nav>
   </div>
 </header>
-<main id="contenido">
+<main id="contenido-usd">
   <div class="wrap">
     <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Home</a></li><li><a href="/en/bitcoin-price-2010.html">Price by year</a></li><li aria-current="page">2010</li></ol></nav>
     <header class="hero">
@@ -205,7 +218,7 @@ details .answer{padding-top:10px;color:var(--muted);font-size:15px}
       <figure class="chart">
 <svg viewBox="0 0 760 250" role="img" aria-label="Line chart of Bitcoin's price during 2010: low $0.0495 and high $0.3609. Includes 1 numbered historical event on the curve." preserveAspectRatio="xMidYMid meet">
   <defs>
-    <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+    <linearGradient id="areaGrad-usd" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="var(--accent)" stop-opacity=".28" />
       <stop offset="100%" stop-color="var(--accent)" stop-opacity="0" />
     </linearGradient>
@@ -214,7 +227,7 @@ details .answer{padding-top:10px;color:var(--muted);font-size:15px}
   <line x1="62" y1="152.7" x2="744" y2="152.7" stroke="currentColor" stroke-opacity=".13" stroke-dasharray="3 4" /><text x="54" y="156.2" text-anchor="end" font-size="10.5" fill="currentColor" fill-opacity=".62">$0.0929</text>
   <line x1="62" y1="85.3" x2="744" y2="85.3" stroke="currentColor" stroke-opacity=".13" stroke-dasharray="3 4" /><text x="54" y="88.8" text-anchor="end" font-size="10.5" fill="currentColor" fill-opacity=".62">$0.1938</text>
   <line x1="62" y1="18.0" x2="744" y2="18.0" stroke="currentColor" stroke-opacity=".13" stroke-dasharray="3 4" /><text x="54" y="21.5" text-anchor="end" font-size="10.5" fill="currentColor" fill-opacity=".62">$0.4042</text>
-  <path d="M62.0,210.3 L66.1,168.7 L70.2,158.9 L74.3,168.7 L78.3,178.0 L82.4,186.7 L86.5,190.1 L90.6,199.4 L94.7,200.9 L98.8,204.7 L102.8,195.2 L106.9,196.3 L111.0,190.5 L115.1,185.1 L119.2,189.6 L123.3,191.8 L127.3,190.5 L131.4,190.7 L135.5,191.6 L139.6,192.6 L143.7,189.7 L147.8,191.9 L151.8,192.6 L155.9,185.5 L160.0,179.5 L164.1,179.9 L168.2,182.2 L172.3,184.6 L176.3,183.3 L180.4,184.4 L184.5,185.1 L188.6,183.0 L192.7,179.5 L196.8,182.1 L200.9,184.1 L204.9,184.7 L209.0,187.5 L213.1,185.5 L217.2,184.4 L221.3,185.0 L225.4,185.9 L229.4,186.3 L233.5,185.8 L237.6,186.3 L241.7,188.2 L245.8,188.3 L249.9,191.3 L253.9,191.1 L258.0,190.1 L262.1,190.5 L266.2,189.7 L270.3,190.0 L274.4,190.7 L278.4,191.0 L282.5,190.5 L286.6,191.5 L290.7,188.7 L294.8,190.1 L298.9,190.0 L302.9,186.4 L307.0,191.0 L311.1,190.0 L315.2,191.9 L319.3,192.2 L323.4,189.9 L327.4,189.0 L331.5,188.5 L335.6,189.6 L339.7,189.4 L343.8,189.4 L347.9,189.7 L352.0,189.6 L356.0,189.6 L360.1,189.8 L364.2,190.0 L368.3,190.1 L372.4,189.8 L376.5,190.5 L380.5,190.8 L384.6,191.0 L388.7,190.4 L392.8,188.6 L396.9,187.0 L401.0,170.4 L405.0,161.0 L409.1,149.2 L413.2,150.4 L417.3,153.9 L421.4,149.9 L425.5,146.0 L429.5,144.5 L433.6,144.5 L437.7,143.6 L441.8,144.4 L445.9,145.9 L450.0,148.1 L454.0,144.8 L458.1,141.6 L462.2,138.7 L466.3,127.1 L470.4,122.1 L474.5,105.5 L478.6,94.8 L482.6,89.8 L486.7,90.0 L490.8,87.0 L494.9,85.0 L499.0,86.7 L503.1,85.8 L507.1,91.0 L511.2,78.4 L515.3,67.5 L519.4,53.8 L523.5,28.4 L527.6,39.7 L531.6,58.7 L535.7,82.5 L539.8,71.1 L543.9,63.4 L548.0,52.0 L552.1,51.9 L556.1,52.3 L560.2,60.8 L564.3,61.9 L568.4,61.0 L572.5,54.3 L576.6,52.4 L580.6,52.5 L584.7,52.0 L588.8,51.0 L592.9,51.3 L597.0,51.4 L601.1,51.1 L605.1,50.6 L609.2,52.1 L613.3,59.5 L617.4,75.6 L621.5,74.4 L625.6,67.2 L629.7,62.9 L633.7,65.5 L637.8,77.2 L641.9,83.0 L646.0,78.4 L650.1,69.3 L654.2,80.0 L658.2,85.4 L662.3,73.7 L666.4,75.0 L670.5,73.6 L674.6,70.3 L678.7,65.1 L682.7,66.0 L686.8,63.6 L690.9,63.2 L695.0,63.9 L699.1,60.1 L703.2,59.1 L707.2,62.6 L711.3,62.6 L715.4,62.4 L719.5,62.4 L723.6,60.1 L727.7,59.3 L731.7,55.0 L735.8,48.5 L739.9,46.8 L744.0,46.2 L744.0,220 L62.0,220 Z" fill="url(#areaGrad)" />
+  <path d="M62.0,210.3 L66.1,168.7 L70.2,158.9 L74.3,168.7 L78.3,178.0 L82.4,186.7 L86.5,190.1 L90.6,199.4 L94.7,200.9 L98.8,204.7 L102.8,195.2 L106.9,196.3 L111.0,190.5 L115.1,185.1 L119.2,189.6 L123.3,191.8 L127.3,190.5 L131.4,190.7 L135.5,191.6 L139.6,192.6 L143.7,189.7 L147.8,191.9 L151.8,192.6 L155.9,185.5 L160.0,179.5 L164.1,179.9 L168.2,182.2 L172.3,184.6 L176.3,183.3 L180.4,184.4 L184.5,185.1 L188.6,183.0 L192.7,179.5 L196.8,182.1 L200.9,184.1 L204.9,184.7 L209.0,187.5 L213.1,185.5 L217.2,184.4 L221.3,185.0 L225.4,185.9 L229.4,186.3 L233.5,185.8 L237.6,186.3 L241.7,188.2 L245.8,188.3 L249.9,191.3 L253.9,191.1 L258.0,190.1 L262.1,190.5 L266.2,189.7 L270.3,190.0 L274.4,190.7 L278.4,191.0 L282.5,190.5 L286.6,191.5 L290.7,188.7 L294.8,190.1 L298.9,190.0 L302.9,186.4 L307.0,191.0 L311.1,190.0 L315.2,191.9 L319.3,192.2 L323.4,189.9 L327.4,189.0 L331.5,188.5 L335.6,189.6 L339.7,189.4 L343.8,189.4 L347.9,189.7 L352.0,189.6 L356.0,189.6 L360.1,189.8 L364.2,190.0 L368.3,190.1 L372.4,189.8 L376.5,190.5 L380.5,190.8 L384.6,191.0 L388.7,190.4 L392.8,188.6 L396.9,187.0 L401.0,170.4 L405.0,161.0 L409.1,149.2 L413.2,150.4 L417.3,153.9 L421.4,149.9 L425.5,146.0 L429.5,144.5 L433.6,144.5 L437.7,143.6 L441.8,144.4 L445.9,145.9 L450.0,148.1 L454.0,144.8 L458.1,141.6 L462.2,138.7 L466.3,127.1 L470.4,122.1 L474.5,105.5 L478.6,94.8 L482.6,89.8 L486.7,90.0 L490.8,87.0 L494.9,85.0 L499.0,86.7 L503.1,85.8 L507.1,91.0 L511.2,78.4 L515.3,67.5 L519.4,53.8 L523.5,28.4 L527.6,39.7 L531.6,58.7 L535.7,82.5 L539.8,71.1 L543.9,63.4 L548.0,52.0 L552.1,51.9 L556.1,52.3 L560.2,60.8 L564.3,61.9 L568.4,61.0 L572.5,54.3 L576.6,52.4 L580.6,52.5 L584.7,52.0 L588.8,51.0 L592.9,51.3 L597.0,51.4 L601.1,51.1 L605.1,50.6 L609.2,52.1 L613.3,59.5 L617.4,75.6 L621.5,74.4 L625.6,67.2 L629.7,62.9 L633.7,65.5 L637.8,77.2 L641.9,83.0 L646.0,78.4 L650.1,69.3 L654.2,80.0 L658.2,85.4 L662.3,73.7 L666.4,75.0 L670.5,73.6 L674.6,70.3 L678.7,65.1 L682.7,66.0 L686.8,63.6 L690.9,63.2 L695.0,63.9 L699.1,60.1 L703.2,59.1 L707.2,62.6 L711.3,62.6 L715.4,62.4 L719.5,62.4 L723.6,60.1 L727.7,59.3 L731.7,55.0 L735.8,48.5 L739.9,46.8 L744.0,46.2 L744.0,220 L62.0,220 Z" fill="url(#areaGrad-usd)" />
   <path d="M62.0,210.3 L66.1,168.7 L70.2,158.9 L74.3,168.7 L78.3,178.0 L82.4,186.7 L86.5,190.1 L90.6,199.4 L94.7,200.9 L98.8,204.7 L102.8,195.2 L106.9,196.3 L111.0,190.5 L115.1,185.1 L119.2,189.6 L123.3,191.8 L127.3,190.5 L131.4,190.7 L135.5,191.6 L139.6,192.6 L143.7,189.7 L147.8,191.9 L151.8,192.6 L155.9,185.5 L160.0,179.5 L164.1,179.9 L168.2,182.2 L172.3,184.6 L176.3,183.3 L180.4,184.4 L184.5,185.1 L188.6,183.0 L192.7,179.5 L196.8,182.1 L200.9,184.1 L204.9,184.7 L209.0,187.5 L213.1,185.5 L217.2,184.4 L221.3,185.0 L225.4,185.9 L229.4,186.3 L233.5,185.8 L237.6,186.3 L241.7,188.2 L245.8,188.3 L249.9,191.3 L253.9,191.1 L258.0,190.1 L262.1,190.5 L266.2,189.7 L270.3,190.0 L274.4,190.7 L278.4,191.0 L282.5,190.5 L286.6,191.5 L290.7,188.7 L294.8,190.1 L298.9,190.0 L302.9,186.4 L307.0,191.0 L311.1,190.0 L315.2,191.9 L319.3,192.2 L323.4,189.9 L327.4,189.0 L331.5,188.5 L335.6,189.6 L339.7,189.4 L343.8,189.4 L347.9,189.7 L352.0,189.6 L356.0,189.6 L360.1,189.8 L364.2,190.0 L368.3,190.1 L372.4,189.8 L376.5,190.5 L380.5,190.8 L384.6,191.0 L388.7,190.4 L392.8,188.6 L396.9,187.0 L401.0,170.4 L405.0,161.0 L409.1,149.2 L413.2,150.4 L417.3,153.9 L421.4,149.9 L425.5,146.0 L429.5,144.5 L433.6,144.5 L437.7,143.6 L441.8,144.4 L445.9,145.9 L450.0,148.1 L454.0,144.8 L458.1,141.6 L462.2,138.7 L466.3,127.1 L470.4,122.1 L474.5,105.5 L478.6,94.8 L482.6,89.8 L486.7,90.0 L490.8,87.0 L494.9,85.0 L499.0,86.7 L503.1,85.8 L507.1,91.0 L511.2,78.4 L515.3,67.5 L519.4,53.8 L523.5,28.4 L527.6,39.7 L531.6,58.7 L535.7,82.5 L539.8,71.1 L543.9,63.4 L548.0,52.0 L552.1,51.9 L556.1,52.3 L560.2,60.8 L564.3,61.9 L568.4,61.0 L572.5,54.3 L576.6,52.4 L580.6,52.5 L584.7,52.0 L588.8,51.0 L592.9,51.3 L597.0,51.4 L601.1,51.1 L605.1,50.6 L609.2,52.1 L613.3,59.5 L617.4,75.6 L621.5,74.4 L625.6,67.2 L629.7,62.9 L633.7,65.5 L637.8,77.2 L641.9,83.0 L646.0,78.4 L650.1,69.3 L654.2,80.0 L658.2,85.4 L662.3,73.7 L666.4,75.0 L670.5,73.6 L674.6,70.3 L678.7,65.1 L682.7,66.0 L686.8,63.6 L690.9,63.2 L695.0,63.9 L699.1,60.1 L703.2,59.1 L707.2,62.6 L711.3,62.6 L715.4,62.4 L719.5,62.4 L723.6,60.1 L727.7,59.3 L731.7,55.0 L735.8,48.5 L739.9,46.8 L744.0,46.2" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
   <g class="evt-point cat-security" transform="translate(180.4,184.4)" tabindex="0" role="img" aria-label="#1 · Aug 15, 2010 — First Critical Bug: 184 billion BTC are exploited due to a bug. It's fixed with an urgent hard fork. A scare that demonstrated the network's resilience!" data-marker="1" data-title="First Critical Bug" data-date="Aug 15, 2010" data-desc="184 billion BTC are exploited due to a bug. It's fixed with an urgent hard fork. A scare that demonstrated the network's resilience!">
     <title>#1 · Aug 15, 2010 — First Critical Bug: 184 billion BTC are exploited due to a bug. It's fixed with an urgent hard fork. A scare that demonstrated the network's resilience!</title>
@@ -344,7 +357,7 @@ details .answer{padding-top:10px;color:var(--muted);font-size:15px}
 <footer class="site-footer">
   <div class="wrap">
     <div>
-      <span class="label">Data</span><br />
+      <span class="label">Data · BTC / USD</span><br />
       Daily BTC/USD closes updated to December 24, 2026.
     </div>
     <div>
@@ -356,6 +369,207 @@ details .answer{padding-top:10px;color:var(--muted);font-size:15px}
     </div>
   </div>
 </footer>
+</div>
+<div class="currency-view" data-currency-view="eur">
+<a class="skip" href="#contenido-eur">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="btc" aria-hidden="true">₿</span>Bitcoin History</a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="/">Chart</a>
+      <a href="/halving.html">Halving</a>
+      <a href="/en/data.html">Data</a>
+      <a href="/en/cycles.html">Cycles</a>
+      <span class="cur-switch" role="group" aria-label="Currency and format">
+        <button type="button" class="cur-btn" data-currency-set="usd" aria-pressed="false" title="US dollars, American format">USD</button>
+        <button type="button" class="cur-btn active" data-currency-set="eur" aria-pressed="true" title="Euros, European format">EUR</button>
+      </span>
+      <a class="lang" href="/precio-bitcoin-2010.html" hreflang="es">ES</a>
+    </nav>
+  </div>
+</header>
+<main id="contenido-eur">
+  <div class="wrap">
+    <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Home</a></li><li><a href="/en/bitcoin-price-2010.html">Price by year</a></li><li aria-current="page">2010</li></ol></nav>
+    <header class="hero">
+      <span class="label">Historical archive</span>
+      <h1>Bitcoin Price in 2010</h1>
+      <p class="lead">Bitcoin opened 2010 at 0,0381 € and closed at 0,2223 €, +483,7% from the opening price.</p>
+      <ul class="year-chips" aria-label="Available years">
+        <li><a href="/en/bitcoin-price-2010.html" aria-current="page">2010</a></li><li><a href="/en/bitcoin-price-2011.html">2011</a></li><li><a href="/en/bitcoin-price-2012.html">2012</a></li><li><a href="/en/bitcoin-price-2013.html">2013</a></li><li><a href="/en/bitcoin-price-2014.html">2014</a></li><li><a href="/en/bitcoin-price-2015.html">2015</a></li><li><a href="/en/bitcoin-price-2016.html">2016</a></li><li><a href="/en/bitcoin-price-2017.html">2017</a></li><li><a href="/en/bitcoin-price-2018.html">2018</a></li><li><a href="/en/bitcoin-price-2019.html">2019</a></li><li><a href="/en/bitcoin-price-2020.html">2020</a></li><li><a href="/en/bitcoin-price-2021.html">2021</a></li><li><a href="/en/bitcoin-price-2022.html">2022</a></li><li><a href="/en/bitcoin-price-2023.html">2023</a></li><li><a href="/en/bitcoin-price-2024.html">2024</a></li><li><a href="/en/bitcoin-price-2025.html">2025</a></li><li><a href="/en/bitcoin-price-2026.html">2026</a></li>
+      </ul>
+    </header>
+
+    <section aria-label="Year summary">
+      <div class="cards">
+        <div class="stat"><span class="label">Open</span><div class="value">0,0381 €</div><div class="sub">Jul 17</div></div>
+<div class="stat"><span class="label">Close</span><div class="value">0,2223 €</div><div class="sub">Dec 31</div></div>
+<div class="stat"><span class="label">Yearly change</span><div class="value"><span class="pos">+483,7%</span></div><div class="sub">close vs. open</div></div>
+<div class="stat"><span class="label">High</span><div class="value">0,2562 €</div><div class="sub">November 7</div></div>
+<div class="stat"><span class="label">Low</span><div class="value">0,0381 €</div><div class="sub">July 17</div></div>
+<div class="stat"><span class="label">Max drawdown</span><div class="value"><span class="neg">−43,4%</span></div><div class="sub">Nov 7 → Nov 10</div></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="grafico-2010">
+      <div class="accent-line"><span class="label">Chart</span></div>
+      <h2 id="grafico-2010">Bitcoin price evolution in 2010</h2>
+      <p>Daily closing prices converted to euros at historical ECB EUR/USD rates, not adjusted for inflation. The 0,2562 € high on November 7, 2010 was a new all-time high at the time.</p>
+      <figure class="chart">
+<svg viewBox="0 0 760 250" role="img" aria-label="Line chart of Bitcoin's price during 2010: low 0,0381 € and high 0,2562 €. Includes 1 numbered historical event on the curve." preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <linearGradient id="areaGrad-eur" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--accent)" stop-opacity=".28" />
+      <stop offset="100%" stop-color="var(--accent)" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <line x1="62" y1="220.0" x2="744" y2="220.0" stroke="currentColor" stroke-opacity=".13" stroke-dasharray="3 4" /><text x="54" y="223.5" text-anchor="end" font-size="10.5" fill="currentColor" fill-opacity=".62">0,0343 €</text>
+  <line x1="62" y1="152.7" x2="744" y2="152.7" stroke="currentColor" stroke-opacity=".13" stroke-dasharray="3 4" /><text x="54" y="156.2" text-anchor="end" font-size="10.5" fill="currentColor" fill-opacity=".62">0,0696 €</text>
+  <line x1="62" y1="85.3" x2="744" y2="85.3" stroke="currentColor" stroke-opacity=".13" stroke-dasharray="3 4" /><text x="54" y="88.8" text-anchor="end" font-size="10.5" fill="currentColor" fill-opacity=".62">0,1413 €</text>
+  <line x1="62" y1="18.0" x2="744" y2="18.0" stroke="currentColor" stroke-opacity=".13" stroke-dasharray="3 4" /><text x="54" y="21.5" text-anchor="end" font-size="10.5" fill="currentColor" fill-opacity=".62">0,287 €</text>
+  <path d="M62.0,210.0 L66.1,166.8 L70.2,156.3 L74.3,165.6 L78.3,175.1 L82.4,184.3 L86.5,188.2 L90.6,197.8 L94.7,199.4 L98.8,203.6 L102.8,194.5 L106.9,195.4 L111.0,189.9 L115.1,183.9 L119.2,188.7 L123.3,190.9 L127.3,189.9 L131.4,191.2 L135.5,192.0 L139.6,192.9 L143.7,189.9 L147.8,192.1 L151.8,192.8 L155.9,186.0 L160.0,179.0 L164.1,178.5 L168.2,179.2 L172.3,181.8 L176.3,180.4 L180.4,181.6 L184.5,182.5 L188.6,180.6 L192.7,177.1 L196.8,179.5 L200.9,180.6 L204.9,181.2 L209.0,184.2 L213.1,182.0 L217.2,180.2 L221.3,180.8 L225.4,182.3 L229.4,182.9 L233.5,182.4 L237.6,182.9 L241.7,184.8 L245.8,184.7 L249.9,188.8 L253.9,188.7 L258.0,187.7 L262.1,188.2 L266.2,187.3 L270.3,188.0 L274.4,187.7 L278.4,187.6 L282.5,187.3 L286.6,188.4 L290.7,185.5 L294.8,187.0 L298.9,187.4 L302.9,184.0 L307.0,189.8 L311.1,189.4 L315.2,191.3 L319.3,191.6 L323.4,189.2 L327.4,188.4 L331.5,188.2 L335.6,191.0 L339.7,190.5 L343.8,191.2 L347.9,191.5 L352.0,191.4 L356.0,191.9 L360.1,192.0 L364.2,193.2 L368.3,193.6 L372.4,193.8 L376.5,194.6 L380.5,194.9 L384.6,194.9 L388.7,194.9 L392.8,193.5 L396.9,192.5 L401.0,174.7 L405.0,164.9 L409.1,152.7 L413.2,154.4 L417.3,157.3 L421.4,154.0 L425.5,150.9 L429.5,149.3 L433.6,149.3 L437.7,148.4 L441.8,147.9 L445.9,149.2 L450.0,151.5 L454.0,149.2 L458.1,145.3 L462.2,142.2 L466.3,130.2 L470.4,125.6 L474.5,107.6 L478.6,95.8 L482.6,90.9 L486.7,91.1 L490.8,88.1 L494.9,86.0 L499.0,88.3 L503.1,87.9 L507.1,93.3 L511.2,81.8 L515.3,69.4 L519.4,55.1 L523.5,28.8 L527.6,39.4 L531.6,59.3 L535.7,82.8 L539.8,70.5 L543.9,62.6 L548.0,50.8 L552.1,50.6 L556.1,50.5 L560.2,59.2 L564.3,59.4 L568.4,59.6 L572.5,52.9 L576.6,50.9 L580.6,51.0 L584.7,50.3 L588.8,48.2 L592.9,47.4 L597.0,47.4 L601.1,46.4 L605.1,45.9 L609.2,47.4 L613.3,54.5 L617.4,70.1 L621.5,69.7 L625.6,62.6 L629.7,58.8 L633.7,61.5 L637.8,73.6 L641.9,79.8 L646.0,75.7 L650.1,65.1 L654.2,76.3 L658.2,82.1 L662.3,69.9 L666.4,71.3 L670.5,70.0 L674.6,67.8 L678.7,61.9 L682.7,61.9 L686.8,59.6 L690.9,59.2 L695.0,59.9 L699.1,55.1 L703.2,54.1 L707.2,57.5 L711.3,57.1 L715.4,57.1 L719.5,57.2 L723.6,54.8 L727.7,54.2 L731.7,50.2 L735.8,43.0 L739.9,42.3 L744.0,42.3 L744.0,220 L62.0,220 Z" fill="url(#areaGrad-eur)" />
+  <path d="M62.0,210.0 L66.1,166.8 L70.2,156.3 L74.3,165.6 L78.3,175.1 L82.4,184.3 L86.5,188.2 L90.6,197.8 L94.7,199.4 L98.8,203.6 L102.8,194.5 L106.9,195.4 L111.0,189.9 L115.1,183.9 L119.2,188.7 L123.3,190.9 L127.3,189.9 L131.4,191.2 L135.5,192.0 L139.6,192.9 L143.7,189.9 L147.8,192.1 L151.8,192.8 L155.9,186.0 L160.0,179.0 L164.1,178.5 L168.2,179.2 L172.3,181.8 L176.3,180.4 L180.4,181.6 L184.5,182.5 L188.6,180.6 L192.7,177.1 L196.8,179.5 L200.9,180.6 L204.9,181.2 L209.0,184.2 L213.1,182.0 L217.2,180.2 L221.3,180.8 L225.4,182.3 L229.4,182.9 L233.5,182.4 L237.6,182.9 L241.7,184.8 L245.8,184.7 L249.9,188.8 L253.9,188.7 L258.0,187.7 L262.1,188.2 L266.2,187.3 L270.3,188.0 L274.4,187.7 L278.4,187.6 L282.5,187.3 L286.6,188.4 L290.7,185.5 L294.8,187.0 L298.9,187.4 L302.9,184.0 L307.0,189.8 L311.1,189.4 L315.2,191.3 L319.3,191.6 L323.4,189.2 L327.4,188.4 L331.5,188.2 L335.6,191.0 L339.7,190.5 L343.8,191.2 L347.9,191.5 L352.0,191.4 L356.0,191.9 L360.1,192.0 L364.2,193.2 L368.3,193.6 L372.4,193.8 L376.5,194.6 L380.5,194.9 L384.6,194.9 L388.7,194.9 L392.8,193.5 L396.9,192.5 L401.0,174.7 L405.0,164.9 L409.1,152.7 L413.2,154.4 L417.3,157.3 L421.4,154.0 L425.5,150.9 L429.5,149.3 L433.6,149.3 L437.7,148.4 L441.8,147.9 L445.9,149.2 L450.0,151.5 L454.0,149.2 L458.1,145.3 L462.2,142.2 L466.3,130.2 L470.4,125.6 L474.5,107.6 L478.6,95.8 L482.6,90.9 L486.7,91.1 L490.8,88.1 L494.9,86.0 L499.0,88.3 L503.1,87.9 L507.1,93.3 L511.2,81.8 L515.3,69.4 L519.4,55.1 L523.5,28.8 L527.6,39.4 L531.6,59.3 L535.7,82.8 L539.8,70.5 L543.9,62.6 L548.0,50.8 L552.1,50.6 L556.1,50.5 L560.2,59.2 L564.3,59.4 L568.4,59.6 L572.5,52.9 L576.6,50.9 L580.6,51.0 L584.7,50.3 L588.8,48.2 L592.9,47.4 L597.0,47.4 L601.1,46.4 L605.1,45.9 L609.2,47.4 L613.3,54.5 L617.4,70.1 L621.5,69.7 L625.6,62.6 L629.7,58.8 L633.7,61.5 L637.8,73.6 L641.9,79.8 L646.0,75.7 L650.1,65.1 L654.2,76.3 L658.2,82.1 L662.3,69.9 L666.4,71.3 L670.5,70.0 L674.6,67.8 L678.7,61.9 L682.7,61.9 L686.8,59.6 L690.9,59.2 L695.0,59.9 L699.1,55.1 L703.2,54.1 L707.2,57.5 L711.3,57.1 L715.4,57.1 L719.5,57.2 L723.6,54.8 L727.7,54.2 L731.7,50.2 L735.8,43.0 L739.9,42.3 L744.0,42.3" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <g class="evt-point cat-security" transform="translate(180.4,181.6)" tabindex="0" role="img" aria-label="#1 · Aug 15, 2010 — First Critical Bug: 184 billion BTC are exploited due to a bug. It's fixed with an urgent hard fork. A scare that demonstrated the network's resilience!" data-marker="1" data-title="First Critical Bug" data-date="Aug 15, 2010" data-desc="184 billion BTC are exploited due to a bug. It's fixed with an urgent hard fork. A scare that demonstrated the network's resilience!">
+    <title>#1 · Aug 15, 2010 — First Critical Bug: 184 billion BTC are exploited due to a bug. It's fixed with an urgent hard fork. A scare that demonstrated the network's resilience!</title>
+    <circle class="evt-halo" r="11" />
+    <circle class="evt-dot" r="5.5" />
+    <text class="evt-num" x="0.0" y="-12.0" text-anchor="middle">1</text>
+  </g>
+  <text x="62.0" y="242" text-anchor="start" font-size="10.5" fill="currentColor" fill-opacity=".62">Jul 17</text>
+  <text x="290.7" y="242" text-anchor="middle" font-size="10.5" fill="currentColor" fill-opacity=".62">Sep 11</text>
+  <text x="515.3" y="242" text-anchor="middle" font-size="10.5" fill="currentColor" fill-opacity=".62">Nov 5</text>
+  <text x="744.0" y="242" text-anchor="end" font-size="10.5" fill="currentColor" fill-opacity=".62">Dec 31</text>
+</svg>
+<figcaption>Daily closes in EUR · 2010 · Numbered points: the year's historical events from the database (hover for details).</figcaption>
+</figure>
+    </section>
+
+    <section class="section" aria-labelledby="meses-2010">
+      <div class="accent-line"><span class="label">Monthly table</span></div>
+      <h2 id="meses-2010">Bitcoin price month by month in 2010</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>Monthly open, close, high and low (EUR). Change measured from the month's open to its close.</caption>
+          <thead><tr><th scope="col">Month</th><th scope="col">Open</th><th scope="col">Close</th><th scope="col">High</th><th scope="col">Low</th><th scope="col">Change</th></tr></thead>
+          <tbody><tr>
+  <th scope="row">July</th>
+  <td>0,0381 €</td>
+  <td>0,0476 €</td>
+  <td>0,067 €</td>
+  <td>0,0381 €</td>
+  <td class="pos">+25,1%</td>
+</tr>
+<tr>
+  <th scope="row">August</th>
+  <td>0,0466 €</td>
+  <td>0,0497 €</td>
+  <td>0,0538 €</td>
+  <td>0,0456 €</td>
+  <td class="pos">+6,7%</td>
+</tr>
+<tr>
+  <th scope="row">September</th>
+  <td>0,0476 €</td>
+  <td>0,0452 €</td>
+  <td>0,05 €</td>
+  <td>0,0452 €</td>
+  <td class="neg">−5,0%</td>
+</tr>
+<tr>
+  <th scope="row">October</th>
+  <td>0,0451 €</td>
+  <td>0,1403 €</td>
+  <td>0,1403 €</td>
+  <td>0,0446 €</td>
+  <td class="pos">+211,0%</td>
+</tr>
+<tr>
+  <th scope="row">November</th>
+  <td>0,1371 €</td>
+  <td>0,1659 €</td>
+  <td>0,2562 €</td>
+  <td>0,13 €</td>
+  <td class="pos">+21,0%</td>
+</tr>
+<tr>
+  <th scope="row">December</th>
+  <td>0,1666 €</td>
+  <td>0,2223 €</td>
+  <td>0,2223 €</td>
+  <td>0,1462 €</td>
+  <td class="pos">+33,5%</td>
+</tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="eventos-2010">
+  <div class="accent-line"><span class="label">Context</span></div>
+  <h2 id="eventos-2010">Historical events in 2010</h2>
+  <p>The numbered points on the chart match the 1 event marked with the same number in this list.</p>
+  <ul class="event-list">
+    <li class="event">
+      <div class="event-meta"><time datetime="2010-02-06">February 6, 2010</time><span class="badge">Adoption</span></div>
+      <h3>First Exchange</h3>
+      <p>BitcoinMarket.com launches, the first Bitcoin exchange. This is where people started to buy and sell BTC for real!</p>
+      <a class="src" href="https://www.coindesk.com/policy/2013/05/27/a-brief-history-of-bitcoin-exchanges/" target="_blank" rel="noopener noreferrer">Bitcoin Exchange Milestones →</a>
+    </li>
+    <li class="event">
+      <div class="event-meta"><time datetime="2010-05-22">May 22, 2010</time><span class="badge">Adoption</span></div>
+      <h3>Bitcoin Pizza Day</h3>
+      <p>Laszlo Hanyecz pays 10,000 BTC for two pizzas. Today they would be worth millions 💸. The most expensive pizza in history!</p>
+      <a class="src" href="https://bitcointalk.org/index.php?topic=137.0" target="_blank" rel="noopener noreferrer">Original Bitcoin Forum Thread →</a>
+    </li>
+    <li class="event">
+      <div class="event-meta"><time datetime="2010-07-11">July 11, 2010</time><span class="badge">Adoption</span></div>
+      <h3>Bitcoin on Slashdot</h3>
+      <p>Bitcoin is featured on Slashdot, attracting many curious geeks and miners. The Slashdot effect took Bitcoin to the next level!</p>
+      <a class="src" href="https://slashdot.org/story/11/02/10/189246/online-only-currency-bitcoin-reaches-dollar-parity" target="_blank" rel="noopener noreferrer">Slashdot Article →</a>
+    </li>
+    <li class="event">
+      <div class="event-meta"><time datetime="2010-08-15">August 15, 2010</time><span class="marker-num cat-security" title="Chart point">1</span><span class="badge">Security</span></div>
+      <h3>First Critical Bug</h3>
+      <p>184 billion BTC are exploited due to a bug. It's fixed with an urgent hard fork. A scare that demonstrated the network's resilience!</p>
+      <a class="src" href="https://en.wikipedia.org/wiki/Bitcoin_history#Transaction_overload_bug" target="_blank" rel="noopener noreferrer">Explanation of the Bug →</a>
+    </li>
+  </ul>
+</section>
+
+    <section class="section" aria-labelledby="contexto-2010">
+      <div class="accent-line"><span class="label">Perspective</span></div>
+      <h2 id="contexto-2010">Bitcoin in 2010 in perspective</h2>
+      <p>At the close of 2010, Bitcoin was up 484% from the first price in this series (0,0381 € on July 17, 2010). Its global all-time high is 106.805,83 €, reached on October 6, 2025.</p>
+      <p>Compared with the all-time high of 106.805,83 €, the 2010 close was 100,00% below it.</p>
+      <p>See also the <a href="/">interactive event timeline</a>, the <a href="/en/data.html">data methodology</a> and the <a href="/en/cycles.html">market cycles</a>.</p>
+      <div class="pager">
+        <span></span>
+        <a href="/en/bitcoin-price-2011.html">Bitcoin in 2011 →</a>
+      </div>
+    </section>
+
+    <section class="section" aria-label="FAQ">
+      <h2>Frequently asked questions</h2><details><summary>How much was Bitcoin worth in 2010?</summary><div class="answer">Bitcoin started 2010 at 0,0381 € and ended it at 0,2223 €. Its high was 0,2562 € on November 7, 2010 and its low was 0,0381 € on July 17, 2010.</div></details>
+<details><summary>Did Bitcoin rise or fall in 2010?</summary><div class="answer">Bitcoin ended 2010 up 483,67% from its opening price. The best month was October (+211,0%) and the worst was September (−5,0%). The largest peak-to-trough drop within the year was 43,38%.</div></details>
+<details><summary>What was Bitcoin's all-time high in 2010?</summary><div class="answer">The 0,2562 € high on November 7, 2010 was a new all-time high at the time.</div></details>
+    </section>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <span class="label">Data · BTC / EUR</span><br />
+      Daily BTC/USD closes converted to EUR at historical ECB exchange rates. Updated to December 24, 2026.
+    </div>
+    <div>
+      <a href="/">Interactive chart</a> ·
+      <a href="/en/data.html">Methodology</a> ·
+      <a href="https://github.com/Mendiak/bitcoin.history" target="_blank" rel="noopener noreferrer">GitHub</a> ·
+      <a href="https://github.com/Mendiak/bitcoin.history/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">ISC</a><br />
+      © 2026 Mikel Aramendia
+    </div>
+  </div>
+</footer>
+</div>
 <script>
 (() => {
   const points = document.querySelectorAll('figure.chart svg .evt-point');
@@ -450,6 +664,9 @@ details .answer{padding-top:10px;color:var(--muted);font-size:15px}
   });
   window.addEventListener('scroll', hide, { passive: true });
 })();
+</script>
+<script>
+document.addEventListener('click',function(e){var b=e.target&&e.target.closest?e.target.closest('[data-currency-set]'):null;if(!b)return;var c=b.getAttribute('data-currency-set');if(c!=='usd'&&c!=='eur')return;try{localStorage.setItem('bitcoinHistoryCurrency',c);}catch(_){}document.documentElement.setAttribute('data-currency',c);var all=document.querySelectorAll('[data-currency-set]');for(var i=0;i<all.length;i++){var on=all[i].getAttribute('data-currency-set')===c;all[i].classList.toggle('active',on);all[i].setAttribute('aria-pressed',on?'true':'false');}});
 </script>
 </body>
 </html>

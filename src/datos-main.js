@@ -1,6 +1,7 @@
 import './index.css';
 import { initContentPage } from './modules/page.js';
 import { state } from './modules/state.js';
+import { formatInteger } from './modules/currency.js';
 
 async function loadJson(url) {
     const response = await fetch(url);
@@ -25,10 +26,8 @@ function updateDataStats(priceData, eventsData) {
             timeZone: 'UTC',
         }).format(new Date(prices[0][0]));
     }
-    if (closesEl && prices.length)
-        closesEl.textContent = new Intl.NumberFormat(locale, { useGrouping: 'always' }).format(prices.length);
-    if (eventsEl && Array.isArray(eventsData))
-        eventsEl.textContent = new Intl.NumberFormat(locale, { useGrouping: 'always' }).format(eventsData.length);
+    if (closesEl && prices.length) closesEl.textContent = formatInteger(prices.length);
+    if (eventsEl && Array.isArray(eventsData)) eventsEl.textContent = formatInteger(eventsData.length);
 
     // Mantener el JSON-LD del Dataset alineado con la serie real
     const ldEl = document.getElementById('data-structured-data');

@@ -4,6 +4,7 @@ import { setTranslations, setLanguage } from './modules/i18n.js';
 import { initHalvingInfographic } from './modules/halving.js';
 import { initUI, renderEducationalContent } from './modules/ui.js';
 import { renderIcons } from './modules/icons.js';
+import { applyPreferredCurrency, setupCurrencyToggle } from './modules/currency.js';
 
 async function init() {
     initTheme();
@@ -12,11 +13,18 @@ async function init() {
         const response = await fetch('translations.json');
         const translations = await response.json();
         setTranslations(translations);
+        await applyPreferredCurrency();
 
         initUI(); // Initialize modals and glossary links
         renderEducationalContent(translations); // Initialize footer quote
 
         const savedLang = getPreferredLanguage();
+
+        setupCurrencyToggle({
+            onCurrencyChange: () => {
+                initHalvingInfographic();
+            },
+        });
 
         // Setup language switcher
         document.getElementById('lang-es').addEventListener('click', () =>

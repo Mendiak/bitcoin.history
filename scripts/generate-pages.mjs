@@ -28,26 +28,67 @@ const rawPrices = JSON.parse(readFileSync(path.join(PUBLIC, 'bitcoin-price-histo
 const events = JSON.parse(readFileSync(path.join(PUBLIC, 'events.json'), 'utf8'));
 const cycles = JSON.parse(readFileSync(path.join(PUBLIC, 'market-cycles.json'), 'utf8'));
 
+// Tipos de cambio históricos EUR/USD del BCE (para la vista en euros)
+const eurHistory = JSON.parse(readFileSync(path.join(PUBLIC, 'eur-usd-history.json'), 'utf8'));
+const eurRates = eurHistory.rates || eurHistory;
+const eurRateDates = Object.keys(eurRates).sort();
+
+function eurRateFor(date) {
+    if (!eurRateDates.length) return 1;
+    let lo = 0;
+    let hi = eurRateDates.length - 1;
+    let pos = -1;
+    while (lo <= hi) {
+        const mid = (lo + hi) >> 1;
+        if (eurRateDates[mid] <= date) {
+            pos = mid;
+            lo = mid + 1;
+        } else {
+            hi = mid - 1;
+        }
+    }
+    if (pos < 0) pos = 0;
+    return eurRates[eurRateDates[pos]] || 1;
+}
+
 // Deduplicar por día (algunas series antiguas traen marcas a medianoche y a 23:59)
 const byDate = new Map();
 for (const [ts, value] of rawPrices.prices) {
     const date = new Date(ts).toISOString().slice(0, 10);
     byDate.set(date, value);
 }
-const prices = [...byDate.entries()]
+const basePrices = [...byDate.entries()]
     .map(([date, value]) => ({ date, value }))
     .sort((a, b) => (a.date < b.date ? -1 : 1));
 
-const first = prices[0];
-const last = prices[prices.length - 1];
-const latestYear = Number(last.date.slice(0, 4));
-const years = [];
-for (let y = Number(first.date.slice(0, 4)); y <= latestYear; y += 1) years.push(y);
+// Variables del dataset activo (se recalculan para USD y para EUR)
+let CURRENCY = 'usd';
+let prices = [];
+let first;
+let last;
+let latestYear;
+let years = [];
+let globalHigh;
+let globalLow;
+let yearData = new Map();
 
-const globalHigh = prices.reduce((a, b) => (b.value > a.value ? b : a));
-const globalLow = prices.reduce((a, b) => (b.value < a.value ? b : a));
+function setDataset(currency) {
+    CURRENCY = currency === 'eur' ? 'eur' : 'usd';
+    prices = basePrices.map((p) => ({
+        date: p.date,
+        value: CURRENCY === 'eur' ? p.value * eurRateFor(p.date) : p.value
+    }));
+    first = prices[0];
+    last = prices[prices.length - 1];
+    latestYear = Number(last.date.slice(0, 4));
+    years = [];
+    for (let y = Number(first.date.slice(0, 4)); y <= latestYear; y += 1) years.push(y);
+    globalHigh = prices.reduce((a, b) => (b.value > a.value ? b : a));
+    globalLow = prices.reduce((a, b) => (b.value < a.value ? b : a));
+    yearData = new Map();
+}
+setDataset('usd');
 
-const yearData = new Map();
 function computeYear(year) {
     if (yearData.has(year)) return yearData.get(year);
     const points = prices.filter((p) => p.date.startsWith(`${year}-`));
@@ -139,12 +180,24 @@ function computeYear(year) {
 // Formateo
 // ---------------------------------------------------------------------------
 const LOCALES = { es: 'es-ES', en: 'en-US' };
+const CURRENCY_LOCALES = { usd: 'en-US', eur: 'es-ES' };
 
+// Los separadores numéricos dependen del modo de moneda (US vs EU), no del idioma.
 function num(value, lang, min = 2, max = 2) {
-    return new Intl.NumberFormat(LOCALES[lang], {
+    return new Intl.NumberFormat(CURRENCY_LOCALES[CURRENCY], {
+        useGrouping: 'always',
         minimumFractionDigits: min,
         maximumFractionDigits: max
     }).format(value);
+}
+function intFmt(value) {
+    return new Intl.NumberFormat(CURRENCY_LOCALES[CURRENCY], {
+        useGrouping: 'always',
+        maximumFractionDigits: 0
+    }).format(value);
+}
+function currencyWrap(body) {
+    return CURRENCY === 'eur' ? `${body} €` : `$${body}`;
 }
 function priceFmt(value, lang) {
     const abs = Math.abs(value);
@@ -152,15 +205,19 @@ function priceFmt(value, lang) {
     if (abs < 0.01) maxDigits = 6;
     else if (abs < 1) maxDigits = 4;
     else if (abs < 10) maxDigits = 3;
-    return `$${num(value, lang, 2, maxDigits)}`;
+    return currencyWrap(num(value, lang, 2, maxDigits));
 }
 function priceTick(value, lang) {
     if (Math.abs(value) >= 1000) {
-        return `$${new Intl.NumberFormat(LOCALES[lang], { notation: 'compact', maximumFractionDigits: 1 }).format(value)}`;
+        const compact = new Intl.NumberFormat(CURRENCY_LOCALES[CURRENCY], {
+            notation: 'compact',
+            maximumFractionDigits: 1
+        }).format(value);
+        return currencyWrap(compact);
     }
-    if (Math.abs(value) >= 10) return `$${num(value, lang, 0, 0)}`;
-    if (Math.abs(value) >= 1) return `$${num(value, lang, 2, 2)}`;
-    return `$${num(value, lang, 2, 4)}`;
+    if (Math.abs(value) >= 10) return currencyWrap(num(value, lang, 0, 0));
+    if (Math.abs(value) >= 1) return currencyWrap(num(value, lang, 2, 2));
+    return currencyWrap(num(value, lang, 2, 4));
 }
 function pctFmt(value, lang, digits = 1) {
     const sign = value > 0 ? '+' : value < 0 ? '−' : '';
@@ -230,6 +287,11 @@ a:hover{color:var(--fg)}
 .nav a{color:var(--fg);text-decoration:none;opacity:.82}
 .nav a:hover{opacity:1;color:var(--accent)}
 .nav .lang{border:1px solid var(--border);border-radius:999px;padding:3px 11px;font-size:12px;font-family:ui-monospace,"JetBrains Mono",Consolas,monospace;letter-spacing:.08em;text-transform:uppercase}
+.cur-switch{display:inline-flex;align-items:center;gap:2px}
+.cur-btn{font-family:ui-monospace,"JetBrains Mono",Consolas,monospace;font-size:11px;letter-spacing:.08em;padding:3px 9px;border:1px solid var(--border);border-radius:999px;background:transparent;color:var(--muted);cursor:pointer;line-height:1.5}
+.cur-btn:hover{color:var(--fg);border-color:var(--accent)}
+.cur-btn.active{background:var(--accent);border-color:var(--accent);color:#09090b;font-weight:700}
+html[data-currency='usd'] [data-currency-view='eur'],html[data-currency='eur'] [data-currency-view='usd']{display:none !important}
 main{padding:40px 0 72px}
 .crumbs{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 28px;padding:0;font-size:13px;color:var(--muted)}
 .crumbs a{color:var(--muted)}
@@ -345,6 +407,18 @@ function gtag() {
 </script>`;
 }
 
+function currencyBootScript() {
+    return `<script>
+(function(){try{var c=localStorage.getItem('bitcoinHistoryCurrency');if(c!=='usd'&&c!=='eur'){var l=(navigator.language||'en-US').toLowerCase().split('-');var lang=l[0],region=l[1]||'';var regions=['es','fr','de','it','pt','nl','be','at','ie','fi','gr','ee','lv','lt','lu','mt','cy','sk','si','hr'];var nonEur=['us','ca','au','nz','gb','mx','ar','cl','co','pe','ve','uy','py','bo','ec','cr','pa','do','gt','hn','ni','sv','pr','br','cu','jp','cn','kr','in','id','ph','th','vn','tr','ru','ua'];var eurLangs=['es','fr','de','it','pt','nl','ca','gl','eu','fi','el','sv','da','no','nb','is','pl','cs','sk','hu','ro','bg','hr','sl','et','lv','lt','mt','ga'];c=regions.indexOf(region)>-1||(eurLangs.indexOf(lang)>-1&&nonEur.indexOf(region)===-1)?'eur':'usd';}document.documentElement.setAttribute('data-currency',c);}catch(e){}})();
+</script>`;
+}
+
+function currencyToggleScript() {
+    return `<script>
+document.addEventListener('click',function(e){var b=e.target&&e.target.closest?e.target.closest('[data-currency-set]'):null;if(!b)return;var c=b.getAttribute('data-currency-set');if(c!=='usd'&&c!=='eur')return;try{localStorage.setItem('bitcoinHistoryCurrency',c);}catch(_){}document.documentElement.setAttribute('data-currency',c);var all=document.querySelectorAll('[data-currency-set]');for(var i=0;i<all.length;i++){var on=all[i].getAttribute('data-currency-set')===c;all[i].classList.toggle('active',on);all[i].setAttribute('aria-pressed',on?'true':'false');}});
+</script>`;
+}
+
 function head({ lang, title, description, canonicalPath, altPath, type = 'article', jsonLdObjs = [], ogImage = `${SITE}/assets/images/screenshot.png` }) {
     const canonical = `${SITE}${canonicalPath}`;
     const locale = lang === 'es' ? 'es_ES' : 'en_US';
@@ -363,8 +437,9 @@ function head({ lang, title, description, canonicalPath, altPath, type = 'articl
         .map((obj) => `<script type="application/ld+json">${jsonLd(obj)}</script>`)
         .join('\n');
     return `<!doctype html>
-<html lang="${lang}">
+<html lang="${lang}" data-currency="usd">
 <head>
+${currencyBootScript()}
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>${esc(title)}</title>
@@ -398,7 +473,8 @@ ${structured}
 function header(lang, altHref) {
     const t = (es, en) => tr(lang, es, en);
     const aria = t('Navegación principal', 'Main navigation');
-    return `<a class="skip" href="#contenido">${t('Saltar al contenido', 'Skip to content')}</a>
+    const isEur = CURRENCY === 'eur';
+    return `<a class="skip" href="#contenido-${CURRENCY}">${t('Saltar al contenido', 'Skip to content')}</a>
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="/"><span class="btc" aria-hidden="true">₿</span>Bitcoin History</a>
@@ -407,6 +483,10 @@ function header(lang, altHref) {
       <a href="/halving.html">Halving</a>
       <a href="${dataPath(lang)}">${t('Datos', 'Data')}</a>
       <a href="${cyclesPath(lang)}">${t('Ciclos', 'Cycles')}</a>
+      <span class="cur-switch" role="group" aria-label="${t('Moneda y formato', 'Currency and format')}">
+        <button type="button" class="cur-btn${isEur ? '' : ' active'}" data-currency-set="usd" aria-pressed="${!isEur}" title="${t('Dólares, formato americano', 'US dollars, American format')}">USD</button>
+        <button type="button" class="cur-btn${isEur ? ' active' : ''}" data-currency-set="eur" aria-pressed="${isEur}" title="${t('Euros, formato europeo', 'Euros, European format')}">EUR</button>
+      </span>
       <a class="lang" href="${altHref}" hreflang="${lang === 'es' ? 'en' : 'es'}">${lang === 'es' ? 'EN' : 'ES'}</a>
     </nav>
   </div>
@@ -415,11 +495,21 @@ function header(lang, altHref) {
 
 function footer(lang) {
     const t = (es, en) => tr(lang, es, en);
+    const dataNote =
+        CURRENCY === 'eur'
+            ? t(
+                  `Serie diaria de cierres BTC/USD convertida a EUR con el tipo de cambio histórico del BCE. Actualizada a ${dateFmt(last.date, 'es')}.`,
+                  `Daily BTC/USD closes converted to EUR at historical ECB exchange rates. Updated to ${dateFmt(last.date, 'en')}.`
+              )
+            : t(
+                  `Serie diaria de cierres BTC/USD actualizada a ${dateFmt(last.date, 'es')}.`,
+                  `Daily BTC/USD closes updated to ${dateFmt(last.date, 'en')}.`
+              );
     return `<footer class="site-footer">
   <div class="wrap">
     <div>
-      <span class="label">${t('Datos', 'Data')}</span><br />
-      ${t(`Serie diaria de cierres BTC/USD actualizada a ${dateFmt(last.date, 'es')}.`, `Daily BTC/USD closes updated to ${dateFmt(last.date, 'en')}.`)}
+      <span class="label">${t('Datos', 'Data')} · BTC / ${CURRENCY === 'eur' ? 'EUR' : 'USD'}</span><br />
+      ${dataNote}
     </div>
     <div>
       <a href="/">${t('Gráfico interactivo', 'Interactive chart')}</a> ·
@@ -599,7 +689,11 @@ function chartSvg(points, lang, year, chartEvents = []) {
         `Gráfico de línea del precio de Bitcoin durante ${year}: mínimo ${priceFmt(loP.value, 'es')} y máximo ${priceFmt(hi.value, 'es')}.${eventsAria}`,
         `Line chart of Bitcoin's price during ${year}: low ${priceFmt(loP.value, 'en')} and high ${priceFmt(hi.value, 'en')}.${eventsAria}`
     );
-    const unit = tr(lang, 'Cierres diarios en USD', 'Daily closes in USD');
+    const unit = tr(
+        lang,
+        `Cierres diarios en ${CURRENCY === 'eur' ? 'EUR' : 'USD'}`,
+        `Daily closes in ${CURRENCY === 'eur' ? 'EUR' : 'USD'}`
+    );
     const captionEvents = chartEvents.length
         ? tr(
               lang,
@@ -611,13 +705,13 @@ function chartSvg(points, lang, year, chartEvents = []) {
     return `<figure class="chart">
 <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(aria)}" preserveAspectRatio="xMidYMid meet">
   <defs>
-    <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+    <linearGradient id="areaGrad-${CURRENCY}" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="var(--accent)" stop-opacity=".28" />
       <stop offset="100%" stop-color="var(--accent)" stop-opacity="0" />
     </linearGradient>
   </defs>
   ${gridLines.join('\n  ')}
-  <path d="${area}" fill="url(#areaGrad)" />
+  <path d="${area}" fill="url(#areaGrad-${CURRENCY})" />
   <path d="${line}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
   ${markerEls.join('\n  ')}
   ${xLabels.join('\n  ')}
@@ -729,7 +823,7 @@ function chartTooltipScript() {
 // ---------------------------------------------------------------------------
 // Página de año
 // ---------------------------------------------------------------------------
-function renderYearPage(year, lang) {
+function renderYearView(year, lang) {
     const d = computeYear(year);
     const t = (es, en) => tr(lang, es, en);
     const other = lang === 'es' ? 'en' : 'es';
@@ -802,7 +896,6 @@ function renderYearPage(year, lang) {
 </tr>`
         )
         .join('\n');
-    const chartTooltip = d.chartEvents.length ? chartTooltipScript() : '';
 
     const eventsHtml = d.events.length
         ? `<section class="section" aria-labelledby="eventos-${year}">
@@ -886,10 +979,12 @@ function renderYearPage(year, lang) {
         }
     ];
 
-    return `${head({ lang, title, description, canonicalPath, altPath, jsonLdObjs })}
-<body>
-${header(lang, altPath)}
-<main id="contenido">
+    return {
+        title,
+        description,
+        jsonLdObjs,
+        body: `${header(lang, altPath)}
+<main id="contenido-${CURRENCY}">
   <div class="wrap">
     ${crumbs(crumbsItems, lang)}
     <header class="hero">
@@ -923,9 +1018,13 @@ ${header(lang, altPath)}
       <div class="accent-line"><span class="label">${t('Gráfico', 'Chart')}</span></div>
       <h2 id="grafico-${year}">${t(`Evolución del precio de Bitcoin en ${year}`, `Bitcoin price evolution in ${year}`)}</h2>
       <p>${t(
-          `Precios de cierre diarios en dólares estadounidenses, sin ajuste por inflación. ${d.highWasAth ? highAthText : highAthText}`,
-          `Daily closing prices in US dollars, not adjusted for inflation. ${highAthText}`
-      )}</p>
+          CURRENCY === 'eur'
+              ? 'Precios de cierre diarios convertidos a euros con el tipo de cambio histórico EUR/USD del BCE, sin ajuste por inflación.'
+              : 'Precios de cierre diarios en dólares estadounidenses, sin ajuste por inflación.',
+          CURRENCY === 'eur'
+              ? 'Daily closing prices converted to euros at historical ECB EUR/USD rates, not adjusted for inflation.'
+              : 'Daily closing prices in US dollars, not adjusted for inflation.'
+      )} ${highAthText}</p>
       ${chartSvg(d.points, lang, year, d.chartEvents)}
     </section>
 
@@ -934,7 +1033,7 @@ ${header(lang, altPath)}
       <h2 id="meses-${year}">${t(`Precio de Bitcoin mes a mes en ${year}`, `Bitcoin price month by month in ${year}`)}</h2>
       <div class="table-wrap">
         <table>
-          <caption>${t(`Apertura, cierre, máximo y mínimo mensuales (USD). Variación calculada de apertura a cierre del mes.${partial ? ' Datos parciales hasta el ' + dateFmt(d.close.date, 'es') + '.' : ''}`, `Monthly open, close, high and low (USD). Change measured from the month's open to its close.${partial ? ' Partial data through ' + dateFmt(d.close.date, 'en') + '.' : ''}`)}</caption>
+          <caption>${t(`Apertura, cierre, máximo y mínimo mensuales (${CURRENCY === 'eur' ? 'EUR' : 'USD'}). Variación calculada de apertura a cierre del mes.${partial ? ' Datos parciales hasta el ' + dateFmt(d.close.date, 'es') + '.' : ''}`, `Monthly open, close, high and low (${CURRENCY === 'eur' ? 'EUR' : 'USD'}). Change measured from the month's open to its close.${partial ? ' Partial data through ' + dateFmt(d.close.date, 'en') + '.' : ''}`)}</caption>
           <thead><tr><th scope="col">${t('Mes', 'Month')}</th><th scope="col">${t('Apertura', 'Open')}</th><th scope="col">${t('Cierre', 'Close')}</th><th scope="col">${t('Máximo', 'High')}</th><th scope="col">${t('Mínimo', 'Low')}</th><th scope="col">${t('Variación', 'Change')}</th></tr></thead>
           <tbody>${monthlyRows}</tbody>
         </table>
@@ -969,8 +1068,28 @@ ${header(lang, altPath)}
     </section>
   </div>
 </main>
-${footer(lang)}
-${chartTooltip}
+${footer(lang)}`
+    };
+}
+
+function renderYearPage(year, lang) {
+    setDataset('usd');
+    const usd = renderYearView(year, lang);
+    setDataset('eur');
+    const eur = renderYearView(year, lang);
+    const altPath = slugForYear(year, lang === 'es' ? 'en' : 'es');
+    const canonicalPath = slugForYear(year, lang);
+
+    return `${head({ lang, title: usd.title, description: usd.description, canonicalPath, altPath, jsonLdObjs: usd.jsonLdObjs })}
+<body>
+<div class="currency-view" data-currency-view="usd">
+${usd.body}
+</div>
+<div class="currency-view" data-currency-view="eur">
+${eur.body}
+</div>
+${chartTooltipScript()}
+${currencyToggleScript()}
 </body>
 </html>
 `;
@@ -979,7 +1098,7 @@ ${chartTooltip}
 // ---------------------------------------------------------------------------
 // Página de datos / metodología
 // ---------------------------------------------------------------------------
-function renderDataPage(lang) {
+function renderDataView(lang) {
     const t = (es, en) => tr(lang, es, en);
     const other = lang === 'es' ? 'en' : 'es';
     const canonicalPath = dataPath(lang);
@@ -989,12 +1108,12 @@ function renderDataPage(lang) {
     const yearsRange = `${years[0]}–${latestYear}`;
     const title = t('Datos y metodología del precio de Bitcoin | Bitcoin History', 'Bitcoin Price Data and Methodology | Bitcoin History');
     const description = t(
-        `Dataset abierto con ${prices.length.toLocaleString('es-ES')} cierres diarios de Bitcoin entre ${dateFmt(first.date, 'es')} y ${dateFmt(last.date, 'es')}, ${events.length} eventos históricos con fuentes y metodología transparente. Descarga en JSON.`,
-        `Open dataset with ${prices.length.toLocaleString('en-US')} daily Bitcoin closes from ${dateFmt(first.date, 'en')} to ${dateFmt(last.date, 'en')}, ${events.length} sourced historical events and a transparent methodology. JSON download.`
+        `Dataset abierto con ${intFmt(prices.length)} cierres diarios de Bitcoin entre ${dateFmt(first.date, 'es')} y ${dateFmt(last.date, 'es')}, ${events.length} eventos históricos con fuentes y metodología transparente. Descarga en JSON.`,
+        `Open dataset with ${intFmt(prices.length)} daily Bitcoin closes from ${dateFmt(first.date, 'en')} to ${dateFmt(last.date, 'en')}, ${events.length} sourced historical events and a transparent methodology. JSON download.`
     );
 
     const stats = [
-        { label: t('Cierres diarios', 'Daily closes'), value: prices.length.toLocaleString(LOCALES[lang]), sub: `${dateFmt(first.date, lang, { day: 'numeric', month: 'short', year: 'numeric' })} → ${dateFmt(last.date, lang, { day: 'numeric', month: 'short', year: 'numeric' })}` },
+        { label: t('Cierres diarios', 'Daily closes'), value: intFmt(prices.length), sub: `${dateFmt(first.date, lang, { day: 'numeric', month: 'short', year: 'numeric' })} → ${dateFmt(last.date, lang, { day: 'numeric', month: 'short', year: 'numeric' })}` },
         { label: t('Máximo histórico', 'All-time high'), value: priceFmt(globalHigh.value, lang), sub: dateFmt(globalHigh.date, lang) },
         { label: t('Mínimo histórico', 'All-time low'), value: priceFmt(globalLow.value, lang), sub: dateFmt(globalLow.date, lang) },
         { label: t('Eventos documentados', 'Documented events'), value: String(events.length), sub: t('con fuentes enlazadas', 'with linked sources') },
@@ -1070,24 +1189,30 @@ function renderDataPage(lang) {
     ];
 
     const files = [
-        { href: '/bitcoin-price-history.json', label: 'bitcoin-price-history.json', desc: t(`${prices.length.toLocaleString('es-ES')} cierres diarios [timestamp_ms, precio_usd]`, `${prices.length.toLocaleString('en-US')} daily closes [timestamp_ms, usd_price]`) },
+        { href: '/bitcoin-price-history.json', label: 'bitcoin-price-history.json', desc: t(`${intFmt(prices.length)} cierres diarios [timestamp_ms, precio_usd]`, `${intFmt(prices.length)} daily closes [timestamp_ms, usd_price]`) },
         { href: '/events.json', label: 'events.json', desc: t(`${events.length} eventos con título, descripción bilingüe y fuentes`, `${events.length} events with bilingual title, description and sources`) },
         { href: '/market-cycles.json', label: 'market-cycles.json', desc: t(`${cycles.length} ciclos de mercado (fechas, tipo y descripción)`, `${cycles.length} market cycles (dates, type and description)`) },
         { href: '/sitemap.xml', label: 'sitemap.xml', desc: t('Índice de todas las páginas del archivo', 'Index of every page in the archive') }
     ];
 
-    return `${head({ lang, title, description, canonicalPath, altPath, type: 'website', jsonLdObjs })}
-<body>
-${header(lang, altPath)}
-<main id="contenido">
+    return {
+        title,
+        description,
+        jsonLdObjs,
+        body: `${header(lang, altPath)}
+<main id="contenido-${CURRENCY}">
   <div class="wrap">
     ${crumbs(crumbsItems, lang)}
     <header class="hero">
       <span class="label">${t('Datos abiertos', 'Open data')}</span>
       <h1>${t('Datos y metodología', 'Data and methodology')}</h1>
       <p class="lead">${t(
-          `Este proyecto publica una serie diaria de precios de cierre de Bitcoin en dólares desde el ${dateFmt(first.date, 'es')} hasta el ${dateFmt(last.date, 'es')}, junto con ${events.length} eventos históricos documentados y ${cycles.length} ciclos de mercado. Todo es descargable y auditable.`,
-          `This project publishes a daily series of Bitcoin closing prices in US dollars from ${dateFmt(first.date, 'en')} to ${dateFmt(last.date, 'en')}, paired with ${events.length} documented historical events and ${cycles.length} market cycles. Everything is downloadable and auditable.`
+          CURRENCY === 'eur'
+              ? `Este proyecto publica una serie diaria de precios de cierre de Bitcoin en dólares desde el ${dateFmt(first.date, 'es')} hasta el ${dateFmt(last.date, 'es')}, junto con ${events.length} eventos históricos documentados y ${cycles.length} ciclos de mercado. En esta vista los importes se convierten a euros con el tipo de cambio histórico EUR/USD del BCE. Todo es descargable y auditable.`
+              : `Este proyecto publica una serie diaria de precios de cierre de Bitcoin en dólares desde el ${dateFmt(first.date, 'es')} hasta el ${dateFmt(last.date, 'es')}, junto con ${events.length} eventos históricos documentados y ${cycles.length} ciclos de mercado. Todo es descargable y auditable.`,
+          CURRENCY === 'eur'
+              ? `This project publishes a daily series of Bitcoin closing prices in US dollars from ${dateFmt(first.date, 'en')} to ${dateFmt(last.date, 'en')}, paired with ${events.length} documented historical events and ${cycles.length} market cycles. In this view amounts are converted to euros at historical ECB EUR/USD rates. Everything is downloadable and auditable.`
+              : `This project publishes a daily series of Bitcoin closing prices in US dollars from ${dateFmt(first.date, 'en')} to ${dateFmt(last.date, 'en')}, paired with ${events.length} documented historical events and ${cycles.length} market cycles. Everything is downloadable and auditable.`
       )}</p>
     </header>
 
@@ -1136,7 +1261,14 @@ ${header(lang, altPath)}
       <div class="accent-line"><span class="label">${t('Transparencia', 'Transparency')}</span></div>
       <h2 id="limitaciones">${t('Metodología y limitaciones', 'Methodology and limitations')}</h2>
       <ul>
-        <li>${t('Los precios son <strong>dólares nominales</strong>, no ajustados por inflación.', 'Prices are <strong>nominal US dollars</strong>, not adjusted for inflation.')}</li>
+        <li>${t(
+            CURRENCY === 'eur'
+                ? 'La serie original son <strong>dólares nominales</strong>; en esta vista se convierten a euros con el tipo de cambio histórico del BCE, sin ajustar por inflación.'
+                : 'Los precios son <strong>dólares nominales</strong>, no ajustados por inflación.',
+            CURRENCY === 'eur'
+                ? 'The source series is <strong>nominal US dollars</strong>; in this view it is converted to euros at historical ECB exchange rates, not adjusted for inflation.'
+                : 'Prices are <strong>nominal US dollars</strong>, not adjusted for inflation.'
+        )}</li>
         <li>${t('Cada punto es un <strong>cierre diario</strong>, no un máximo o mínimo intradía. Los máximos y mínimos de las páginas por año también son cierres diarios.', 'Each point is a <strong>daily close</strong>, not an intraday high or low. The highs and lows on the yearly pages are also daily closes.')}</li>
         <li>${t('Las cifras de impacto de los eventos (+30, +90 y +365 días) son estadística descriptiva: correlación no implica causalidad.', 'Event impact figures (+30, +90 and +365 days) are descriptive statistics: correlation is not causation.')}</li>
         <li>${t('El último día de la serie puede revisarse cuando el mercado aún no ha cerrado.', 'The last day of the series may be revised while the market is still open.')}</li>
@@ -1162,7 +1294,27 @@ ${header(lang, altPath)}
     </section>
   </div>
 </main>
-${footer(lang)}
+${footer(lang)}`
+    };
+}
+
+function renderDataPage(lang) {
+    setDataset('usd');
+    const usd = renderDataView(lang);
+    setDataset('eur');
+    const eur = renderDataView(lang);
+    const altPath = dataPath(lang === 'es' ? 'en' : 'es');
+    const canonicalPath = dataPath(lang);
+
+    return `${head({ lang, title: usd.title, description: usd.description, canonicalPath, altPath, type: 'website', jsonLdObjs: usd.jsonLdObjs })}
+<body>
+<div class="currency-view" data-currency-view="usd">
+${usd.body}
+</div>
+<div class="currency-view" data-currency-view="eur">
+${eur.body}
+</div>
+${currencyToggleScript()}
 </body>
 </html>
 `;
@@ -1193,7 +1345,7 @@ function cycleStats() {
     });
 }
 
-function renderCyclesPage(lang) {
+function renderCyclesView(lang) {
     const t = (es, en) => tr(lang, es, en);
     const other = lang === 'es' ? 'en' : 'es';
     const canonicalPath = cyclesPath(lang);
@@ -1299,18 +1451,26 @@ function renderCyclesPage(lang) {
         { label: t('Mayor caída', 'Deepest bear'), value: `<span class="neg">${pctFmt(biggestBear.change, lang)}</span>`, sub: `${biggestBear.startDate} → ${biggestBear.endDate}` }
     ];
 
-    return `${head({ lang, title, description, canonicalPath, altPath, jsonLdObjs })}
-<body>
-${header(lang, altPath)}
-<main id="contenido">
+    const curSymbol = CURRENCY === 'eur' ? '€' : '$';
+    const conversionNote =
+        CURRENCY === 'eur'
+            ? t(' Precios convertidos a EUR con el tipo de cambio histórico EUR/USD del BCE.', ' Prices converted to EUR at historical ECB EUR/USD rates.')
+            : '';
+
+    return {
+        title,
+        description,
+        jsonLdObjs,
+        body: `${header(lang, altPath)}
+<main id="contenido-${CURRENCY}">
   <div class="wrap">
     ${crumbs(crumbsItems, lang)}
     <header class="hero">
       <span class="label">${t('Ciclos', 'Cycles')}</span>
       <h1>${t('Ciclos de mercado de Bitcoin', 'Bitcoin Market Cycles')}</h1>
       <p class="lead">${t(
-          `Bitcoin se ha movido históricamente en fases alcistas y bajistas de varios años. Esta página reúne los ${stats.length} ciclos identificados desde 2010, con su duración, variación y contexto. Datos actualizados al ${dateFmt(last.date, 'es')}.`,
-          `Bitcoin has historically moved in multi-year bull and bear phases. This page collects the ${stats.length} cycles identified since 2010, with their duration, change and context. Data updated to ${dateFmt(last.date, 'en')}.`
+          `Bitcoin se ha movido históricamente en fases alcistas y bajistas de varios años. Esta página reúne los ${stats.length} ciclos identificados desde 2010, con su duración, variación y contexto. Datos actualizados al ${dateFmt(last.date, 'es')}.${conversionNote}`,
+          `Bitcoin has historically moved in multi-year bull and bear phases. This page collects the ${stats.length} cycles identified since 2010, with their duration, change and context. Data updated to ${dateFmt(last.date, 'en')}.${conversionNote}`
       )}</p>
     </header>
 
@@ -1325,9 +1485,9 @@ ${header(lang, altPath)}
       <h2 id="tabla-ciclos">${t('Todos los ciclos, en números', 'Every cycle, in numbers')}</h2>
       <div class="table-wrap">
         <table>
-          <caption>${t('Variación medida entre el primer y el último cierre de cada fase; máximo y mínimo dentro del periodo.', 'Change measured between the first and last close of each phase; high and low within the period.')}</caption>
+          <caption>${t('Variación medida entre el primer y el último cierre de cada fase; máximo y mínimo dentro del periodo.', 'Change measured between the first and last close of each phase; high and low within the period.')}${conversionNote}</caption>
           <thead><tr>
-            <th scope="col">${t('Tipo', 'Type')}</th><th scope="col">${t('Ciclo', 'Cycle')}</th><th scope="col">${t('Inicio', 'Start')}</th><th scope="col">${t('Fin', 'End')}</th><th scope="col">${t('Días', 'Days')}</th><th scope="col">${t('Inicio $', 'Start $')}</th><th scope="col">${t('Fin $', 'End $')}</th><th scope="col">${t('Variación', 'Change')}</th><th scope="col">${t('Mínimo', 'Low')}</th><th scope="col">${t('Máximo', 'High')}</th>
+            <th scope="col">${t('Tipo', 'Type')}</th><th scope="col">${t('Ciclo', 'Cycle')}</th><th scope="col">${t('Inicio', 'Start')}</th><th scope="col">${t('Fin', 'End')}</th><th scope="col">${t('Días', 'Days')}</th><th scope="col">${t(`Inicio ${curSymbol}`, `Start ${curSymbol}`)}</th><th scope="col">${t(`Fin ${curSymbol}`, `End ${curSymbol}`)}</th><th scope="col">${t('Variación', 'Change')}</th><th scope="col">${t('Mínimo', 'Low')}</th><th scope="col">${t('Máximo', 'High')}</th>
           </tr></thead>
           <tbody>${rows}</tbody>
         </table>
@@ -1358,7 +1518,27 @@ ${header(lang, altPath)}
     </section>
   </div>
 </main>
-${footer(lang)}
+${footer(lang)}`
+    };
+}
+
+function renderCyclesPage(lang) {
+    setDataset('usd');
+    const usd = renderCyclesView(lang);
+    setDataset('eur');
+    const eur = renderCyclesView(lang);
+    const altPath = cyclesPath(lang === 'es' ? 'en' : 'es');
+    const canonicalPath = cyclesPath(lang);
+
+    return `${head({ lang, title: usd.title, description: usd.description, canonicalPath, altPath, jsonLdObjs: usd.jsonLdObjs })}
+<body>
+<div class="currency-view" data-currency-view="usd">
+${usd.body}
+</div>
+<div class="currency-view" data-currency-view="eur">
+${eur.body}
+</div>
+${currencyToggleScript()}
 </body>
 </html>
 `;

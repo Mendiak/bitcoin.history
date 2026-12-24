@@ -1,6 +1,7 @@
 import * as d3 from 'd3';
 import { state } from './state.js';
 import { translations } from './i18n.js';
+import { toDisplayCurrency, formatCurrencyDisplay, formatAxisCurrency } from './currency.js';
 
 // --- CONFIGURACIÓN ---
 let margin = { top: 20, right: 50, bottom: 120, left: 70 };
@@ -22,6 +23,8 @@ let eventMarkers, milestoneMarkers;
 let liveDotGroup;
 
 let data = [];
+let rawData = [];
+let hasFictitious = false;
 let eventsData = [];
 let marketCyclesData = [];
 let visibleData = [];
@@ -64,10 +67,10 @@ export function initChart(containerId, _priceData, _eventsData, _marketCyclesDat
     };
     height2 = fullHeight - margin2.top - margin2.bottom;
 
-    // Procesar datos
-    data = _priceData.prices.map((d) => ({
+    // Procesar datos (guardamos el precio original en USD para poder convertir a EUR)
+    rawData = _priceData.prices.map((d) => ({
         date: new Date(d[0]),
-        price: d[1],
+        usdPrice: d[1],
     }));
 
     eventsData = _eventsData;
@@ -84,22 +87,20 @@ export function initChart(containerId, _priceData, _eventsData, _marketCyclesDat
         }
     });
 
-    // Lógica Datos Ficticios
+    // Lógica Datos Ficticios (la leyenda se decide una vez)
     const earliestEventDate = d3.min(eventsData, (e) => e.date);
-    const firstPriceDate = data[0].date;
-
-    if (earliestEventDate < firstPriceDate) {
-        const fictitiousStart = { date: earliestEventDate, price: 0.01, isFictitious: true };
-        const fictitiousCorner = { date: firstPriceDate, price: 0.01, isFictitious: true };
-        const fictitiousEnd = { date: firstPriceDate, price: data[0].price, isFictitious: true };
-        data.unshift(fictitiousStart, fictitiousCorner, fictitiousEnd);
-
+    const firstPriceDate = rawData[0].date;
+    hasFictitious = earliestEventDate < firstPriceDate;
+    if (hasFictitious) {
         const legendEl = document.getElementById('chart-legend');
         if (legendEl) legendEl.style.display = 'flex';
     }
+    rebuildData();
 
     // --- SVG ---
     d3.select(containerId).html(''); // Limpiar contenedor
+    // Evita tooltips duplicados si el gráfico se reconstruye
+    d3.select('#chart-tooltip').remove();
     svg = d3
         .select(containerId)
         .append('svg')
@@ -108,7 +109,7 @@ export function initChart(containerId, _priceData, _eventsData, _marketCyclesDat
 
     svg.append('defs').append('clipPath').attr('id', 'clip').append('rect').attr('width', width).attr('height', height);
 
-    tooltip = d3.select('body').append('div').attr('class', 'tooltip').style('opacity', 0);
+    tooltip = d3.select('body').append('div').attr('id', 'chart-tooltip').attr('class', 'tooltip').style('opacity', 0);
 
     focus = svg.append('g').attr('class', 'focus').attr('transform', `translate(${margin.left},${margin.top})`);
 
@@ -234,6 +235,37 @@ export function initChart(containerId, _priceData, _eventsData, _marketCyclesDat
     updateChart(0); // 3. Actualizar ejes y transiciones (si las hubiera)
 }
 
+/** Reconstruye la serie en la moneda activa a partir de los precios originales en USD. */
+function rebuildData() {
+    const converted = rawData.map((d) => ({
+        date: d.date,
+        usdPrice: d.usdPrice,
+        price: toDisplayCurrency(d.usdPrice, d.date),
+    }));
+
+    if (hasFictitious && converted.length) {
+        const earliestEventDate = d3.min(eventsData, (e) => e.date);
+        const firstPriceDate = converted[0].date;
+        const floor = toDisplayCurrency(0.01, firstPriceDate);
+        converted.unshift(
+            { date: earliestEventDate, price: floor, isFictitious: true },
+            { date: firstPriceDate, price: floor, isFictitious: true },
+            { date: firstPriceDate, price: converted[0].price, isFictitious: true }
+        );
+    }
+
+    data = converted;
+}
+
+/** Cambia el gráfico entre dólares y euros sin reconstruir el SVG. */
+export function refreshChartCurrency() {
+    if (!rawData.length) return;
+    rebuildData();
+    updateYScales();
+    redrawFocus(false);
+    updateChart(0);
+}
+
 function updateYScales() {
     const maxPrice = d3.max(data, (d) => d.price);
     if (state.scale === 'log') {
@@ -319,8 +351,8 @@ function mousemove(event) {
         </div>`;
     }
 
-    // Purchasing Power Calculation
-    const price = d.price || 0.01;
+    // Purchasing Power Calculation (los precios de referencia están en USD, igual que el dato original)
+    const price = d.usdPrice || 0.01;
     const currentTranslations = translations[state.lang];
     let purchasingInfo = '';
 
@@ -363,7 +395,7 @@ function mousemove(event) {
     tooltip
         .html(
             `<span class="text-xs text-muted-foreground">${d3.utcFormat('%d %b %Y')(d.date)}</span><br/>` +
-                `<strong class="tooltip-price">${d3.format('$,.2f')(d.price)}</strong>` +
+                `<strong class="tooltip-price">${formatCurrencyDisplay(d.price, { min: 2, max: 2 })}</strong>` +
                 cycleInfo +
                 purchasingInfo
         )
@@ -520,30 +552,26 @@ function redrawFocus(withTransition = true) {
     d3.select('#reset-zoom').style('display', d3.brushSelection(d3.select('.brush').node()) ? 'inline-block' : 'none');
 }
 
-// En escala logarítmica los ticks pueden ser < $1: no deben redondearse a $0
-const formatLogPrice = (value) => (value >= 1 ? d3.format('$,.0f')(value) : d3.format('$,.3~f')(value));
-
 export function updateChart(transitionDuration = 750) {
     updateYScales(); // Update scales
 
     const t = svg.transition().duration(transitionDuration);
 
     // Descripción accesible del gráfico (el SVG no aporta texto por sí solo)
+    const isEur = state.currency === 'eur';
     svg.attr('role', 'img').attr(
         'aria-label',
         state.lang === 'es'
-            ? `Precio de Bitcoin en dólares entre 2010 y 2026, en escala ${state.scale === 'log' ? 'logarítmica' : 'lineal'}. Los puntos marcan eventos históricos.`
-            : `Bitcoin price in US dollars between 2010 and 2026, on a ${state.scale === 'log' ? 'logarithmic' : 'linear'} scale. Dots mark historical events.`
+            ? `Precio de Bitcoin en ${isEur ? 'euros' : 'dólares'} entre 2010 y 2026, en escala ${state.scale === 'log' ? 'logarítmica' : 'lineal'}. Los puntos marcan eventos históricos.`
+            : `Bitcoin price in ${isEur ? 'euros' : 'US dollars'} between 2010 and 2026, on a ${state.scale === 'log' ? 'logarithmic' : 'linear'} scale. Dots mark historical events.`
     );
 
     if (state.scale === 'log') {
         // Ticks deterministas por orden de magnitud (evita las 60+ subdivisiones de d3)
         const logTicks = [0.01, 0.1, 1, 10, 100, 1000, 10000, 100000];
-        d3.select('.axis--y').transition(t).call(d3.axisLeft(y).tickValues(logTicks).tickFormat(formatLogPrice));
+        d3.select('.axis--y').transition(t).call(d3.axisLeft(y).tickValues(logTicks).tickFormat(formatAxisCurrency));
     } else {
-        d3.select('.axis--y')
-            .transition(t)
-            .call(d3.axisLeft(y).tickFormat(d3.format('$,.2s')));
+        d3.select('.axis--y').transition(t).call(d3.axisLeft(y).tickFormat(formatAxisCurrency));
     }
 
     // Los nombres de mes dependen del locale activo: refrescamos ambos ejes X

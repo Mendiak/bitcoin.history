@@ -6,7 +6,8 @@ import { state } from './modules/state.js';
 import { loadData, fetchLivePrice } from './modules/data.js';
 import { setTranslations, setLanguage, getTranslation, setDatasetMeta } from './modules/i18n.js';
 import { initTheme, toggleTheme, trackEvent, getPreferredLanguage } from './modules/utils.js';
-import { initChart, updateChart, resetZoom } from './modules/chart.js';
+import { applyPreferredCurrency, setupCurrencyToggle } from './modules/currency.js';
+import { initChart, updateChart, resetZoom, refreshChartCurrency } from './modules/chart.js';
 import {
     initUI,
     showEventModal,
@@ -84,9 +85,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Loading
     loadData()
-        .then(([priceData, eventsData, marketCyclesData, translations]) => {
+        .then(async ([priceData, eventsData, marketCyclesData, translations]) => {
             window.translationsData = translations;
             setTranslations(translations);
+            await applyPreferredCurrency();
             initUI(); // Setup modal etc
 
             // Idioma antes de dibujar: ejes y fechas deben formatearse en el idioma correcto
@@ -119,7 +121,13 @@ document.addEventListener('DOMContentLoaded', function () {
                 }
 
                 const formatted = d3.utcFormat(state.lang === 'es' ? '%d %b %Y' : '%b %d, %Y')(lastPriceDate);
-                cutoffEl.textContent = `${getTranslation('dataAsOf')} ${formatted} · Kaggle / Bitcoinity / Coinbase`;
+                const conversionNote =
+                    state.currency === 'eur'
+                        ? state.lang === 'es'
+                            ? ' · Precios convertidos a EUR con el tipo de cambio histórico del BCE'
+                            : ' · Prices converted to EUR at historical ECB exchange rates'
+                        : '';
+                cutoffEl.textContent = `${getTranslation('dataAsOf')} ${formatted} · Kaggle / Bitcoinity / Coinbase${conversionNote}`;
             };
             updateDataCutoff();
 
@@ -196,6 +204,15 @@ document.addEventListener('DOMContentLoaded', function () {
 
             d3.select('#lang-es').on('click', () => setLanguage('es', { onLanguageChange }));
             d3.select('#lang-en').on('click', () => setLanguage('en', { onLanguageChange }));
+
+            setupCurrencyToggle({
+                onCurrencyChange: () => {
+                    setPriceSeries(priceData);
+                    refreshChartCurrency();
+                    updateDataCutoff();
+                    if (latestStats) renderStats(latestStats, 'stats-dashboard');
+                },
+            });
 
             themeToggleButton.addEventListener('click', () => {
                 const newTheme = toggleTheme();

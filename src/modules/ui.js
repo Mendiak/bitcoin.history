@@ -1,5 +1,6 @@
 import * as d3 from 'd3';
 import { state } from './state.js';
+import { formatPercent, toDisplayCurrency } from './currency.js';
 import { filterMarkers, highlightMarker, focusOnDate } from './chart.js';
 import { injectGlossary, trackEvent } from './utils.js';
 import { getTranslation, translations } from './i18n.js';
@@ -256,7 +257,10 @@ export function setPriceSeries(priceData) {
     if (!priceData || !Array.isArray(priceData.prices)) return;
 
     priceSeries = priceData.prices
-        .map(([timestamp, price]) => ({ date: new Date(timestamp), price }))
+        .map(([timestamp, value]) => {
+            const date = new Date(timestamp);
+            return { date, price: toDisplayCurrency(value, date) };
+        })
         .filter((d) => Number.isFinite(d.price) && d.price > 0)
         .sort((a, b) => a.date - b.date);
 }
@@ -324,7 +328,7 @@ function renderImpact(event) {
         .map(({ days, pct }) => {
             const hasValue = pct !== null;
             const color = hasValue ? (pct >= 0 ? 'delta-up' : 'delta-down') : 'text-muted-foreground';
-            const value = hasValue ? `${pct >= 0 ? '+' : ''}${pct.toFixed(1)}%` : '—';
+            const value = hasValue ? formatPercent(pct, { digits: 1, sign: true }) : '—';
             const unit = state.lang === 'es' ? 'días' : 'days';
 
             return `
