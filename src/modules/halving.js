@@ -13,10 +13,15 @@ const halvingData = [
 
 let currentEraIndex = 4; // Empezamos en 2024
 
+let emissionResizeObserver;
+let emissionResizeTimer;
+let emissionLastWidth = 0;
+
 export function initHalvingInfographic() {
     renderSelectors();
     updateEraInfo();
     renderEmissionChart();
+    setupEmissionResize();
 }
 
 const ERA_BTN_BASE =
@@ -89,13 +94,24 @@ function updateEraInfo() {
 
 function renderEmissionChart() {
     const container = d3.select('#emission-chart');
-    const width = container.node().getBoundingClientRect().width;
+    const node = container.node();
+    if (!node) return;
+    const measured = Math.floor(node.clientWidth || node.getBoundingClientRect().width || 480);
+    const width = Math.max(240, measured);
+    emissionLastWidth = measured;
+    const isSmall = width < 420;
     const height = 250;
-    const margin = { top: 10, right: 20, bottom: 40, left: 60 }; // Reduced top margin
+    const margin = { top: 10, right: isSmall ? 12 : 20, bottom: 40, left: isSmall ? 44 : 60 }; // Reduced top margin
 
     container.html(''); // Limpiar
 
-    const svg = container.append('svg').attr('width', width).attr('height', height);
+    const svg = container
+        .append('svg')
+        .attr('viewBox', `0 0 ${width} ${height}`)
+        .attr('width', '100%')
+        .attr('aria-hidden', 'true')
+        .style('display', 'block')
+        .style('height', 'auto');
 
     const x = d3
         .scaleLinear()
@@ -137,7 +153,7 @@ function renderEmissionChart() {
     // Ejes
     svg.append('g')
         .attr('transform', `translate(0,${height - margin.bottom})`)
-        .call(d3.axisBottom(x).ticks(5).tickFormat(d3.format('d')))
+        .call(d3.axisBottom(x).ticks(isSmall ? 4 : 5).tickFormat(d3.format('d')))
         .attr('class', 'emission-chart-axis');
 
     svg.append('g')
@@ -145,7 +161,7 @@ function renderEmissionChart() {
         .call(
             d3
                 .axisLeft(y)
-                .ticks(5)
+                .ticks(isSmall ? 4 : 5)
                 .tickFormat((d) => d / 1000000 + 'M')
         )
         .attr('class', 'emission-chart-axis');
@@ -169,7 +185,10 @@ function renderEmissionChart() {
         .attr('stroke', '#fff')
         .attr('stroke-width', 2);
 
-    const tooltip = d3.select('body').append('div').attr('class', 'halving-tooltip');
+    let tooltip = d3.select('body').select('.halving-tooltip');
+    if (tooltip.empty()) {
+        tooltip = d3.select('body').append('div').attr('class', 'halving-tooltip').style('opacity', 0);
+    }
 
     const bisectYear = d3.bisector((d) => d.year).left;
 
@@ -205,8 +224,33 @@ function renderEmissionChart() {
                 </div>
                 <div class="mt-0.5 text-xs text-muted-foreground">${getTranslation('chartTooltipSupply').replace(/[:：]\s*$/, '')}</div>
             `
-                )
-                .style('left', event.pageX + 15 + 'px')
-                .style('top', event.pageY - 28 + 'px');
+                );
+            const tipW = tooltip.node().offsetWidth;
+            const margin = 8;
+            const minLeft = window.scrollX + margin;
+            const maxLeft = window.scrollX + document.documentElement.clientWidth - tipW - margin;
+            let left = event.pageX + 15;
+            if (left > maxLeft) left = event.pageX - tipW - 15;
+            left = Math.max(minLeft, Math.min(left, maxLeft));
+            tooltip
+                .style('left', `${Math.round(left)}px`)
+                .style('top', `${Math.round(event.pageY - 28)}px`);
         });
+}
+
+function setupEmissionResize() {
+    if (emissionResizeObserver || typeof ResizeObserver === 'undefined') return;
+    const container = document.getElementById('emission-chart');
+    if (!container) return;
+    emissionResizeObserver = new ResizeObserver(() => {
+        clearTimeout(emissionResizeTimer);
+        emissionResizeTimer = setTimeout(() => {
+            const target = document.getElementById('emission-chart');
+            if (!target) return;
+            const width = Math.floor(target.clientWidth);
+            if (Math.abs(width - emissionLastWidth) < 8) return;
+            renderEmissionChart();
+        }, 120);
+    });
+    emissionResizeObserver.observe(container);
 }

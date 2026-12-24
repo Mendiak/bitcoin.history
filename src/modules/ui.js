@@ -330,7 +330,7 @@ function renderImpact(event) {
             return `
             <div>
                 <span class="block text-xs text-muted-foreground">+${days} ${unit}</span>
-                <span class="font-mono text-xl sm:text-2xl font-semibold ${color}">${value}</span>
+                <span class="font-mono text-lg sm:text-2xl font-semibold ${color}">${value}</span>
             </div>
         `;
         })
@@ -339,7 +339,7 @@ function renderImpact(event) {
     return `
         <div class="mt-2 border-t border-border pt-6">
             <p class="editorial-label text-bitcoin-orange mb-4">${getTranslation('eventImpactTitle')}</p>
-            <div class="grid grid-cols-3 gap-4">${cells}</div>
+            <div class="grid grid-cols-3 gap-2 sm:gap-4">${cells}</div>
             ${impact.sparkline}
             <p class="mt-4 text-[13px] leading-relaxed text-muted-foreground">${getTranslation('impactDisclaimer')}</p>
         </div>

@@ -83,7 +83,7 @@ function renderSummary(cycles, f, t, lang) {
     const card = (label, value, sub, tone = '') =>
         `<div class="flex min-w-0 flex-col gap-1">
             <span class="editorial-label">${label}</span>
-            <span class="font-mono text-2xl font-bold tracking-tight sm:text-3xl ${tone === 'bull' ? 'cycle-bull' : tone === 'bear' ? 'cycle-bear' : ''}">${value}</span>
+            <span class="font-mono text-xl font-bold tracking-tight break-words sm:text-3xl ${tone === 'bull' ? 'cycle-bull' : tone === 'bear' ? 'cycle-bear' : ''}">${value}</span>
             <span class="text-xs leading-snug text-muted-foreground">${sub}</span>
         </div>`;
     const lastSub =
@@ -291,10 +291,19 @@ function renderChart(series, cycles, f, t) {
                     `<span class="font-mono text-xs text-muted-foreground">${f.fmtDate(point.date)}</span>
                      <strong class="block font-mono text-base">${f.price(point.price)}</strong>
                      ${phaseHtml}`
-                )
-                .style('left', `${event.pageX + 14}px`)
-                .style('top', `${event.pageY - 28}px`)
-                .style('opacity', 1);
+                );
+            const tipNode = tooltip.node();
+            const tipW = tipNode.offsetWidth;
+            const margin = 8;
+            const minLeft = window.scrollX + margin;
+            const maxLeft = window.scrollX + document.documentElement.clientWidth - tipW - margin;
+            const minTop = window.scrollY + margin;
+            let left = event.pageX + 14;
+            if (left > maxLeft) left = event.pageX - tipW - 14;
+            left = Math.max(minLeft, Math.min(left, maxLeft));
+            let top = event.pageY - 28;
+            if (top < minTop) top = event.pageY + 18;
+            tooltip.style('left', `${Math.round(left)}px`).style('top', `${Math.round(top)}px`).style('opacity', 1);
         })
         .on('pointerleave', () => {
             focusLine.style('opacity', 0);

@@ -129,6 +129,7 @@
 .tooltip,
 .glossary-tooltip {
   @apply pointer-events-none absolute z-[200] max-w-xs border border-border bg-background px-3 py-2 text-sm leading-relaxed text-foreground opacity-0;
+  max-width: min(20rem, calc(100vw - 1rem));
   box-shadow: none;
   transition: opacity 0.15s ease;
 }
@@ -155,6 +156,7 @@ dialog.modal-dialog::backdrop {
 
 .halving-tooltip {
   @apply pointer-events-none absolute z-[200] max-w-[16rem] border border-border bg-background px-3 py-2 text-sm leading-relaxed text-foreground opacity-0;
+  max-width: min(16rem, calc(100vw - 1rem));
   box-shadow: none;
   transition: opacity 0.15s ease;
 }
@@ -441,6 +443,12 @@ dialog.modal-dialog::backdrop {
 @media (max-width: 767px) {
   .axis text {
     font-size: 13px;
+  }
+}
+
+@media (max-width: 380px) {
+  .axis text {
+    font-size: 15px;
   }
 }
 

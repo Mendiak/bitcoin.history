@@ -253,10 +253,10 @@ p{margin:0 0 14px}
 .stat .sub{font-size:12px;color:var(--muted);margin-top:5px}
 .pos{color:var(--pos)}.neg{color:var(--neg)}
 .panel{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
-.chart{margin:22px 0 8px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 12px 8px}
+.chart{margin:22px 0 8px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 12px 8px;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .chart svg{display:block;width:100%;height:auto}
 .chart figcaption{font-size:12px;color:var(--muted);padding:4px 8px 6px}
-.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius);background:var(--card)}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--border);border-radius:var(--radius);background:var(--card)}
 table{border-collapse:collapse;width:100%;font-size:14px}
 caption{text-align:left;padding:12px 14px;font-size:12px;color:var(--muted)}
 th,td{padding:9px 12px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--border)}
@@ -274,11 +274,18 @@ tbody tr:hover{background:var(--card-2)}
 .badge{display:inline-block;font-family:ui-monospace,"JetBrains Mono",Consolas,monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:var(--accent-soft,rgba(247,147,26,.16));color:var(--accent)}
 .cat-technology{--cat:#5b9bb0}.cat-market{--cat:#9b7fd4}.cat-adoption{--cat:#7fa36b}.cat-regulation{--cat:#c9707a}.cat-security{--cat:#6b86b5}.cat-halving{--cat:#f7931a}
 .marker-num{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--cat,var(--accent));color:#fff;font-family:ui-monospace,"JetBrains Mono",Consolas,monospace;font-size:11px;font-weight:700;line-height:1}
-.evt-point{cursor:help}
+.evt-point{cursor:pointer}
 .evt-dot{fill:var(--cat,var(--accent));stroke:var(--card);stroke-width:2}
 .evt-halo{fill:var(--cat,var(--accent));opacity:0;transition:opacity .15s}
-.evt-point:hover .evt-halo{opacity:.28}
+.evt-point:hover .evt-halo,.evt-point:focus-visible .evt-halo,.evt-point.is-active .evt-halo{opacity:.28}
+.evt-point:focus-visible{outline:none}
 .evt-num{font-family:ui-monospace,"JetBrains Mono",Consolas,monospace;font-size:9.5px;font-weight:700;fill:var(--fg);paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round;pointer-events:none}
+.chart-tooltip{position:absolute;left:0;top:0;z-index:200;max-width:min(20rem,calc(100vw - 1rem));border:1px solid var(--border);background:var(--bg);padding:8px 12px;font-size:14px;line-height:1.6;color:var(--fg);pointer-events:none;opacity:0;transition:opacity .15s ease}
+.chart-tooltip.is-visible{opacity:1}
+.chart-tooltip strong{display:block;font-weight:600;color:var(--fg)}
+.chart-tooltip small{display:block;font-size:12px;color:var(--muted)}
+.chart-tooltip hr{border:0;border-top:1px solid var(--border);margin:8px 0}
+.chart-tooltip .desc{display:block}
 .event time{font-family:ui-monospace,"JetBrains Mono",Consolas,monospace;font-size:12px;color:var(--muted)}
 .event h3{margin:0 0 4px}
 .event p{margin:0;color:var(--muted);font-size:14.5px}
@@ -294,7 +301,7 @@ details .answer{padding-top:10px;color:var(--muted);font-size:15px}
 .btn:hover{background:var(--fg);border-color:var(--fg);color:var(--bg)}
 .btn.ghost{background:transparent;color:var(--fg);border-color:var(--border)}
 .btn.ghost:hover{border-color:var(--accent);color:var(--accent);background:transparent}
-.pager{display:flex;justify-content:space-between;gap:16px;margin-top:28px;font-size:14px}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;margin-top:28px;font-size:14px}
 .pager a{font-weight:600;text-decoration:none}
 .note{font-size:13px;color:var(--muted);background:var(--card);border-left:3px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0;padding:12px 16px;margin:18px 0}
 .site-footer{border-top:1px solid var(--border);padding:26px 0 44px;font-size:13px;color:var(--muted)}
@@ -310,6 +317,16 @@ details .answer{padding-top:10px;color:var(--muted);font-size:15px}
   .wrap{padding:0 18px}
   th,td{padding:8px 9px}
   main{padding-top:28px}
+  body{overflow-wrap:break-word}
+  .nav{gap:10px 14px;font-size:13.5px}
+  .chart{padding:12px 8px 8px}
+  .chart svg{min-width:600px}
+  .chart svg text{font-size:13px}
+  .chart .evt-num{font-size:12px}
+  .chart .evt-dot{r:7px}
+  .chart .evt-halo{r:13px}
+  .pager{flex-direction:column;gap:8px}
+  .event .src{overflow-wrap:anywhere}
 }
 @media print{.site-header,.site-footer,.btn-row,.pager,.year-chips{display:none}body{background:#fff;color:#000}}
 `.trim();
@@ -562,7 +579,7 @@ function chartSvg(points, lang, year, chartEvents = []) {
             label = { tx: px, ty: Math.min(H - pad.bottom - 2, Math.max(10, ty)) };
         }
 
-        markerEls.push(`<g class="evt-point cat-${ev.category.toLowerCase()}" transform="translate(${px.toFixed(1)},${py.toFixed(1)})">
+        markerEls.push(`<g class="evt-point cat-${ev.category.toLowerCase()}" transform="translate(${px.toFixed(1)},${py.toFixed(1)})" tabindex="0" role="img" aria-label="${esc(full)}" data-marker="${marker}" data-title="${esc(evTitle)}" data-date="${esc(evDate)}" data-desc="${esc(evTooltip)}">
     <title>${esc(full)}</title>
     <circle class="evt-halo" r="11" />
     <circle class="evt-dot" r="5.5" />
@@ -607,6 +624,106 @@ function chartSvg(points, lang, year, chartEvents = []) {
 </svg>
 <figcaption>${esc(unit)} · ${esc(year)}${esc(captionEvents)}</figcaption>
 </figure>`;
+}
+
+// Script autocontenido para los puntos de eventos del gráfico anual:
+// mismo tooltip al pasar el cursor que los marcadores del gráfico principal.
+function chartTooltipScript() {
+    return `<script>
+(() => {
+  const points = document.querySelectorAll('figure.chart svg .evt-point');
+  if (!points.length) return;
+  const tooltip = document.createElement('div');
+  tooltip.className = 'chart-tooltip';
+  tooltip.setAttribute('role', 'tooltip');
+  tooltip.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(tooltip);
+  let active = null;
+
+  const position = (clientX, clientY) => {
+    const margin = 8;
+    const tipW = tooltip.offsetWidth;
+    const tipH = tooltip.offsetHeight;
+    let left = clientX + window.scrollX + 15;
+    let top = clientY + window.scrollY - 28;
+    const maxLeft = window.scrollX + document.documentElement.clientWidth - tipW - margin;
+    if (left > maxLeft) left = clientX + window.scrollX - tipW - 15;
+    left = Math.max(window.scrollX + margin, Math.min(left, maxLeft));
+    const minTop = window.scrollY + margin;
+    if (top < minTop) top = clientY + window.scrollY + 18;
+    const maxTop = window.scrollY + document.documentElement.clientHeight - tipH - margin;
+    top = Math.max(minTop, Math.min(top, maxTop));
+    tooltip.style.left = Math.round(left) + 'px';
+    tooltip.style.top = Math.round(top) + 'px';
+  };
+
+  const show = (point, clientX, clientY) => {
+    if (active && active !== point) active.classList.remove('is-active');
+    active = point;
+    point.classList.add('is-active');
+    const title = document.createElement('strong');
+    title.textContent = point.dataset.title || '';
+    const meta = document.createElement('small');
+    meta.textContent = '#' + point.dataset.marker + ' \\u00b7 ' + point.dataset.date;
+    const hr = document.createElement('hr');
+    const desc = document.createElement('span');
+    desc.className = 'desc';
+    desc.textContent = point.dataset.desc || '';
+    tooltip.replaceChildren(title, meta, hr, desc);
+    const rect = point.getBoundingClientRect();
+    const x = clientX === undefined ? rect.left + rect.width / 2 : clientX;
+    const y = clientY === undefined ? rect.top : clientY;
+    position(x, y);
+    tooltip.setAttribute('aria-hidden', 'false');
+    tooltip.classList.add('is-visible');
+  };
+
+  const hide = () => {
+    if (active) active.classList.remove('is-active');
+    active = null;
+    tooltip.classList.remove('is-visible');
+    tooltip.setAttribute('aria-hidden', 'true');
+  };
+
+  points.forEach((point) => {
+    const nativeTitle = point.querySelector('title');
+    if (nativeTitle) nativeTitle.remove();
+    point.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'touch') return;
+      show(point, e.clientX, e.clientY);
+    });
+    point.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch' || active !== point) return;
+      position(e.clientX, e.clientY);
+    });
+    point.addEventListener('pointerleave', (e) => {
+      if (e.pointerType === 'touch') return;
+      hide();
+    });
+    point.addEventListener('focus', () => show(point));
+    point.addEventListener('blur', hide);
+    point.addEventListener('click', (e) => {
+      if (active === point && e.detail === 0) return;
+      if (active === point && point.dataset.touch === '1') {
+        point.dataset.touch = '0';
+        hide();
+        return;
+      }
+      show(point, e.clientX || undefined, e.clientY || undefined);
+      point.dataset.touch = e.pointerType === 'touch' ? '1' : '0';
+    });
+  });
+
+  document.addEventListener('pointerdown', (e) => {
+    if (!active) return;
+    if (!(e.target instanceof Element) || !e.target.closest('.evt-point')) hide();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && active) hide();
+  });
+  window.addEventListener('scroll', hide, { passive: true });
+})();
+<\/script>`;
 }
 
 // ---------------------------------------------------------------------------
@@ -685,6 +802,7 @@ function renderYearPage(year, lang) {
 </tr>`
         )
         .join('\n');
+    const chartTooltip = d.chartEvents.length ? chartTooltipScript() : '';
 
     const eventsHtml = d.events.length
         ? `<section class="section" aria-labelledby="eventos-${year}">
@@ -852,6 +970,7 @@ ${header(lang, altPath)}
   </div>
 </main>
 ${footer(lang)}
+${chartTooltip}
 </body>
 </html>
 `;

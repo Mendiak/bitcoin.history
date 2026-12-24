@@ -1,6 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-    content: ['./index.html', './halving.html', './src/**/*.{js,ts,jsx,tsx}'],
+    content: ['./*.html', './src/**/*.{js,ts,jsx,tsx}'],
     darkMode: ['class', '[data-bs-theme="dark"]'],
     theme: {
         container: {

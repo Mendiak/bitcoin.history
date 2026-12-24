@@ -84,10 +84,10 @@ p{margin:0 0 14px}
 .stat .sub{font-size:12px;color:var(--muted);margin-top:5px}
 .pos{color:var(--pos)}.neg{color:var(--neg)}
 .panel{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
-.chart{margin:22px 0 8px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 12px 8px}
+.chart{margin:22px 0 8px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 12px 8px;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .chart svg{display:block;width:100%;height:auto}
 .chart figcaption{font-size:12px;color:var(--muted);padding:4px 8px 6px}
-.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius);background:var(--card)}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--border);border-radius:var(--radius);background:var(--card)}
 table{border-collapse:collapse;width:100%;font-size:14px}
 caption{text-align:left;padding:12px 14px;font-size:12px;color:var(--muted)}
 th,td{padding:9px 12px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--border)}
@@ -105,11 +105,18 @@ tbody tr:hover{background:var(--card-2)}
 .badge{display:inline-block;font-family:ui-monospace,"JetBrains Mono",Consolas,monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:var(--accent-soft,rgba(247,147,26,.16));color:var(--accent)}
 .cat-technology{--cat:#5b9bb0}.cat-market{--cat:#9b7fd4}.cat-adoption{--cat:#7fa36b}.cat-regulation{--cat:#c9707a}.cat-security{--cat:#6b86b5}.cat-halving{--cat:#f7931a}
 .marker-num{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--cat,var(--accent));color:#fff;font-family:ui-monospace,"JetBrains Mono",Consolas,monospace;font-size:11px;font-weight:700;line-height:1}
-.evt-point{cursor:help}
+.evt-point{cursor:pointer}
 .evt-dot{fill:var(--cat,var(--accent));stroke:var(--card);stroke-width:2}
 .evt-halo{fill:var(--cat,var(--accent));opacity:0;transition:opacity .15s}
-.evt-point:hover .evt-halo{opacity:.28}
+.evt-point:hover .evt-halo,.evt-point:focus-visible .evt-halo,.evt-point.is-active .evt-halo{opacity:.28}
+.evt-point:focus-visible{outline:none}
 .evt-num{font-family:ui-monospace,"JetBrains Mono",Consolas,monospace;font-size:9.5px;font-weight:700;fill:var(--fg);paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round;pointer-events:none}
+.chart-tooltip{position:absolute;left:0;top:0;z-index:200;max-width:min(20rem,calc(100vw - 1rem));border:1px solid var(--border);background:var(--bg);padding:8px 12px;font-size:14px;line-height:1.6;color:var(--fg);pointer-events:none;opacity:0;transition:opacity .15s ease}
+.chart-tooltip.is-visible{opacity:1}
+.chart-tooltip strong{display:block;font-weight:600;color:var(--fg)}
+.chart-tooltip small{display:block;font-size:12px;color:var(--muted)}
+.chart-tooltip hr{border:0;border-top:1px solid var(--border);margin:8px 0}
+.chart-tooltip .desc{display:block}
 .event time{font-family:ui-monospace,"JetBrains Mono",Consolas,monospace;font-size:12px;color:var(--muted)}
 .event h3{margin:0 0 4px}
 .event p{margin:0;color:var(--muted);font-size:14.5px}
@@ -125,7 +132,7 @@ details .answer{padding-top:10px;color:var(--muted);font-size:15px}
 .btn:hover{background:var(--fg);border-color:var(--fg);color:var(--bg)}
 .btn.ghost{background:transparent;color:var(--fg);border-color:var(--border)}
 .btn.ghost:hover{border-color:var(--accent);color:var(--accent);background:transparent}
-.pager{display:flex;justify-content:space-between;gap:16px;margin-top:28px;font-size:14px}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;margin-top:28px;font-size:14px}
 .pager a{font-weight:600;text-decoration:none}
 .note{font-size:13px;color:var(--muted);background:var(--card);border-left:3px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0;padding:12px 16px;margin:18px 0}
 .site-footer{border-top:1px solid var(--border);padding:26px 0 44px;font-size:13px;color:var(--muted)}
@@ -141,6 +148,16 @@ details .answer{padding-top:10px;color:var(--muted);font-size:15px}
   .wrap{padding:0 18px}
   th,td{padding:8px 9px}
   main{padding-top:28px}
+  body{overflow-wrap:break-word}
+  .nav{gap:10px 14px;font-size:13.5px}
+  .chart{padding:12px 8px 8px}
+  .chart svg{min-width:600px}
+  .chart svg text{font-size:13px}
+  .chart .evt-num{font-size:12px}
+  .chart .evt-dot{r:7px}
+  .chart .evt-halo{r:13px}
+  .pager{flex-direction:column;gap:8px}
+  .event .src{overflow-wrap:anywhere}
 }
 @media print{.site-header,.site-footer,.btn-row,.pager,.year-chips{display:none}body{background:#fff;color:#000}}</style>
 </head>
@@ -199,7 +216,7 @@ details .answer{padding-top:10px;color:var(--muted);font-size:15px}
   <line x1="62" y1="18.0" x2="744" y2="18.0" stroke="currentColor" stroke-opacity=".13" stroke-dasharray="3 4" /><text x="54" y="21.5" text-anchor="end" font-size="10.5" fill="currentColor" fill-opacity=".62">$14,5 mil</text>
   <path d="M62.0,204.0 L63.9,200.7 L65.7,201.9 L67.6,202.3 L69.5,200.8 L71.4,197.3 L73.2,197.9 L75.1,198.1 L77.0,198.0 L78.9,204.8 L80.7,204.1 L82.6,204.5 L84.5,206.7 L86.4,203.7 L88.2,204.5 L90.1,204.9 L92.0,204.5 L93.9,205.0 L95.7,203.2 L97.6,206.4 L99.5,206.0 L101.3,205.2 L103.2,205.4 L105.1,205.7 L107.0,206.0 L108.8,205.7 L110.7,206.0 L112.6,208.2 L114.5,208.5 L116.3,207.7 L118.2,208.5 L120.1,207.8 L122.0,207.9 L123.8,208.1 L125.7,208.2 L127.6,208.1 L129.5,209.0 L131.3,209.2 L133.2,204.7 L135.1,204.9 L136.9,204.9 L138.8,205.1 L140.7,205.1 L142.6,205.4 L144.4,205.5 L146.3,205.6 L148.2,205.2 L150.1,205.5 L151.9,200.2 L153.8,199.4 L155.7,199.4 L157.6,200.2 L159.4,199.2 L161.3,196.6 L163.2,202.0 L165.0,200.6 L166.9,201.7 L168.8,201.6 L170.7,201.3 L172.5,201.0 L174.4,201.5 L176.3,201.7 L178.2,203.2 L180.0,200.9 L181.9,200.7 L183.8,200.4 L185.7,200.1 L187.5,199.7 L189.4,200.2 L191.3,200.9 L193.2,200.6 L195.0,200.7 L196.9,200.7 L198.8,199.8 L200.6,198.5 L202.5,198.6 L204.4,198.8 L206.3,198.2 L208.1,197.9 L210.0,198.6 L211.9,198.3 L213.8,198.6 L215.6,198.8 L217.5,199.9 L219.4,199.6 L221.3,198.1 L223.1,198.0 L225.0,196.8 L226.9,196.8 L228.8,196.5 L230.6,195.8 L232.5,185.1 L234.4,178.5 L236.2,184.0 L238.1,180.7 L240.0,178.2 L241.9,178.6 L243.7,177.5 L245.6,177.2 L247.5,174.0 L249.4,179.7 L251.2,179.9 L253.1,179.6 L255.0,179.4 L256.9,180.7 L258.7,177.6 L260.6,176.8 L262.5,175.9 L264.4,175.8 L266.2,175.4 L268.1,176.5 L270.0,174.3 L271.8,170.8 L273.7,173.5 L275.6,172.5 L277.5,179.5 L279.3,177.4 L281.2,178.4 L283.1,178.3 L285.0,176.9 L286.8,175.8 L288.7,174.1 L290.6,169.3 L292.5,170.4 L294.3,168.9 L296.2,168.3 L298.1,166.4 L300.0,165.4 L301.8,162.6 L303.7,157.4 L305.6,147.6 L307.4,146.3 L309.3,130.9 L311.2,133.2 L313.1,125.9 L314.9,131.9 L316.8,144.0 L318.7,142.5 L320.6,130.1 L322.4,132.5 L324.3,128.9 L326.2,130.4 L328.1,132.9 L329.9,128.2 L331.8,129.0 L333.7,119.2 L335.5,115.4 L337.4,117.3 L339.3,117.2 L341.2,118.6 L343.0,121.7 L344.9,120.1 L346.8,117.6 L348.7,119.5 L350.5,136.1 L352.4,132.9 L354.3,136.2 L356.2,129.8 L358.0,132.1 L359.9,133.6 L361.8,129.6 L363.7,131.0 L365.5,126.3 L367.4,125.1 L369.3,122.1 L371.1,114.5 L373.0,113.5 L374.9,106.7 L376.8,110.8 L378.6,109.6 L380.5,102.8 L382.4,96.5 L384.3,83.4 L386.1,78.1 L388.0,79.5 L389.9,71.4 L391.8,28.8 L393.6,80.8 L395.5,54.9 L397.4,63.0 L399.3,73.7 L401.1,91.6 L403.0,81.5 L404.9,72.9 L406.7,62.8 L408.6,75.5 L410.5,68.7 L412.4,68.2 L414.2,56.8 L416.1,51.7 L418.0,59.6 L419.9,67.4 L421.7,66.7 L423.6,74.2 L425.5,86.4 L427.4,80.1 L429.2,100.2 L431.1,99.1 L433.0,85.8 L434.9,87.9 L436.7,78.9 L438.6,87.6 L440.5,92.4 L442.3,92.6 L444.2,100.9 L446.1,97.1 L448.0,97.2 L449.8,105.2 L451.7,102.8 L453.6,104.0 L455.5,101.7 L457.3,94.9 L459.2,89.8 L461.1,86.8 L463.0,80.1 L464.8,78.5 L466.7,64.8 L468.6,65.6 L470.5,64.4 L472.3,68.0 L474.2,63.7 L476.1,72.6 L477.9,71.3 L479.8,70.2 L481.7,79.5 L483.6,92.8 L485.4,93.2 L487.3,86.7 L489.2,91.8 L491.1,88.5 L492.9,82.9 L494.8,82.3 L496.7,93.1 L498.6,92.1 L500.4,87.6 L502.3,93.1 L504.2,93.8 L506.0,89.6 L507.9,92.3 L509.8,100.4 L511.7,103.4 L513.5,102.2 L515.4,102.3 L517.3,101.2 L519.2,91.7 L521.0,83.4 L522.9,82.6 L524.8,85.6 L526.7,88.4 L528.5,86.4 L530.4,88.9 L532.3,89.5 L534.2,94.8 L536.0,93.7 L537.9,89.5 L539.8,91.1 L541.6,88.4 L543.5,89.6 L545.4,92.8 L547.3,90.6 L549.1,91.9 L551.0,93.0 L552.9,92.4 L554.8,94.7 L556.6,95.2 L558.5,98.4 L560.4,122.6 L562.3,123.3 L564.1,127.2 L566.0,129.3 L567.9,126.5 L569.8,130.0 L571.6,124.5 L573.5,124.0 L575.4,124.7 L577.2,126.5 L579.1,125.8 L581.0,127.9 L582.9,131.0 L584.7,125.4 L586.6,126.4 L588.5,118.9 L590.4,119.2 L592.2,123.3 L594.1,123.8 L596.0,121.6 L597.9,123.5 L599.7,126.2 L601.6,130.1 L603.5,128.3 L605.4,130.1 L607.2,129.7 L609.1,125.1 L611.0,125.8 L612.8,126.4 L614.7,138.1 L616.6,138.2 L618.5,118.3 L620.3,111.7 L622.2,99.5 L624.1,104.9 L626.0,107.9 L627.8,108.5 L629.7,108.0 L631.6,108.9 L633.5,106.4 L635.3,109.3 L637.2,107.4 L639.1,106.3 L641.0,106.8 L642.8,108.5 L644.7,115.4 L646.6,116.0 L648.4,111.3 L650.3,116.3 L652.2,116.7 L654.1,116.6 L655.9,118.6 L657.8,121.0 L659.7,121.2 L661.6,120.1 L663.4,126.2 L665.3,127.8 L667.2,127.7 L669.1,136.6 L670.9,142.4 L672.8,141.0 L674.7,145.0 L676.5,141.9 L678.4,144.8 L680.3,137.6 L682.2,136.3 L684.0,133.5 L685.9,138.2 L687.8,141.0 L689.7,141.8 L691.5,140.3 L693.4,138.1 L695.3,140.4 L697.2,138.6 L699.0,137.9 L700.9,137.4 L702.8,138.8 L704.7,142.7 L706.5,143.4 L708.4,142.9 L710.3,142.6 L712.1,145.0 L714.0,144.6 L715.9,148.1 L717.8,151.6 L719.6,148.7 L721.5,143.7 L723.4,143.2 L725.3,144.0 L727.1,139.7 L729.0,139.6 L730.9,143.0 L732.8,143.7 L734.6,140.4 L736.5,142.9 L738.4,141.1 L740.3,139.2 L742.1,142.7 L744.0,144.1 L744.0,220 L62.0,220 Z" fill="url(#areaGrad)" />
   <path d="M62.0,204.0 L63.9,200.7 L65.7,201.9 L67.6,202.3 L69.5,200.8 L71.4,197.3 L73.2,197.9 L75.1,198.1 L77.0,198.0 L78.9,204.8 L80.7,204.1 L82.6,204.5 L84.5,206.7 L86.4,203.7 L88.2,204.5 L90.1,204.9 L92.0,204.5 L93.9,205.0 L95.7,203.2 L97.6,206.4 L99.5,206.0 L101.3,205.2 L103.2,205.4 L105.1,205.7 L107.0,206.0 L108.8,205.7 L110.7,206.0 L112.6,208.2 L114.5,208.5 L116.3,207.7 L118.2,208.5 L120.1,207.8 L122.0,207.9 L123.8,208.1 L125.7,208.2 L127.6,208.1 L129.5,209.0 L131.3,209.2 L133.2,204.7 L135.1,204.9 L136.9,204.9 L138.8,205.1 L140.7,205.1 L142.6,205.4 L144.4,205.5 L146.3,205.6 L148.2,205.2 L150.1,205.5 L151.9,200.2 L153.8,199.4 L155.7,199.4 L157.6,200.2 L159.4,199.2 L161.3,196.6 L163.2,202.0 L165.0,200.6 L166.9,201.7 L168.8,201.6 L170.7,201.3 L172.5,201.0 L174.4,201.5 L176.3,201.7 L178.2,203.2 L180.0,200.9 L181.9,200.7 L183.8,200.4 L185.7,200.1 L187.5,199.7 L189.4,200.2 L191.3,200.9 L193.2,200.6 L195.0,200.7 L196.9,200.7 L198.8,199.8 L200.6,198.5 L202.5,198.6 L204.4,198.8 L206.3,198.2 L208.1,197.9 L210.0,198.6 L211.9,198.3 L213.8,198.6 L215.6,198.8 L217.5,199.9 L219.4,199.6 L221.3,198.1 L223.1,198.0 L225.0,196.8 L226.9,196.8 L228.8,196.5 L230.6,195.8 L232.5,185.1 L234.4,178.5 L236.2,184.0 L238.1,180.7 L240.0,178.2 L241.9,178.6 L243.7,177.5 L245.6,177.2 L247.5,174.0 L249.4,179.7 L251.2,179.9 L253.1,179.6 L255.0,179.4 L256.9,180.7 L258.7,177.6 L260.6,176.8 L262.5,175.9 L264.4,175.8 L266.2,175.4 L268.1,176.5 L270.0,174.3 L271.8,170.8 L273.7,173.5 L275.6,172.5 L277.5,179.5 L279.3,177.4 L281.2,178.4 L283.1,178.3 L285.0,176.9 L286.8,175.8 L288.7,174.1 L290.6,169.3 L292.5,170.4 L294.3,168.9 L296.2,168.3 L298.1,166.4 L300.0,165.4 L301.8,162.6 L303.7,157.4 L305.6,147.6 L307.4,146.3 L309.3,130.9 L311.2,133.2 L313.1,125.9 L314.9,131.9 L316.8,144.0 L318.7,142.5 L320.6,130.1 L322.4,132.5 L324.3,128.9 L326.2,130.4 L328.1,132.9 L329.9,128.2 L331.8,129.0 L333.7,119.2 L335.5,115.4 L337.4,117.3 L339.3,117.2 L341.2,118.6 L343.0,121.7 L344.9,120.1 L346.8,117.6 L348.7,119.5 L350.5,136.1 L352.4,132.9 L354.3,136.2 L356.2,129.8 L358.0,132.1 L359.9,133.6 L361.8,129.6 L363.7,131.0 L365.5,126.3 L367.4,125.1 L369.3,122.1 L371.1,114.5 L373.0,113.5 L374.9,106.7 L376.8,110.8 L378.6,109.6 L380.5,102.8 L382.4,96.5 L384.3,83.4 L386.1,78.1 L388.0,79.5 L389.9,71.4 L391.8,28.8 L393.6,80.8 L395.5,54.9 L397.4,63.0 L399.3,73.7 L401.1,91.6 L403.0,81.5 L404.9,72.9 L406.7,62.8 L408.6,75.5 L410.5,68.7 L412.4,68.2 L414.2,56.8 L416.1,51.7 L418.0,59.6 L419.9,67.4 L421.7,66.7 L423.6,74.2 L425.5,86.4 L427.4,80.1 L429.2,100.2 L431.1,99.1 L433.0,85.8 L434.9,87.9 L436.7,78.9 L438.6,87.6 L440.5,92.4 L442.3,92.6 L444.2,100.9 L446.1,97.1 L448.0,97.2 L449.8,105.2 L451.7,102.8 L453.6,104.0 L455.5,101.7 L457.3,94.9 L459.2,89.8 L461.1,86.8 L463.0,80.1 L464.8,78.5 L466.7,64.8 L468.6,65.6 L470.5,64.4 L472.3,68.0 L474.2,63.7 L476.1,72.6 L477.9,71.3 L479.8,70.2 L481.7,79.5 L483.6,92.8 L485.4,93.2 L487.3,86.7 L489.2,91.8 L491.1,88.5 L492.9,82.9 L494.8,82.3 L496.7,93.1 L498.6,92.1 L500.4,87.6 L502.3,93.1 L504.2,93.8 L506.0,89.6 L507.9,92.3 L509.8,100.4 L511.7,103.4 L513.5,102.2 L515.4,102.3 L517.3,101.2 L519.2,91.7 L521.0,83.4 L522.9,82.6 L524.8,85.6 L526.7,88.4 L528.5,86.4 L530.4,88.9 L532.3,89.5 L534.2,94.8 L536.0,93.7 L537.9,89.5 L539.8,91.1 L541.6,88.4 L543.5,89.6 L545.4,92.8 L547.3,90.6 L549.1,91.9 L551.0,93.0 L552.9,92.4 L554.8,94.7 L556.6,95.2 L558.5,98.4 L560.4,122.6 L562.3,123.3 L564.1,127.2 L566.0,129.3 L567.9,126.5 L569.8,130.0 L571.6,124.5 L573.5,124.0 L575.4,124.7 L577.2,126.5 L579.1,125.8 L581.0,127.9 L582.9,131.0 L584.7,125.4 L586.6,126.4 L588.5,118.9 L590.4,119.2 L592.2,123.3 L594.1,123.8 L596.0,121.6 L597.9,123.5 L599.7,126.2 L601.6,130.1 L603.5,128.3 L605.4,130.1 L607.2,129.7 L609.1,125.1 L611.0,125.8 L612.8,126.4 L614.7,138.1 L616.6,138.2 L618.5,118.3 L620.3,111.7 L622.2,99.5 L624.1,104.9 L626.0,107.9 L627.8,108.5 L629.7,108.0 L631.6,108.9 L633.5,106.4 L635.3,109.3 L637.2,107.4 L639.1,106.3 L641.0,106.8 L642.8,108.5 L644.7,115.4 L646.6,116.0 L648.4,111.3 L650.3,116.3 L652.2,116.7 L654.1,116.6 L655.9,118.6 L657.8,121.0 L659.7,121.2 L661.6,120.1 L663.4,126.2 L665.3,127.8 L667.2,127.7 L669.1,136.6 L670.9,142.4 L672.8,141.0 L674.7,145.0 L676.5,141.9 L678.4,144.8 L680.3,137.6 L682.2,136.3 L684.0,133.5 L685.9,138.2 L687.8,141.0 L689.7,141.8 L691.5,140.3 L693.4,138.1 L695.3,140.4 L697.2,138.6 L699.0,137.9 L700.9,137.4 L702.8,138.8 L704.7,142.7 L706.5,143.4 L708.4,142.9 L710.3,142.6 L712.1,145.0 L714.0,144.6 L715.9,148.1 L717.8,151.6 L719.6,148.7 L721.5,143.7 L723.4,143.2 L725.3,144.0 L727.1,139.7 L729.0,139.6 L730.9,143.0 L732.8,143.7 L734.6,140.4 L736.5,142.9 L738.4,141.1 L740.3,139.2 L742.1,142.7 L744.0,144.1" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
-  <g class="evt-point cat-adoption" transform="translate(232.5,185.1)">
+  <g class="evt-point cat-adoption" transform="translate(232.5,185.1)" tabindex="0" role="img" aria-label="#1 · 2 abr 2019 — Dogecoin se dispara por Elon Musk: Elon Musk tuitea sobre Dogecoin, haciendo que su precio se dispare. ¡El 'Dogefather' entra en acción!" data-marker="1" data-title="Dogecoin se dispara por Elon Musk" data-date="2 abr 2019" data-desc="Elon Musk tuitea sobre Dogecoin, haciendo que su precio se dispare. ¡El 'Dogefather' entra en acción!">
     <title>#1 · 2 abr 2019 — Dogecoin se dispara por Elon Musk: Elon Musk tuitea sobre Dogecoin, haciendo que su precio se dispare. ¡El 'Dogefather' entra en acción!</title>
     <circle class="evt-halo" r="11" />
     <circle class="evt-dot" r="5.5" />
@@ -369,5 +386,100 @@ details .answer{padding-top:10px;color:var(--muted);font-size:15px}
     </div>
   </div>
 </footer>
+<script>
+(() => {
+  const points = document.querySelectorAll('figure.chart svg .evt-point');
+  if (!points.length) return;
+  const tooltip = document.createElement('div');
+  tooltip.className = 'chart-tooltip';
+  tooltip.setAttribute('role', 'tooltip');
+  tooltip.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(tooltip);
+  let active = null;
+
+  const position = (clientX, clientY) => {
+    const margin = 8;
+    const tipW = tooltip.offsetWidth;
+    const tipH = tooltip.offsetHeight;
+    let left = clientX + window.scrollX + 15;
+    let top = clientY + window.scrollY - 28;
+    const maxLeft = window.scrollX + document.documentElement.clientWidth - tipW - margin;
+    if (left > maxLeft) left = clientX + window.scrollX - tipW - 15;
+    left = Math.max(window.scrollX + margin, Math.min(left, maxLeft));
+    const minTop = window.scrollY + margin;
+    if (top < minTop) top = clientY + window.scrollY + 18;
+    const maxTop = window.scrollY + document.documentElement.clientHeight - tipH - margin;
+    top = Math.max(minTop, Math.min(top, maxTop));
+    tooltip.style.left = Math.round(left) + 'px';
+    tooltip.style.top = Math.round(top) + 'px';
+  };
+
+  const show = (point, clientX, clientY) => {
+    if (active && active !== point) active.classList.remove('is-active');
+    active = point;
+    point.classList.add('is-active');
+    const title = document.createElement('strong');
+    title.textContent = point.dataset.title || '';
+    const meta = document.createElement('small');
+    meta.textContent = '#' + point.dataset.marker + ' \u00b7 ' + point.dataset.date;
+    const hr = document.createElement('hr');
+    const desc = document.createElement('span');
+    desc.className = 'desc';
+    desc.textContent = point.dataset.desc || '';
+    tooltip.replaceChildren(title, meta, hr, desc);
+    const rect = point.getBoundingClientRect();
+    const x = clientX === undefined ? rect.left + rect.width / 2 : clientX;
+    const y = clientY === undefined ? rect.top : clientY;
+    position(x, y);
+    tooltip.setAttribute('aria-hidden', 'false');
+    tooltip.classList.add('is-visible');
+  };
+
+  const hide = () => {
+    if (active) active.classList.remove('is-active');
+    active = null;
+    tooltip.classList.remove('is-visible');
+    tooltip.setAttribute('aria-hidden', 'true');
+  };
+
+  points.forEach((point) => {
+    const nativeTitle = point.querySelector('title');
+    if (nativeTitle) nativeTitle.remove();
+    point.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'touch') return;
+      show(point, e.clientX, e.clientY);
+    });
+    point.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch' || active !== point) return;
+      position(e.clientX, e.clientY);
+    });
+    point.addEventListener('pointerleave', (e) => {
+      if (e.pointerType === 'touch') return;
+      hide();
+    });
+    point.addEventListener('focus', () => show(point));
+    point.addEventListener('blur', hide);
+    point.addEventListener('click', (e) => {
+      if (active === point && e.detail === 0) return;
+      if (active === point && point.dataset.touch === '1') {
+        point.dataset.touch = '0';
+        hide();
+        return;
+      }
+      show(point, e.clientX || undefined, e.clientY || undefined);
+      point.dataset.touch = e.pointerType === 'touch' ? '1' : '0';
+    });
+  });
+
+  document.addEventListener('pointerdown', (e) => {
+    if (!active) return;
+    if (!(e.target instanceof Element) || !e.target.closest('.evt-point')) hide();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && active) hide();
+  });
+  window.addEventListener('scroll', hide, { passive: true });
+})();
+</script>
 </body>
 </html>
