@@ -19,21 +19,23 @@ export function initHalvingInfographic() {
     renderEmissionChart();
 }
 
+const ERA_BTN_BASE =
+    'era-btn inline-flex h-10 min-w-[4.25rem] items-center justify-center border px-4 font-mono text-sm transition-colors';
+const ERA_BTN_ACTIVE = `${ERA_BTN_BASE} border-bitcoin-orange bg-bitcoin-orange font-semibold text-[#160d02]`;
+const ERA_BTN_INACTIVE = `${ERA_BTN_BASE} border-border text-muted-foreground hover:border-foreground/40 hover:text-foreground`;
+
 function renderSelectors() {
     const container = document.getElementById('halving-selector');
     if (!container) return;
 
-    container.innerHTML = '';
-    container.className = 'flex flex-wrap gap-2 justify-center mb-6';
+    container.replaceChildren();
+    container.className = 'mb-8 flex flex-wrap gap-2';
 
     halvingData.forEach((d, index) => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = `era-btn px-4 py-2 text-sm font-medium border rounded-md transition-all ${
-            index === currentEraIndex
-                ? 'bg-[var(--bitcoin-orange)] text-[#0f0e0e] border-[var(--bitcoin-orange)] shadow-lg'
-                : 'bg-transparent border-border hover:bg-secondary text-foreground'
-        }`;
+        btn.className = index === currentEraIndex ? ERA_BTN_ACTIVE : ERA_BTN_INACTIVE;
+        btn.setAttribute('aria-pressed', String(index === currentEraIndex));
         btn.textContent = d.year;
         btn.onclick = () => {
             currentEraIndex = index;
@@ -48,13 +50,9 @@ function updateUI() {
     // Actualizar botones
     const buttons = document.querySelectorAll('.era-btn');
     buttons.forEach((btn, i) => {
-        if (i === currentEraIndex) {
-            btn.className =
-                'era-btn px-4 py-2 text-sm font-medium border rounded-md transition-all bg-[var(--bitcoin-orange)] text-[#0f0e0e] border-[var(--bitcoin-orange)] shadow-lg';
-        } else {
-            btn.className =
-                'era-btn px-4 py-2 text-sm font-medium border rounded-md transition-all bg-transparent border-border hover:bg-secondary text-foreground';
-        }
+        const active = i === currentEraIndex;
+        btn.className = active ? ERA_BTN_ACTIVE : ERA_BTN_INACTIVE;
+        btn.setAttribute('aria-pressed', String(active));
     });
 
     updateEraInfo();
@@ -171,18 +169,7 @@ function renderEmissionChart() {
         .attr('stroke', '#fff')
         .attr('stroke-width', 2);
 
-    const tooltip = d3
-        .select('body')
-        .append('div')
-        .attr('class', 'halving-tooltip')
-        .style('position', 'absolute')
-        .style('pointer-events', 'none')
-        .style('background', 'var(--popover)')
-        .style('border', '1px solid var(--border)')
-        .style('padding', '8px')
-        .style('border-radius', '4px')
-        .style('box-shadow', '0 4px 6px -1px rgba(0, 0, 0, 0.1)')
-        .style('opacity', 0);
+    const tooltip = d3.select('body').append('div').attr('class', 'halving-tooltip');
 
     const bisectYear = d3.bisector((d) => d.year).left;
 
@@ -212,11 +199,11 @@ function renderEmissionChart() {
             tooltip
                 .html(
                     `
-                <div class="p-2 bg-popover border border-border rounded shadow-lg text-xs">
-                    <strong class="block mb-1 text-bitcoin-orange">${d.year}</strong>
-                    <span class="text-muted-foreground">${getTranslation('chartTooltipSupply')}:</span>
-                    <strong class="text-foreground">${Math.floor(d.supply).toLocaleString()} BTC</strong>
+                <div class="flex items-baseline gap-2">
+                    <strong class="font-mono text-sm text-bitcoin-orange">${d.year}</strong>
+                    <span class="font-mono text-sm font-medium text-foreground">${Math.floor(d.supply).toLocaleString()} BTC</span>
                 </div>
+                <div class="mt-0.5 text-xs text-muted-foreground">${getTranslation('chartTooltipSupply').replace(/[:：]\s*$/, '')}</div>
             `
                 )
                 .style('left', event.pageX + 15 + 'px')

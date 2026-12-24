@@ -28,14 +28,17 @@ jobs:
       - name: Update daily prices
         run: node scripts/update-prices.mjs
 
+      - name: Generate static pages (years, data, cycles, sitemap)
+        run: node scripts/generate-pages.mjs
+
       - name: Commit changes
         run: |
-          if git diff --quiet -- public/bitcoin-price-history.json public/sitemap.xml; then
-            echo "Sin cambios en la serie de precios."
+          git add public/
+          if git diff --cached --quiet; then
+            echo "Sin cambios en la serie de precios ni en las páginas generadas."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/bitcoin-price-history.json public/sitemap.xml
-          git commit -m "chore(data): actualizar precios diarios de BTC"
+          git commit -m "chore(data): actualizar precios diarios de BTC y páginas estáticas"
           git push

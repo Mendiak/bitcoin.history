@@ -1,8 +1,23 @@
 <!doctype html>
-<html lang="es" data-bs-theme="dark">
+<html lang="es">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="color-scheme" content="light dark" />
+        <script>
+            // Solo para evitar el flash (FOUC) antes de que cargue el módulo JS
+            try {
+                var storedTheme = localStorage.getItem('theme');
+                var theme =
+                    storedTheme === 'light' || storedTheme === 'dark'
+                        ? storedTheme
+                        : matchMedia('(prefers-color-scheme: dark)').matches
+                          ? 'dark'
+                          : 'light';
+                document.documentElement.setAttribute('data-bs-theme', theme);
+                if (storedTheme) document.querySelector('meta[name="color-scheme"]').content = storedTheme;
+            } catch (e) {}
+        </script>
         <!-- SEO: Título dinámico, se establece en main.js -->
         <title>Precio e historia de Bitcoin: gráfico y cronología desde 2008</title>
 
@@ -10,12 +25,12 @@
         <meta
             name="description"
             id="meta-description"
-            content="Gráfico interactivo del precio de Bitcoin desde 2010: halvings, ciclos de mercado y 56 eventos históricos con fuentes. Datos actualizados a diario."
+            content="Gráfico interactivo del precio de Bitcoin desde 2010: halvings, ciclos de mercado y más de 60 eventos históricos con fuentes. Datos actualizados a diario."
         />
         <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
         <meta name="author" content="Mikel Aramendia" />
-        <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)" />
-        <meta name="theme-color" content="#fbfaf9" media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)" data-theme="dark" />
+        <meta name="theme-color" content="#fbfaf9" media="(prefers-color-scheme: light)" data-theme="light" />
 
         <!-- SEO: URL Canónica -->
         <link rel="canonical" href="https://bitcoin-history.vercel.app/" />
@@ -35,9 +50,10 @@
         <meta
             property="og:description"
             id="og-description"
-            content="Gráfico interactivo del precio de Bitcoin desde 2010: halvings, ciclos de mercado y 56 eventos históricos con fuentes."
+            content="Gráfico interactivo del precio de Bitcoin desde 2010: los halvings, los ciclos de mercado y más de 60 eventos históricos con fuentes. Datos actualizados a diario."
         />
         <meta property="og:image" content="https://bitcoin-history.vercel.app/assets/images/screenshot.png" />
+        <meta property="og:image:type" content="image/png" />
         <meta property="og:image:alt" content="Gráfico del precio de Bitcoin y su cronología de eventos" />
         <meta property="og:image:width" content="1179" />
         <meta property="og:image:height" content="914" />
@@ -53,9 +69,10 @@
         <meta
             name="twitter:description"
             id="twitter-description"
-            content="Gráfico interactivo del precio de Bitcoin desde 2010: halvings, ciclos de mercado y 56 eventos históricos con fuentes."
+            content="Gráfico interactivo del precio de Bitcoin desde 2010: los halvings, los ciclos de mercado y más de 60 eventos históricos con fuentes. Datos actualizados a diario."
         />
         <meta name="twitter:image" content="https://bitcoin-history.vercel.app/assets/images/screenshot.png" />
+        <meta name="twitter:image:alt" content="Gráfico del precio de Bitcoin y su cronología de eventos" />
 
         <!-- Favicon -->
         <link rel="icon" type="image/png" href="assets/favicon.png" />
@@ -64,7 +81,7 @@
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
-            href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap"
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
             rel="stylesheet"
         />
 
@@ -78,8 +95,8 @@
                         "@id": "https://bitcoin-history.vercel.app/#website",
                         "url": "https://bitcoin-history.vercel.app/",
                         "name": "Bitcoin History",
-                        "description": "Gráfico interactivo del precio de Bitcoin desde 2010: halvings, ciclos de mercado y 56 eventos históricos con fuentes. Datos actualizados a diario.",
-                        "inLanguage": ["es"],
+                        "description": "Gráfico interactivo del precio de Bitcoin desde 2010: los halvings, los ciclos de mercado y más de 60 eventos históricos con fuentes. Datos actualizados a diario.",
+                        "inLanguage": ["es", "en"],
                         "publisher": {
                             "@type": "Person",
                             "name": "Mikel Aramendia",
@@ -91,10 +108,10 @@
                         "@id": "https://bitcoin-history.vercel.app/#webpage",
                         "url": "https://bitcoin-history.vercel.app/",
                         "name": "Precio e historia de Bitcoin: gráfico y cronología desde 2008",
-                        "description": "Gráfico interactivo del precio de Bitcoin desde 2010: halvings, ciclos de mercado y 56 eventos históricos con fuentes. Datos actualizados a diario.",
+                        "description": "Gráfico interactivo del precio de Bitcoin desde 2010: los halvings, los ciclos de mercado y más de 60 eventos históricos con fuentes. Datos actualizados a diario.",
                         "isPartOf": { "@id": "https://bitcoin-history.vercel.app/#website" },
                         "inLanguage": "es",
-                        "dateModified": "2026-10-26",
+                        "dateModified": "2026-12-24",
                         "author": {
                             "@type": "Person",
                             "name": "Mikel Aramendia",
@@ -110,7 +127,7 @@
                         "@type": "Dataset",
                         "@id": "https://bitcoin-history.vercel.app/#dataset",
                         "name": "Precio histórico de Bitcoin (2010–2026)",
-                        "description": "Serie diaria del precio de Bitcoin en dólares estadounidenses, acompañada de 56 eventos históricos documentados y con fuentes.",
+                        "description": "Serie diaria del precio de Bitcoin en dólares estadounidenses, acompañada de más de 60 eventos históricos documentados y con fuentes.",
                         "url": "https://bitcoin-history.vercel.app/bitcoin-price-history.json",
                         "creator": {
                             "@type": "Person",
@@ -119,9 +136,11 @@
                         },
                         "license": "https://github.com/Mendiak/bitcoin.history/blob/main/LICENSE",
                         "isAccessibleForFree": true,
+                        "dateModified": "2026-12-24",
                         "temporalCoverage": "2010-07-17/2026-10-26",
                         "spatialCoverage": "Global",
                         "variableMeasured": "BTC/USD daily close price",
+                        "keywords": ["Bitcoin", "BTC", "price history", "halving", "market cycles"],
                         "distribution": [
                             {
                                 "@type": "DataDownload",
@@ -138,6 +157,52 @@
                                 "position": 1,
                                 "name": "Bitcoin History",
                                 "item": "https://bitcoin-history.vercel.app/"
+                            }
+                        ]
+                    },
+                    {
+                        "@type": "FAQPage",
+                        "@id": "https://bitcoin-history.vercel.app/#faq",
+                        "mainEntity": [
+                            {
+                                "@type": "Question",
+                                "name": "¿Cuánto valía Bitcoin cuando empezó?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "El primer precio de esta serie es del 17 de julio de 2010: 0,05 dólares por BTC. En mayo de ese mismo año, Laszlo Hanyecz había pagado 10.000 BTC por dos pizzas, el primer pago comercial conocido."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "¿Cuándo han sido los halvings y cuándo es el próximo?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "El primero fue en noviembre de 2012 (de 50 a 25 BTC por bloque), seguido de julio de 2016 (de 25 a 12,5), mayo de 2020 (de 12,5 a 6,25) y abril de 2024 (de 6,25 a 3,125). El siguiente está previsto para 2028 y dejará la recompensa en 1,5625 BTC."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "¿Cuántos bitcoins existirán?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Nunca más de 21 millones. La emisión se reduce a la mitad cada 210.000 bloques y el último bitcoin se minará alrededor de 2140."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "¿Por qué el gráfico arranca en escala logarítmica?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Porque en una escala lineal, el precio de 2010 queda pegado al cero y no se ve. La escala logarítmica muestra cada movimiento en porcentaje: pasar de 0,05 a 1 dólar se ve igual de grande que pasar de 10.000 a 200.000."
+                                }
+                            },
+                            {
+                                "@type": "Question",
+                                "name": "¿De dónde salen los datos y los eventos?",
+                                "acceptedAnswer": {
+                                    "@type": "Answer",
+                                    "text": "Los precios diarios vienen de Kaggle y Bitcoinity desde 2010 y se completan con velas de Coinbase; la serie se actualiza a diario. Los eventos están fechados, categorizados y enlazan a sus fuentes. Las cifras de impacto son variaciones posteriores al evento: correlación no implica causalidad."
+                                }
                             }
                         ]
                     }
@@ -158,60 +223,46 @@
         </script>
     </head>
 
-    <body class="selection:bg-bitcoin-orange/30">
-        <div
-            class="max-w-6xl mx-auto px-6 sm:px-12 lg:px-16 py-12 relative border-x border-border/20 min-h-screen selection:bg-bitcoin-orange/20"
-        >
-            <header class="mb-8">
-                <div
-                    id="top-right-controls"
-                    class="w-full flex items-center justify-end gap-4 z-50 mb-8 pb-3 border-b border-border/20"
-                >
-                    <div class="flex items-center gap-6">
-                        <div class="flex items-center gap-2" role="group">
-                            <button
-                                class="text-[10px] font-mono tracking-tighter text-muted-foreground hover:text-foreground transition-colors"
-                                id="lang-es"
-                            >
-                                ES
-                            </button>
-                            <span class="text-[10px] font-mono opacity-40" aria-hidden="true">/</span>
-                            <button
-                                class="text-[10px] font-mono tracking-tighter text-muted-foreground hover:text-foreground transition-colors"
-                                id="lang-en"
-                            >
-                                EN
-                            </button>
+    <body id="top" class="selection:bg-bitcoin-orange/30">
+        <div class="max-w-6xl mx-auto px-6 sm:px-10 lg:px-16 py-10 sm:py-14 relative min-h-screen">
+            <header class="mb-10">
+                <div id="top-right-controls" class="w-full flex items-center justify-end gap-4 z-50 mb-12">
+                    <div class="flex items-center gap-2 sm:gap-4">
+                        <div class="flex items-center gap-1" role="group" aria-label="Idioma / Language">
+                            <button class="lang-btn" id="lang-es" type="button" lang="es">ES</button>
+                            <button class="lang-btn" id="lang-en" type="button" lang="en">EN</button>
                         </div>
                         <button
                             id="theme-toggle"
-                            class="text-muted-foreground hover:text-foreground transition-colors"
+                            type="button"
+                            class="inline-flex h-9 w-9 items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
                             data-i18n-title="theme"
                             title="Cambiar Tema"
                             aria-label="Cambiar Tema"
                         >
-                            <i data-lucide="sun" class="w-3.5 h-3.5"></i>
+                            <i data-lucide="sun" class="w-4 h-4"></i>
                         </button>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-end">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end">
                     <div class="lg:col-span-8">
-                        <div class="flex items-center gap-4 mb-3">
-                            <span class="editorial-label text-bitcoin-orange" data-i18n-key="protocolHistory"
-                                >Protocol History</span
-                            >
-                            <div class="h-[1px] bg-bitcoin-orange/20 grow"></div>
-                        </div>
+                        <p class="editorial-label text-bitcoin-orange mb-3" data-i18n-key="protocolHistory">
+                            Historia del Protocolo
+                        </p>
                         <h1
-                            class="text-4xl sm:text-6xl font-heading font-bold tracking-tighter leading-[0.9] animate-editorial-fade"
+                            class="text-4xl sm:text-5xl lg:text-6xl font-heading font-bold tracking-tight leading-[1.02] animate-editorial-fade"
                         >
-                            <span data-i18n-key="pageTitle">El Épico Viaje de Bitcoin</span>
+                            <span data-i18n-key="pageTitle">La historia del precio de Bitcoin</span>
                         </h1>
                     </div>
                     <div class="lg:col-span-4 lg:pb-1">
-                        <p class="editorial-label" data-i18n-key="pageSubtitle">
-                            Una historia de precio, poder y resiliencia.
+                        <p
+                            class="text-base leading-relaxed text-muted-foreground"
+                            data-i18n-key="pageSubtitle"
+                        >
+                            Del whitepaper de 2008 a hoy: cada halving, cada caída y cada récord, con fechas, fuentes y
+                            el impacto que dejó en el precio.
                         </p>
                     </div>
                 </div>
@@ -219,39 +270,39 @@
 
             <main>
                 <!-- Gráfico: pieza central -->
-                <section aria-label="Bitcoin price chart">
-                    <div
-                        class="flex flex-wrap justify-between items-end mb-6 gap-4 sm:gap-6 border-b border-border/10 pb-4"
-                    >
+                <section aria-label="Gráfico del precio de Bitcoin" data-i18n-aria-label="chartAriaLabel">
+                    <div class="flex flex-wrap justify-between items-center mb-6 gap-4">
                         <div
                             id="event-filters"
                             class="flex flex-nowrap overflow-x-auto no-scrollbar -mx-1 px-1 gap-2 sm:flex-wrap sm:overflow-visible sm:mx-0 sm:px-0"
                             role="group"
                             aria-label="Filtros de eventos"
+                            data-i18n-aria-label="filtersAriaLabel"
                         ></div>
 
-                        <div class="flex gap-4">
+                        <div class="flex gap-2">
                             <button
                                 id="scale-toggle"
-                                class="hidden sm:flex editorial-label text-muted-foreground hover:text-foreground transition-colors border border-border/40 px-4 py-2 hover:border-bitcoin-orange items-center gap-2"
+                                type="button"
+                                class="inline-flex h-9 items-center gap-2 border border-border px-3.5 text-[13px] font-medium text-muted-foreground hover:text-foreground hover:border-foreground/40 transition-colors"
                                 data-i18n-title="scale"
                             >
-                                <i data-lucide="maximize-2" class="w-3 h-3"></i>
-                                <span>Log Scale</span>
+                                <span>Escala</span>
                             </button>
                             <button
                                 id="reset-zoom"
-                                class="editorial-label text-muted-foreground hover:text-foreground transition-colors border border-border/40 px-4 py-2 hover:border-bitcoin-orange flex items-center gap-2"
+                                type="button"
+                                class="inline-flex h-9 items-center gap-2 border border-border px-3.5 text-[13px] font-medium text-muted-foreground hover:text-foreground hover:border-foreground/40 transition-colors"
                                 style="display: none"
                                 data-i18n-key="resetZoom"
                                 data-i18n-title="resetZoom"
                             >
-                                <i data-lucide="refresh-cw" class="w-3 h-3"></i>
-                                <span>Reset</span>
+                                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                                <span>Restablecer zoom</span>
                             </button>
                         </div>
                     </div>
-                    <div id="chart-container" class="glass-panel min-h-[420px] scroll-mt-6">
+                    <div id="chart-container" class="min-h-[420px] scroll-mt-6 py-2">
                         <div id="loading-spinner" class="text-center py-20">
                             <div
                                 class="inline-block w-6 h-6 border-2 border-muted border-t-foreground rounded-full animate-spin mb-4"
@@ -261,15 +312,23 @@
                             </div>
                             <p
                                 id="loading-phrase"
-                                class="mt-2 text-sm text-muted-foreground italic font-heading tracking-wider"
+                                class="mt-2 text-sm text-muted-foreground"
                             ></p>
                         </div>
                     </div>
+                    <noscript>
+                        <p class="mt-4 text-sm text-muted-foreground">
+                            Activa JavaScript para ver el gráfico interactivo. La serie diaria y los eventos están
+                            disponibles como JSON:
+                            <a class="underline" href="/bitcoin-price-history.json">precios</a> y
+                            <a class="underline" href="/events.json">eventos</a>.
+                        </p>
+                    </noscript>
 
                     <!-- Leyenda -->
                     <div
                         id="chart-legend"
-                        class="flex flex-wrap justify-center items-center gap-x-8 gap-y-2 mt-5"
+                        class="flex flex-wrap justify-center items-center gap-x-8 gap-y-3 mt-6"
                         style="display: none"
                     >
                         <div class="fictitious-data-legend-item flex items-center gap-2">
@@ -287,287 +346,461 @@
                         </div>
                     </div>
 
-                    <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 mt-4">
-                        <p
-                            id="data-cutoff"
-                            class="text-[10px] font-mono uppercase tracking-[0.15em] text-muted-foreground"
-                        ></p>
-                        <p
-                            class="text-[10px] font-mono uppercase tracking-[0.15em] text-muted-foreground"
-                            data-i18n-key="chartHint"
-                        ></p>
+                    <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 mt-5">
+                        <p id="data-cutoff" class="text-xs sm:text-[13px] font-mono text-muted-foreground"></p>
+                        <p class="text-xs sm:text-[13px] text-muted-foreground" data-i18n-key="chartHint"></p>
                     </div>
                 </section>
 
                 <!-- Stats Dashboard -->
-                <div id="stats-dashboard" class="mt-12"></div>
+                <div id="stats-dashboard" class="mt-4"></div>
 
                 <!-- Section: Timeline de Eventos -->
-                <section class="mt-32 pt-16 border-t border-border/20">
-                    <div class="mb-12">
-                        <div class="flex items-center gap-4 mb-6">
-                            <span class="editorial-label text-bitcoin-orange" data-i18n-key="timelineLabel"
-                                >Timeline</span
-                            >
-                            <div class="h-[1px] bg-bitcoin-orange/20 grow"></div>
-                        </div>
-                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+                <section class="mt-24 pt-14 border-t border-border">
+                    <div class="mb-10">
+                        <p class="editorial-label text-bitcoin-orange mb-3" data-i18n-key="timelineLabel">
+                            Cronología
+                        </p>
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-end">
                             <div class="lg:col-span-7">
-                                <h2 class="text-editorial-section font-heading font-bold" data-i18n-key="timelineTitle">
-                                    Cronología de Eventos
+                                <h2
+                                    class="text-editorial-section font-semibold tracking-tight"
+                                    data-i18n-key="timelineTitle"
+                                >
+                                    Cronología de eventos clave
                                 </h2>
                             </div>
                             <div class="lg:col-span-5">
                                 <p
-                                    class="text-sm text-muted-foreground leading-relaxed"
+                                    class="text-[15px] sm:text-base text-muted-foreground leading-relaxed"
                                     data-i18n-key="timelineIntro"
-                                ></p>
+                                >
+                                    De la pizza de 10.000 BTC al primer ETF: los hitos que movieron el precio, cada uno
+                                    con su contexto y sus fuentes. Haz clic en cualquiera para ver cuánto subió o cayó en
+                                    los 30, 90 y 365 días siguientes.
+                                </p>
                             </div>
                         </div>
                     </div>
                     <div id="events-timeline"></div>
                 </section>
 
-                <!-- Curiosidades: cierre tipográfico antes del CTA -->
-                <aside id="did-you-know" class="mt-16 hidden" aria-label="Did you know">
-                    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start border-t border-border/20 pt-8">
+                <!-- Curiosidades: cierre antes del CTA -->
+                <aside
+                    id="did-you-know"
+                    class="mt-16 hidden"
+                    aria-label="¿Sabías que...?"
+                    data-i18n-aria-label="didYouKnowAriaLabel"
+                >
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 items-start border-t border-border pt-8">
                         <div class="md:col-span-3">
-                            <div class="flex items-center gap-3">
-                                <div class="w-6 h-px bg-bitcoin-orange"></div>
-                                <span id="did-you-know-title" class="editorial-label text-bitcoin-orange"></span>
-                            </div>
+                            <p id="did-you-know-title" class="editorial-label text-bitcoin-orange"></p>
                         </div>
                         <div class="md:col-span-7">
-                            <div id="did-you-know-content" class="cursor-pointer group">
+                            <button
+                                type="button"
+                                id="did-you-know-content"
+                                class="group block w-full text-left"
+                                aria-live="polite"
+                            >
                                 <span
                                     id="did-you-know-text"
-                                    class="text-2xl font-serif italic leading-snug group-hover:text-bitcoin-orange transition-colors"
+                                    class="block text-xl sm:text-2xl font-medium leading-snug text-foreground transition-colors group-hover:text-bitcoin-orange"
                                 ></span>
-                            </div>
+                            </button>
                         </div>
-                        <div class="md:col-span-2 flex justify-end">
+                        <div class="md:col-span-2 flex md:justify-end">
                             <button
                                 id="next-did-you-know"
-                                class="editorial-label text-muted-foreground hover:text-bitcoin-orange transition-colors flex items-center gap-2"
+                                type="button"
+                                class="inline-flex h-9 items-center gap-1.5 px-2 -mx-2 text-[13px] font-medium text-muted-foreground hover:text-bitcoin-orange transition-colors"
                             >
-                                <span data-i18n-key="didYouKnowNext">Next</span>
-                                <i data-lucide="chevron-right" class="w-3 h-3"></i>
+                                <span data-i18n-key="didYouKnowNext">Siguiente curiosidad</span>
+                                <i data-lucide="chevron-right" class="w-4 h-4"></i>
                             </button>
                         </div>
                     </div>
                 </aside>
 
-                <!-- Cierre: enlace a la página del Halving -->
-                <div
-                    class="mt-20 pt-12 pb-12 border-t border-border/20 flex flex-col sm:flex-row sm:items-end justify-between gap-8"
-                >
-                    <div>
-                        <div class="flex items-center gap-4 mb-6">
-                            <span class="editorial-label text-bitcoin-orange" data-i18n-key="halvingTeaserLabel"
-                                >Halving</span
-                            >
-                            <div class="h-[1px] bg-bitcoin-orange/20 grow"></div>
-                        </div>
+                <!-- Cierre: lentes del gráfico -->
+                <section class="mt-20 pt-12 pb-8 border-t border-border" aria-labelledby="explore-title">
+                    <div class="max-w-2xl mb-8">
+                        <p class="editorial-label text-bitcoin-orange mb-3" data-i18n-key="exploreLabel">
+                            Sigue explorando
+                        </p>
                         <h2
-                            class="text-editorial-section font-heading font-bold mb-3"
-                            data-i18n-key="halvingTeaserTitle"
+                            id="explore-title"
+                            class="text-editorial-section font-semibold tracking-tight mb-3"
+                            data-i18n-key="exploreTitle"
                         >
-                            Profundiza en el Halving
+                            Tres formas de mirar el mismo gráfico
                         </h2>
-                        <p class="text-muted-foreground text-sm max-w-md" data-i18n-key="halvingTeaserDescription">
-                            Entiende el mecanismo de escasez de Bitcoin
+                        <p class="text-base text-muted-foreground leading-relaxed" data-i18n-key="exploreIntro">
+                            El gráfico es el punto de partida. Estas tres páginas lo amplían sin cambiar de datos.
                         </p>
                     </div>
-                    <a
-                        href="halving.html"
-                        class="group inline-flex items-center gap-3 px-6 py-3 bg-foreground text-background hover:bg-bitcoin-orange transition-all duration-500 flex-shrink-0"
-                    >
-                        <span class="text-[10px] font-mono uppercase tracking-[0.2em]" data-i18n-key="learnAboutHalving"
-                            >Halving Cycle</span
+                    <div class="grid grid-cols-1 md:grid-cols-3 border-t border-l border-border">
+                        <a
+                            href="halving.html"
+                            class="group p-6 border-b border-r border-border hover:bg-muted/40 transition-colors flex flex-col gap-6"
                         >
-                        <i data-lucide="arrow-right" class="w-3 h-3 group-hover:translate-x-1 transition-transform"></i>
-                    </a>
-                </div>
+                            <div class="flex items-center justify-between">
+                                <span class="editorial-label text-bitcoin-orange" data-i18n-key="halvingTeaserLabel"
+                                    >Halving</span
+                                >
+                                <i
+                                    data-lucide="arrow-right"
+                                    class="w-4 h-4 text-muted-foreground group-hover:text-bitcoin-orange group-hover:translate-x-0.5 transition-transform"
+                                ></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-lg tracking-tight mb-2" data-i18n-key="halvingTeaserTitle">
+                                    Entiende el halving de Bitcoin
+                                </h3>
+                                <p
+                                    class="text-sm text-muted-foreground leading-relaxed"
+                                    data-i18n-key="halvingTeaserDescription"
+                                >
+                                    Cómo se recorta la recompensa cada 210.000 bloques y por qué nunca habrá más de 21
+                                    millones de BTC.
+                                </p>
+                            </div>
+                            <span
+                                class="mt-auto text-sm font-medium text-foreground group-hover:text-bitcoin-orange transition-colors"
+                                data-i18n-key="learnAboutHalving"
+                                >Ver cómo funciona el halving</span
+                            >
+                        </a>
+                        <a
+                            href="ciclos.html"
+                            class="group p-6 border-b border-r border-border hover:bg-muted/40 transition-colors flex flex-col gap-6"
+                        >
+                            <div class="flex items-center justify-between">
+                                <span class="editorial-label text-bitcoin-orange" data-i18n-key="cyclesLabel"
+                                    >Ciclos</span
+                                >
+                                <i
+                                    data-lucide="arrow-right"
+                                    class="w-4 h-4 text-muted-foreground group-hover:text-bitcoin-orange group-hover:translate-x-0.5 transition-transform"
+                                ></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-lg tracking-tight mb-2" data-i18n-key="cyclesTeaserTitle">
+                                    Los ciclos del mercado
+                                </h3>
+                                <p
+                                    class="text-sm text-muted-foreground leading-relaxed"
+                                    data-i18n-key="cyclesTeaserDescription"
+                                >
+                                    Cada toro y cada oso desde 2010, con su duración, su rentabilidad y su caída máxima.
+                                </p>
+                            </div>
+                            <span
+                                class="mt-auto text-sm font-medium text-foreground group-hover:text-bitcoin-orange transition-colors"
+                                data-i18n-key="cyclesTeaserCta"
+                                >Ver los ciclos</span
+                            >
+                        </a>
+                        <a
+                            href="datos.html"
+                            class="group p-6 border-b border-r border-border hover:bg-muted/40 transition-colors flex flex-col gap-6"
+                        >
+                            <div class="flex items-center justify-between">
+                                <span class="editorial-label text-bitcoin-orange" data-i18n-key="dataLabel"
+                                    >Metodología</span
+                                >
+                                <i
+                                    data-lucide="arrow-right"
+                                    class="w-4 h-4 text-muted-foreground group-hover:text-bitcoin-orange group-hover:translate-x-0.5 transition-transform"
+                                ></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-lg tracking-tight mb-2" data-i18n-key="dataTeaserTitle">
+                                    Datos y metodología
+                                </h3>
+                                <p
+                                    class="text-sm text-muted-foreground leading-relaxed"
+                                    data-i18n-key="dataTeaserDescription"
+                                >
+                                    Las fuentes, las reglas y los límites de cada cifra que ves en el gráfico.
+                                </p>
+                            </div>
+                            <span
+                                class="mt-auto text-sm font-medium text-foreground group-hover:text-bitcoin-orange transition-colors"
+                                data-i18n-key="dataTeaserCta"
+                                >Ver la metodología</span
+                            >
+                        </a>
+                    </div>
+                </section>
+
+                <!-- Archivo por año: conecta el gráfico con las páginas anuales -->
+                <section class="mt-16 pt-12 pb-8 border-t border-border" aria-labelledby="years-title">
+                    <div class="mb-8">
+                        <p class="editorial-label text-bitcoin-orange mb-3" data-i18n-key="yearsLabel">Archivo</p>
+                        <h2
+                            id="years-title"
+                            class="text-2xl sm:text-3xl font-heading font-semibold tracking-tight mb-2"
+                            data-i18n-key="yearsTitle"
+                        >
+                            Precio de Bitcoin, año a año
+                        </h2>
+                        <p
+                            class="max-w-2xl text-base text-muted-foreground leading-relaxed"
+                            data-i18n-key="yearsIntro"
+                        >
+                            Cada año tiene su propia página con el gráfico, la tabla mensual, los eventos y las cifras
+                            clave. Toca un año para abrirlo.
+                        </p>
+                    </div>
+                    <nav aria-label="Precio de Bitcoin por año">
+                        <ul class="grid grid-cols-3 sm:grid-cols-6 lg:grid-cols-9 border-t border-l border-border">
+                            <li><a href="/precio-bitcoin-2010.html" data-year="2010" class="js-year-link block border-b border-r border-border px-4 py-3 font-mono text-sm font-medium hover:bg-muted/40 hover:text-bitcoin-orange transition-colors">2010</a></li>
+                            <li><a href="/precio-bitcoin-2011.html" data-year="2011" class="js-year-link block border-b border-r border-border px-4 py-3 font-mono text-sm font-medium hover:bg-muted/40 hover:text-bitcoin-orange transition-colors">2011</a></li>
+                            <li><a href="/precio-bitcoin-2012.html" data-year="2012" class="js-year-link block border-b border-r border-border px-4 py-3 font-mono text-sm font-medium hover:bg-muted/40 hover:text-bitcoin-orange transition-colors">2012</a></li>
+                            <li><a href="/precio-bitcoin-2013.html" data-year="2013" class="js-year-link block border-b border-r border-border px-4 py-3 font-mono text-sm font-medium hover:bg-muted/40 hover:text-bitcoin-orange transition-colors">2013</a></li>
+                            <li><a href="/precio-bitcoin-2014.html" data-year="2014" class="js-year-link block border-b border-r border-border px-4 py-3 font-mono text-sm font-medium hover:bg-muted/40 hover:text-bitcoin-orange transition-colors">2014</a></li>
+                            <li><a href="/precio-bitcoin-2015.html" data-year="2015" class="js-year-link block border-b border-r border-border px-4 py-3 font-mono text-sm font-medium hover:bg-muted/40 hover:text-bitcoin-orange transition-colors">2015</a></li>
+                            <li><a href="/precio-bitcoin-2016.html" data-year="2016" class="js-year-link block border-b border-r border-border px-4 py-3 font-mono text-sm font-medium hover:bg-muted/40 hover:text-bitcoin-orange transition-colors">2016</a></li>
+                            <li><a href="/precio-bitcoin-2017.html" data-year="2017" class="js-year-link block border-b border-r border-border px-4 py-3 font-mono text-sm font-medium hover:bg-muted/40 hover:text-bitcoin-orange transition-colors">2017</a></li>
+                            <li><a href="/precio-bitcoin-2018.html" data-year="2018" class="js-year-link block border-b border-r border-border px-4 py-3 font-mono text-sm font-medium hover:bg-muted/40 hover:text-bitcoin-orange transition-colors">2018</a></li>
+                            <li><a href="/precio-bitcoin-2019.html" data-year="2019" class="js-year-link block border-b border-r border-border px-4 py-3 font-mono text-sm font-medium hover:bg-muted/40 hover:text-bitcoin-orange transition-colors">2019</a></li>
+                            <li><a href="/precio-bitcoin-2020.html" data-year="2020" class="js-year-link block border-b border-r border-border px-4 py-3 font-mono text-sm font-medium hover:bg-muted/40 hover:text-bitcoin-orange transition-colors">2020</a></li>
+                            <li><a href="/precio-bitcoin-2021.html" data-year="2021" class="js-year-link block border-b border-r border-border px-4 py-3 font-mono text-sm font-medium hover:bg-muted/40 hover:text-bitcoin-orange transition-colors">2021</a></li>
+                            <li><a href="/precio-bitcoin-2022.html" data-year="2022" class="js-year-link block border-b border-r border-border px-4 py-3 font-mono text-sm font-medium hover:bg-muted/40 hover:text-bitcoin-orange transition-colors">2022</a></li>
+                            <li><a href="/precio-bitcoin-2023.html" data-year="2023" class="js-year-link block border-b border-r border-border px-4 py-3 font-mono text-sm font-medium hover:bg-muted/40 hover:text-bitcoin-orange transition-colors">2023</a></li>
+                            <li><a href="/precio-bitcoin-2024.html" data-year="2024" class="js-year-link block border-b border-r border-border px-4 py-3 font-mono text-sm font-medium hover:bg-muted/40 hover:text-bitcoin-orange transition-colors">2024</a></li>
+                            <li><a href="/precio-bitcoin-2025.html" data-year="2025" class="js-year-link block border-b border-r border-border px-4 py-3 font-mono text-sm font-medium hover:bg-muted/40 hover:text-bitcoin-orange transition-colors">2025</a></li>
+                            <li><a href="/precio-bitcoin-2026.html" data-year="2026" class="js-year-link block border-b border-r border-border px-4 py-3 font-mono text-sm font-medium hover:bg-muted/40 hover:text-bitcoin-orange transition-colors">2026</a></li>
+                        </ul>
+                    </nav>
+                </section>
+
+                <!-- FAQ: preguntas frecuentes con respuesta estática -->
+                <section id="faq" class="mt-16 pt-12 pb-8 border-t border-border" aria-labelledby="faq-title">
+                    <div class="max-w-2xl mb-8">
+                        <p class="editorial-label text-bitcoin-orange mb-3" data-i18n-key="faqLabel">
+                            Preguntas frecuentes
+                        </p>
+                        <h2
+                            id="faq-title"
+                            class="text-editorial-section font-semibold tracking-tight mb-3"
+                            data-i18n-key="faqTitle"
+                        >
+                            Lo que casi todos preguntan sobre Bitcoin
+                        </h2>
+                        <p class="text-base text-muted-foreground leading-relaxed" data-i18n-key="faqIntro">
+                            Respuestas cortas, con la fecha y la fuente a la vista.
+                        </p>
+                    </div>
+                    <div class="border-t border-border">
+                        <details class="group border-b border-border">
+                            <summary
+                                class="flex items-start justify-between gap-6 py-4 cursor-pointer list-none [&::-webkit-details-marker]:hidden"
+                            >
+                                <span class="font-medium text-base sm:text-lg" data-i18n-key="faqQ1"
+                                    >¿Cuánto valía Bitcoin cuando empezó?</span
+                                >
+                                <span
+                                    class="mt-1 text-muted-foreground transition-transform duration-300 group-open:rotate-45"
+                                    aria-hidden="true"
+                                    >+</span
+                                >
+                            </summary>
+                            <p
+                                class="text-[15px] text-muted-foreground leading-relaxed pb-5 max-w-3xl"
+                                data-i18n-key="faqA1"
+                            >
+                                El primer precio de esta serie es del 17 de julio de 2010: 0,05 dólares por BTC. En
+                                mayo de ese mismo año, Laszlo Hanyecz había pagado 10.000 BTC por dos pizzas, el primer
+                                pago comercial conocido.
+                            </p>
+                        </details>
+                        <details class="group border-b border-border">
+                            <summary
+                                class="flex items-start justify-between gap-6 py-4 cursor-pointer list-none [&::-webkit-details-marker]:hidden"
+                            >
+                                <span class="font-medium text-base sm:text-lg" data-i18n-key="faqQ2"
+                                    >¿Cuándo han sido los halvings y cuándo es el próximo?</span
+                                >
+                                <span
+                                    class="mt-1 text-muted-foreground transition-transform duration-300 group-open:rotate-45"
+                                    aria-hidden="true"
+                                    >+</span
+                                >
+                            </summary>
+                            <p
+                                class="text-[15px] text-muted-foreground leading-relaxed pb-5 max-w-3xl"
+                                data-i18n-key="faqA2"
+                            >
+                                El primero fue en noviembre de 2012 (de 50 a 25 BTC por bloque), seguido de julio de
+                                2016 (de 25 a 12,5), mayo de 2020 (de 12,5 a 6,25) y abril de 2024 (de 6,25 a 3,125). El
+                                siguiente está previsto para 2028 y dejará la recompensa en 1,5625 BTC.
+                            </p>
+                        </details>
+                        <details class="group border-b border-border">
+                            <summary
+                                class="flex items-start justify-between gap-6 py-4 cursor-pointer list-none [&::-webkit-details-marker]:hidden"
+                            >
+                                <span class="font-medium text-base sm:text-lg" data-i18n-key="faqQ3"
+                                    >¿Cuántos bitcoins existirán?</span
+                                >
+                                <span
+                                    class="mt-1 text-muted-foreground transition-transform duration-300 group-open:rotate-45"
+                                    aria-hidden="true"
+                                    >+</span
+                                >
+                            </summary>
+                            <p
+                                class="text-[15px] text-muted-foreground leading-relaxed pb-5 max-w-3xl"
+                                data-i18n-key="faqA3"
+                            >
+                                Nunca más de 21 millones. La emisión se reduce a la mitad cada 210.000 bloques y el
+                                último bitcoin se minará alrededor de 2140.
+                            </p>
+                        </details>
+                        <details class="group border-b border-border">
+                            <summary
+                                class="flex items-start justify-between gap-6 py-4 cursor-pointer list-none [&::-webkit-details-marker]:hidden"
+                            >
+                                <span class="font-medium text-base sm:text-lg" data-i18n-key="faqQ4"
+                                    >¿Por qué el gráfico arranca en escala logarítmica?</span
+                                >
+                                <span
+                                    class="mt-1 text-muted-foreground transition-transform duration-300 group-open:rotate-45"
+                                    aria-hidden="true"
+                                    >+</span
+                                >
+                            </summary>
+                            <p
+                                class="text-[15px] text-muted-foreground leading-relaxed pb-5 max-w-3xl"
+                                data-i18n-key="faqA4"
+                            >
+                                Porque en una escala lineal, el precio de 2010 queda pegado al cero y no se ve. La
+                                escala logarítmica muestra cada movimiento en porcentaje: pasar de 0,05 a 1 dólar se ve
+                                igual de grande que pasar de 10.000 a 200.000.
+                            </p>
+                        </details>
+                        <details class="group border-b border-border">
+                            <summary
+                                class="flex items-start justify-between gap-6 py-4 cursor-pointer list-none [&::-webkit-details-marker]:hidden"
+                            >
+                                <span class="font-medium text-base sm:text-lg" data-i18n-key="faqQ5"
+                                    >¿De dónde salen los datos y los eventos?</span
+                                >
+                                <span
+                                    class="mt-1 text-muted-foreground transition-transform duration-300 group-open:rotate-45"
+                                    aria-hidden="true"
+                                    >+</span
+                                >
+                            </summary>
+                            <p
+                                class="text-[15px] text-muted-foreground leading-relaxed pb-5 max-w-3xl"
+                                data-i18n-key="faqA5"
+                            >
+                                Los precios diarios vienen de Kaggle y Bitcoinity desde 2010 y se completan con velas de
+                                Coinbase; la serie se actualiza a diario. Los eventos están fechados, categorizados y
+                                enlazan a sus fuentes. Las cifras de impacto son variaciones posteriores al evento:
+                                correlación no implica causalidad.
+                            </p>
+                        </details>
+                    </div>
+                </section>
             </main>
 
-            <!-- Footer: Clean & Typographic -->
-            <footer class="mt-0 pt-16 pb-12 border-t border-border">
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
-                    <div>
-                        <div class="flex items-center gap-2 mb-4">
-                            <i data-lucide="terminal" class="w-3 h-3 text-muted-foreground"></i>
-                            <h2
-                                class="text-xs font-heading font-bold uppercase tracking-[0.2em] text-muted-foreground"
-                                data-i18n-key="footerProtocol"
-                            >
-                                Protocol
-                            </h2>
-                        </div>
-                        <p class="text-sm text-muted-foreground mb-2" data-i18n-key="dataSource"></p>
-                        <div class="flex gap-6 mb-8">
-                            <a
-                                href="index.html"
-                                class="text-sm font-medium hover:text-bitcoin-orange transition-colors underline underline-offset-4 decoration-border hover:decoration-bitcoin-orange"
-                                data-i18n-key="navChart"
-                                >Gráfico</a
-                            >
-                            <a
-                                href="halving.html"
-                                class="text-sm font-medium hover:text-bitcoin-orange transition-colors underline underline-offset-4 decoration-border hover:decoration-bitcoin-orange"
-                                data-i18n-key="navHalving"
-                                >Halving</a
-                            >
-                            <a
-                                href="https://github.com/Mendiak/bitcoin.history"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="text-sm font-medium hover:text-bitcoin-orange transition-colors underline underline-offset-4 decoration-border hover:decoration-bitcoin-orange"
-                                >Source Code</a
-                            >
-                            <a
-                                href="#"
-                                id="view-glossary-link"
-                                class="text-sm font-medium hover:text-bitcoin-orange transition-colors underline underline-offset-4 decoration-border hover:decoration-bitcoin-orange"
-                                data-i18n-key="viewGlossary"
-                                >Ver Glosario Completo</a
-                            >
-                        </div>
-                        <div class="mt-8">
-                            <script
-                                type="text/javascript"
-                                src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js"
-                                data-name="bmc-button"
-                                data-slug="Mendiak"
-                                data-color="#FFDD00"
-                                data-emoji=""
-                                data-font="Arial"
-                                data-text="Buy me a coffee"
-                                data-outline-color="#000000"
-                                data-font-color="#000000"
-                                data-coffee-color="#ffffff"
-                            ></script>
-                        </div>
-                    </div>
-                    <div class="md:text-right">
-                        <div class="flex items-center md:justify-end gap-2 mb-4">
-                            <i data-lucide="user" class="w-3 h-3 text-muted-foreground"></i>
-                            <h2
-                                class="text-xs font-heading font-bold uppercase tracking-[0.2em] text-muted-foreground"
-                                data-i18n-key="footerAuthor"
-                            >
-                                Author
-                            </h2>
-                        </div>
-                        <p class="text-sm font-medium mb-4">
-                            <a
-                                href="https://mendiak.github.io/portfolio/"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="hover:text-bitcoin-orange transition-colors underline underline-offset-4 decoration-border hover:decoration-bitcoin-orange"
-                                >Mikel Aramendia</a
-                            >
-                        </p>
-                        <div id="footer-quote" class="text-sm text-muted-foreground italic max-w-xs md:ml-auto"></div>
-                    </div>
-                </div>
-            </footer>
+            <!-- Footer -->
+            <footer id="site-footer" class="mt-0 border-t border-border pb-10 pt-12" aria-label="Pie de página"></footer>
         </div>
 
-        <!-- Modal de Evento (Custom Tailwind) -->
-        <div
+        <!-- Modal de Evento (dialog nativo: Esc, foco atrapado y fondo inerte) -->
+        <dialog
             id="eventModal"
-            class="fixed inset-0 z-[100] hidden"
-            role="dialog"
-            aria-modal="true"
+            closedby="any"
             aria-labelledby="eventModalLabel"
+            class="modal-dialog m-auto w-[calc(100%-2rem)] max-w-2xl border-0 bg-transparent p-0 text-left text-foreground"
         >
-            <div class="fixed inset-0 bg-background/80 backdrop-blur-sm transition-opacity"></div>
-            <div class="fixed inset-0 z-10 overflow-y-auto">
-                <div class="flex min-h-full items-center justify-center p-4 text-center sm:p-0">
-                    <div
-                        class="relative transform overflow-hidden rounded-lg bg-card border border-border text-left shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-2xl"
+            <div
+                class="flex max-h-[calc(100dvh-2rem)] flex-col overflow-hidden border border-border bg-card text-left"
+            >
+                <div class="flex items-center justify-between gap-4 border-b border-border px-6 py-5">
+                    <h1 id="eventModalLabel" class="text-xl font-semibold tracking-tight sm:text-2xl">
+                        Título del Evento
+                    </h1>
+                    <button
+                        type="button"
+                        data-modal-close
+                        aria-label="Cerrar"
+                        data-i18n-title="modalClose"
+                        class="-mr-2 inline-flex h-10 w-10 flex-shrink-0 items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
                     >
-                        <div class="px-6 py-4 border-b border-border flex justify-between items-center">
-                            <h2 id="eventModalLabel" class="text-xl font-heading font-bold">Título del Evento</h2>
-                            <button
-                                type="button"
-                                data-modal-close
-                                class="text-muted-foreground hover:text-foreground transition-colors"
-                            >
-                                <i data-lucide="x" class="w-5 h-5"></i>
-                            </button>
-                        </div>
-                        <div
-                            id="eventModalBody"
-                            class="px-6 py-6 text-muted-foreground leading-relaxed max-h-[60vh] overflow-y-auto"
-                        >
-                            <!-- Contenido -->
-                        </div>
-                        <div
-                            class="px-6 py-4 border-t border-border flex flex-col sm:flex-row justify-between items-center gap-4"
-                        >
-                            <div id="eventModalLinks" class="flex flex-wrap gap-2"></div>
-                            <button
-                                type="button"
-                                data-modal-close
-                                class="px-4 py-2 text-sm font-medium border border-border rounded-md hover:bg-muted transition-colors"
-                                data-i18n-key="modalClose"
-                            >
-                                Cerrar
-                            </button>
-                        </div>
-                    </div>
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+                <div
+                    id="eventModalBody"
+                    class="min-h-0 overflow-y-auto px-6 py-6 text-muted-foreground leading-relaxed"
+                >
+                    <!-- Contenido -->
+                </div>
+                <div
+                    class="flex flex-col items-stretch justify-between gap-4 border-t border-border px-6 py-4 sm:flex-row sm:items-center"
+                >
+                    <div id="eventModalLinks" class="flex flex-wrap gap-2"></div>
+                    <button
+                        type="button"
+                        data-modal-close
+                        class="inline-flex h-11 items-center justify-center border border-border px-5 text-sm font-medium text-foreground hover:border-foreground/40 hover:bg-muted transition-colors"
+                        data-i18n-key="modalClose"
+                    >
+                        Cerrar
+                    </button>
                 </div>
             </div>
-        </div>
+        </dialog>
 
-        <!-- Modal de Glosario (Custom Tailwind) -->
-        <div
+        <!-- Modal de Glosario (dialog nativo) -->
+        <dialog
             id="glossaryModal"
-            class="fixed inset-0 z-[100] hidden"
-            role="dialog"
-            aria-modal="true"
+            closedby="any"
             aria-labelledby="glossaryModalLabel"
+            class="modal-dialog m-auto w-[calc(100%-2rem)] max-w-3xl border-0 bg-transparent p-0 text-left text-foreground"
         >
-            <div class="fixed inset-0 bg-background/80 backdrop-blur-sm transition-opacity"></div>
-            <div class="fixed inset-0 z-10 overflow-y-auto">
-                <div class="flex min-h-full items-center justify-center p-4 text-center sm:p-0">
-                    <div
-                        class="relative transform overflow-hidden rounded-lg bg-card border border-border text-left shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-3xl"
+            <div
+                class="flex max-h-[calc(100dvh-2rem)] flex-col overflow-hidden border border-border bg-card text-left"
+            >
+                <div class="flex items-center justify-between gap-4 border-b border-border px-6 py-5">
+                    <h1
+                        id="glossaryModalLabel"
+                        class="text-xl font-semibold tracking-tight sm:text-2xl"
+                        data-i18n-key="glossaryTitle"
                     >
-                        <div class="px-6 py-4 border-b border-border flex justify-between items-center">
-                            <h2
-                                id="glossaryModalLabel"
-                                class="text-xl font-heading font-bold"
-                                data-i18n-key="glossaryTitle"
-                            >
-                                Glosario de Conceptos
-                            </h2>
-                            <button
-                                type="button"
-                                data-modal-close
-                                class="text-muted-foreground hover:text-foreground transition-colors"
-                            >
-                                <i data-lucide="x" class="w-5 h-5"></i>
-                            </button>
-                        </div>
-                        <div id="glossaryModalBody" class="px-6 py-6 max-h-[70vh] overflow-y-auto">
-                            <!-- Contenido -->
-                        </div>
-                        <div class="px-6 py-4 border-t border-border flex justify-end">
-                            <button
-                                type="button"
-                                data-modal-close
-                                class="px-4 py-2 text-sm font-medium border border-border rounded-md hover:bg-muted transition-colors"
-                                data-i18n-key="modalClose"
-                            >
-                                Cerrar
-                            </button>
-                        </div>
-                    </div>
+                        Glosario de Conceptos
+                    </h1>
+                    <button
+                        type="button"
+                        data-modal-close
+                        aria-label="Cerrar"
+                        data-i18n-title="modalClose"
+                        class="-mr-2 inline-flex h-10 w-10 flex-shrink-0 items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
+                    >
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+                <div id="glossaryModalBody" class="min-h-0 overflow-y-auto px-6 py-6">
+                    <!-- Contenido -->
+                </div>
+                <div class="flex justify-end border-t border-border px-6 py-4">
+                    <button
+                        type="button"
+                        data-modal-close
+                        class="inline-flex h-11 items-center justify-center border border-border px-5 text-sm font-medium text-foreground hover:border-foreground/40 hover:bg-muted transition-colors"
+                        data-i18n-key="modalClose"
+                    >
+                        Cerrar
+                    </button>
                 </div>
             </div>
-        </div>
+        </dialog>
 
         <script type="module" src="/src/main.js"></script>
     </body>

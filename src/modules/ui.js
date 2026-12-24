@@ -4,12 +4,16 @@ import { filterMarkers, highlightMarker, focusOnDate } from './chart.js';
 import { injectGlossary, trackEvent } from './utils.js';
 import { getTranslation, translations } from './i18n.js';
 import { renderIcons } from './icons.js';
+import { renderFooter } from './footer.js';
 
 let eventModal, glossaryModal;
 let eventModalTitle, eventModalBody, eventModalLinks, glossaryModalBody;
 
 export function initUI() {
     renderIcons();
+
+    // Footer compartido por todas las páginas (debe existir antes de enlazar el glosario)
+    renderFooter();
 
     eventModal = document.getElementById('eventModal');
     eventModalTitle = document.getElementById('eventModalLabel');
@@ -22,28 +26,37 @@ export function initUI() {
     // Close buttons logic
     document.querySelectorAll('[data-modal-close]').forEach((btn) => {
         btn.addEventListener('click', (e) => {
-            const modal = e.target.closest('[id$="Modal"]');
+            const modal = e.currentTarget.closest('dialog, [id$="Modal"]');
             if (modal) hideModal(modal);
         });
     });
 
-    // Close on backdrop click
-    [eventModal, glossaryModal].forEach((modal) => {
-        if (modal) {
-            modal.addEventListener('click', (e) => {
-                // Cerramos si el usuario hace clic en el contenedor principal que cubre la pantalla
-                if (e.target === modal) {
-                    hideModal(modal);
-                }
+    // Light dismiss en navegadores sin `closedby` (Safari): clic fuera de la caja del diálogo
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+        [eventModal, glossaryModal].forEach((dialog) => {
+            if (!dialog) return;
+            let pressedOutside = false;
+            const outside = (e) => {
+                const rect = dialog.getBoundingClientRect();
+                return (
+                    e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom
+                );
+            };
+            dialog.addEventListener('pointerdown', (e) => {
+                pressedOutside = outside(e);
             });
-        }
-    });
+            dialog.addEventListener('pointerup', (e) => {
+                if (pressedOutside && outside(e)) dialog.close();
+                pressedOutside = false;
+            });
+        });
+    }
 
-    // Auto-rotate "Did You Know" (solo visible, sin hover y con movimiento reducido)
+    // Auto-rotate "Did You Know" (solo visible, sin hover/foco y con movimiento reducido)
     const didYouKnow = document.getElementById('did-you-know');
     if (didYouKnow) {
         let isVisible = false;
-        let isHovered = false;
+        let isPaused = false;
 
         const observer = new IntersectionObserver(
             (entries) => {
@@ -54,16 +67,22 @@ export function initUI() {
         observer.observe(didYouKnow);
 
         didYouKnow.addEventListener('mouseenter', () => {
-            isHovered = true;
+            isPaused = true;
         });
         didYouKnow.addEventListener('mouseleave', () => {
-            isHovered = false;
+            isPaused = false;
+        });
+        didYouKnow.addEventListener('focusin', () => {
+            isPaused = true;
+        });
+        didYouKnow.addEventListener('focusout', () => {
+            isPaused = false;
         });
 
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (!reduceMotion) {
             setInterval(() => {
-                if (isVisible && !isHovered && !document.hidden) {
+                if (isVisible && !isPaused && !document.hidden) {
                     nextDidYouKnow(translations);
                 }
             }, 10000);
@@ -75,46 +94,152 @@ export function initUI() {
         showGlossaryModal();
     });
 
-    // Glossary Tooltip Handling
-    const tooltip = d3.select('body').append('div').attr('class', 'tooltip glossary-tooltip').style('opacity', 0);
+    // Tooltip del glosario: accesible con ratón, foco, teclado y táctil
+    const tooltip = document.createElement('div');
+    tooltip.id = 'glossary-tooltip';
+    tooltip.className = 'tooltip glossary-tooltip';
+    tooltip.setAttribute('role', 'tooltip');
+    tooltip.setAttribute('aria-hidden', 'true');
+    tooltip.hidden = true;
+    document.body.appendChild(tooltip);
 
-    document.addEventListener('mouseover', (e) => {
-        if (e.target.classList.contains('glossary-term')) {
-            const termKey = e.target.getAttribute('data-term');
-            const glossary = getTranslation('glossary');
-            const definition = glossary[termKey];
+    let activeTerm = null;
+    let hideTimer = null;
+    let lastPointerType = 'mouse';
 
-            if (definition) {
-                tooltip.transition().duration(200).style('opacity', 1);
-                tooltip
-                    .html(`<strong>${termKey}</strong><br>${definition}`)
-                    .style('left', e.pageX + 10 + 'px')
-                    .style('top', e.pageY - 28 + 'px');
+    const positionTooltip = (term) => {
+        const rect = term.getBoundingClientRect();
+        const tipRect = tooltip.getBoundingClientRect();
+        const margin = 8;
+        const viewportWidth = document.documentElement.clientWidth;
+        let left = rect.left + window.scrollX + rect.width / 2 - tipRect.width / 2;
+        left = Math.max(margin, Math.min(left, viewportWidth - tipRect.width - margin));
+        let top = rect.top + window.scrollY - tipRect.height - margin;
+        if (top < window.scrollY + margin) {
+            top = rect.bottom + window.scrollY + margin;
+        }
+        tooltip.style.left = `${Math.round(left)}px`;
+        tooltip.style.top = `${Math.round(top)}px`;
+    };
+
+    const hideTooltip = () => {
+        clearTimeout(hideTimer);
+        tooltip.style.opacity = '0';
+        tooltip.setAttribute('aria-hidden', 'true');
+        if (activeTerm) activeTerm.removeAttribute('aria-describedby');
+        activeTerm = null;
+        hideTimer = setTimeout(() => {
+            tooltip.hidden = true;
+        }, 150);
+    };
+
+    const showTooltip = (term) => {
+        const termKey = term.getAttribute('data-term');
+        const glossary = getTranslation('glossary');
+        const definition = glossary && glossary[termKey];
+        if (!definition) return;
+
+        clearTimeout(hideTimer);
+        if (activeTerm && activeTerm !== term) activeTerm.removeAttribute('aria-describedby');
+
+        activeTerm = term;
+        const strong = document.createElement('strong');
+        strong.textContent = termKey;
+        tooltip.replaceChildren(strong, document.createElement('br'), document.createTextNode(definition));
+        tooltip.hidden = false;
+        tooltip.setAttribute('aria-hidden', 'false');
+        positionTooltip(term);
+        tooltip.style.opacity = '1';
+        term.setAttribute('aria-describedby', tooltip.id);
+    };
+
+    const termFromEvent = (e) => {
+        const target = e.target instanceof Element ? e.target : null;
+        return target ? target.closest('.glossary-term') : null;
+    };
+
+    document.addEventListener('pointerdown', (e) => {
+        lastPointerType = e.pointerType || 'mouse';
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && activeTerm) {
+            hideTooltip();
+            return;
+        }
+        lastPointerType = 'keyboard';
+    });
+
+    document.addEventListener('pointerover', (e) => {
+        if (e.pointerType === 'touch') return;
+        const term = termFromEvent(e);
+        if (term && term !== activeTerm) showTooltip(term);
+    });
+
+    document.addEventListener('pointerout', (e) => {
+        if (e.pointerType === 'touch') return;
+        const term = termFromEvent(e);
+        if (!term || term !== activeTerm) return;
+        const to = e.relatedTarget instanceof Node ? e.relatedTarget : null;
+        if (to && (term.contains(to) || tooltip.contains(to))) return;
+        hideTooltip();
+    });
+
+    tooltip.addEventListener('pointerenter', () => clearTimeout(hideTimer));
+    tooltip.addEventListener('pointerleave', hideTooltip);
+
+    document.addEventListener('focusin', (e) => {
+        if (lastPointerType === 'touch') return;
+        const term = termFromEvent(e);
+        if (term) showTooltip(term);
+    });
+
+    document.addEventListener('focusout', (e) => {
+        const term = termFromEvent(e);
+        if (!term || term !== activeTerm) return;
+        const to = e.relatedTarget instanceof Node ? e.relatedTarget : null;
+        if (to && (term.contains(to) || tooltip.contains(to))) return;
+        hideTooltip();
+    });
+
+    document.addEventListener('click', (e) => {
+        const term = termFromEvent(e);
+        if (term) {
+            if (lastPointerType === 'touch' && activeTerm === term) {
+                hideTooltip();
+            } else {
+                showTooltip(term);
             }
+        } else if (activeTerm && !(e.target instanceof Node && tooltip.contains(e.target))) {
+            hideTooltip();
         }
     });
 
-    document.addEventListener('mousemove', (e) => {
-        if (e.target.classList.contains('glossary-term')) {
-            tooltip.style('left', e.pageX + 10 + 'px').style('top', e.pageY - 28 + 'px');
-        }
-    });
-
-    document.addEventListener('mouseout', (e) => {
-        if (e.target.classList.contains('glossary-term')) {
-            tooltip.transition().duration(200).style('opacity', 0);
-        }
-    });
+    window.addEventListener(
+        'scroll',
+        () => {
+            if (activeTerm) hideTooltip();
+        },
+        { passive: true }
+    );
 }
 
 function showModal(modal) {
-    modal.classList.remove('hidden');
-    document.body.style.overflow = 'hidden';
+    if (!modal) return;
+    if (typeof modal.showModal === 'function') {
+        if (!modal.open) modal.showModal();
+    } else {
+        modal.setAttribute('open', '');
+    }
 }
 
 function hideModal(modal) {
-    modal.classList.add('hidden');
-    document.body.style.overflow = '';
+    if (!modal) return;
+    if (typeof modal.close === 'function') {
+        if (modal.open) modal.close();
+    } else {
+        modal.removeAttribute('open');
+    }
 }
 
 function stripEmojis(text) {
@@ -198,13 +323,14 @@ function renderImpact(event) {
     const cells = impact.windows
         .map(({ days, pct }) => {
             const hasValue = pct !== null;
-            const color = hasValue ? (pct >= 0 ? 'text-green-500' : 'text-red-400') : 'text-muted-foreground/40';
+            const color = hasValue ? (pct >= 0 ? 'delta-up' : 'delta-down') : 'text-muted-foreground';
             const value = hasValue ? `${pct >= 0 ? '+' : ''}${pct.toFixed(1)}%` : '—';
+            const unit = state.lang === 'es' ? 'días' : 'days';
 
             return `
             <div>
-                <span class="block text-[10px] font-mono uppercase tracking-[0.15em] text-muted-foreground/60">+${days} d</span>
-                <span class="font-mono text-xl font-bold ${color}">${value}</span>
+                <span class="block text-xs text-muted-foreground">+${days} ${unit}</span>
+                <span class="font-mono text-xl sm:text-2xl font-semibold ${color}">${value}</span>
             </div>
         `;
         })
@@ -215,7 +341,7 @@ function renderImpact(event) {
             <p class="editorial-label text-bitcoin-orange mb-4">${getTranslation('eventImpactTitle')}</p>
             <div class="grid grid-cols-3 gap-4">${cells}</div>
             ${impact.sparkline}
-            <p class="mt-4 text-xs leading-relaxed text-muted-foreground/70">${getTranslation('impactDisclaimer')}</p>
+            <p class="mt-4 text-[13px] leading-relaxed text-muted-foreground">${getTranslation('impactDisclaimer')}</p>
         </div>
     `;
 }
@@ -231,21 +357,18 @@ export function showEventModal(d) {
 
     const descriptionHTML = processedDescription
         .split('\n\n')
-        .map(
-            (p) =>
-                `<p class="mb-6 font-serif text-base sm:text-lg leading-relaxed text-foreground/90">${p.replace(/\n/g, '<br>')}</p>`
-        )
+        .map((p) => `<p class="mb-5 text-base leading-relaxed text-foreground/90">${p.replace(/\n/g, '<br>')}</p>`)
         .join('');
     eventModalBody.innerHTML = descriptionHTML + renderImpact(d);
 
-    eventModalLinks.innerHTML = '';
+    eventModalLinks.replaceChildren();
     if (d.links && d.links.length > 0) {
         d.links.forEach((link) => {
             const linkEl = document.createElement('a');
             linkEl.href = link.url;
             linkEl.textContent = link['text_' + state.lang];
             linkEl.className =
-                'px-3 py-1 text-sm font-medium border border-border rounded-md hover:bg-muted transition-colors inline-flex items-center gap-2';
+                'inline-flex h-10 items-center gap-2 border border-border px-3.5 text-sm font-medium text-foreground hover:border-foreground/40 hover:bg-muted transition-colors';
             linkEl.target = '_blank';
             linkEl.rel = 'noopener noreferrer';
             linkEl.innerHTML += '<i data-lucide="external-link" class="w-3 h-3"></i>';
@@ -262,12 +385,12 @@ export function showGlossaryModal() {
     const glossary = getTranslation('glossary');
     const terms = Object.keys(glossary).sort();
 
-    let html = '<div class="space-y-8">';
+    let html = '<div class="space-y-6">';
     terms.forEach((term) => {
         html += `
-            <div class="glossary-item pb-6 border-b border-border last:border-0">
-                <h3 class="text-[10px] font-mono font-bold uppercase tracking-[0.3em] text-bitcoin-orange mb-3">${term}</h3>
-                <p class="font-serif text-lg leading-relaxed text-muted-foreground">${glossary[term]}</p>
+            <div class="glossary-item pb-5 border-b border-border last:border-0">
+                <h3 class="text-[15px] font-semibold text-bitcoin-orange mb-1.5">${term}</h3>
+                <p class="text-base leading-relaxed text-muted-foreground">${glossary[term]}</p>
             </div>
         `;
     });
@@ -277,14 +400,14 @@ export function showGlossaryModal() {
     showModal(glossaryModal);
 }
 
-// Icono, color y clave i18n por categoría
+// Clave i18n por categoría (el color lo aporta la clase category-* de index.css)
 const CATEGORY_META = {
-    Technology: { icon: 'cpu', iconClass: 'icon-technology', labelKey: 'filterTech' },
-    Adoption: { icon: 'users', iconClass: 'icon-adoption', labelKey: 'filterAdoption' },
-    Market: { icon: 'trending-up', iconClass: 'icon-market', labelKey: 'filterMarket' },
-    Regulation: { icon: 'landmark', iconClass: 'icon-regulation', labelKey: 'filterRegulation' },
-    Security: { icon: 'shield', iconClass: 'icon-security', labelKey: 'filterSecurity' },
-    Halving: { icon: 'droplet', iconClass: 'icon-halving', labelKey: 'filterHalving' },
+    Technology: { labelKey: 'filterTech' },
+    Adoption: { labelKey: 'filterAdoption' },
+    Market: { labelKey: 'filterMarket' },
+    Regulation: { labelKey: 'filterRegulation' },
+    Security: { labelKey: 'filterSecurity' },
+    Halving: { labelKey: 'filterHalving' },
 };
 
 const asDate = (value) => (value instanceof Date ? value : new Date(value));
@@ -302,7 +425,7 @@ export function renderTimeline(eventsData, onEventClick) {
     const timelineContainer = document.getElementById('events-timeline');
     if (!timelineContainer) return;
 
-    timelineContainer.innerHTML = '';
+    timelineContainer.replaceChildren();
 
     const events = eventsData
         .map((event) => ({ ...event, _date: asDate(event.date) }))
@@ -318,17 +441,14 @@ export function renderTimeline(eventsData, onEventClick) {
 
         const header = document.createElement('div');
         header.className = 'timeline-year-label';
-        header.innerHTML = `
-            <span class="timeline-year-number">${year}</span>
-            <span class="timeline-year-count">${yearEvents.length}</span>
-        `;
+        header.innerHTML = `<span class="timeline-year-number">${year}</span>`;
         section.appendChild(header);
 
         const list = document.createElement('div');
         list.className = 'timeline-year-items';
 
         yearEvents.forEach((event) => {
-            const meta = CATEGORY_META[event.category] || {};
+            const categoryClass = (event.category || '').toLowerCase();
 
             const item = document.createElement('a');
             item.href = '#chart-container';
@@ -336,7 +456,7 @@ export function renderTimeline(eventsData, onEventClick) {
             item.dataset.category = event.category || '';
             item.__event = event;
             item.innerHTML = `
-                <i data-lucide="${meta.icon || 'info'}" class="category-icon ${meta.iconClass || ''}"></i>
+                <span class="timeline-dot category-${categoryClass}" aria-hidden="true"></span>
                 <span class="timeline-text">
                     <span class="timeline-title">${eventTitle(event)}</span>
                     <span class="timeline-category">${categoryLabel(event)}</span>
@@ -357,8 +477,6 @@ export function renderTimeline(eventsData, onEventClick) {
         section.appendChild(list);
         timelineContainer.appendChild(section);
     });
-
-    renderIcons();
 }
 
 /**
@@ -375,8 +493,6 @@ export function filterTimeline(category) {
         });
 
         section.hidden = visible === 0;
-        const countEl = section.querySelector('.timeline-year-count');
-        if (countEl) countEl.textContent = visible;
     });
 }
 
@@ -398,15 +514,20 @@ export function setupFilters(categories, translations, onFilterChange) {
     const filterContainer = d3.select('#event-filters');
     filterContainer.html(''); // Clear
 
-    // Mapeo de colores por categoría
+    const baseClass =
+        'inline-flex h-9 flex-shrink-0 items-center gap-2 border border-border px-3.5 text-[13px] font-medium text-muted-foreground hover:text-foreground hover:border-foreground/40 transition-colors';
+    const activeClass =
+        'inline-flex h-9 flex-shrink-0 items-center gap-2 border border-bitcoin-orange bg-bitcoin-orange/[0.08] px-3.5 text-[13px] font-semibold text-foreground transition-colors';
+
+    // Mapeo de colores por categoría (coherente con index.css)
     const categoryColors = {
-        Technology: '#5db0c6',
-        Adoption: '#7fb069',
-        Market: '#8b5cf6',
-        Regulation: '#d66874',
-        Security: '#5e81ac',
+        Technology: '#5b9bb0',
+        Adoption: '#7fa36b',
+        Market: '#9b7fd4',
+        Regulation: '#c9707a',
+        Security: '#6b86b5',
         Halving: '#f7931a',
-        all: '#6b6565',
+        all: '#71717a',
     };
 
     filterContainer
@@ -415,33 +536,23 @@ export function setupFilters(categories, translations, onFilterChange) {
         .enter()
         .append('button')
         .attr('type', 'button')
-        .attr(
-            'class',
-            'px-3 py-1 text-[9px] font-mono uppercase tracking-[0.15em] text-muted-foreground hover:text-foreground border border-border/30 hover:border-bitcoin-orange/50 transition-colors flex items-center gap-2 flex-shrink-0'
-        )
+        .attr('class', baseClass)
         .attr('id', (d) => `filter-${d.id}`)
+        .attr('aria-pressed', (d) => String(d.id === state.activeFilter))
         .html((d) => {
             const color = categoryColors[d.id] || categoryColors['all'];
             const label = d.i18nKey ? `<span data-i18n-key="${d.i18nKey}"></span>` : d.id;
             return `
-                <span class="w-1.5 h-1.5 rounded-full flex-shrink-0" style="background-color: ${color}"></span>
+                <span class="h-2 w-2 flex-shrink-0 rounded-full" style="background-color: ${color}" aria-hidden="true"></span>
                 ${label}
             `;
         })
         .on('click', (event, d) => {
             state.activeFilter = d.id;
             trackEvent('filter_events', { category: d.id });
-            filterContainer
-                .selectAll('button')
-                .attr(
-                    'class',
-                    'px-3 py-1 text-[9px] font-mono uppercase tracking-[0.15em] text-muted-foreground hover:text-foreground border border-border/30 hover:border-bitcoin-orange/50 transition-colors flex items-center gap-2 flex-shrink-0'
-                );
+            filterContainer.selectAll('button').attr('class', baseClass).attr('aria-pressed', 'false');
 
-            d3.select(`#filter-${d.id}`).attr(
-                'class',
-                'px-3 py-1 text-[9px] font-mono uppercase tracking-[0.15em] opacity-100 border border-bitcoin-orange bg-bitcoin-orange/5 transition-all flex items-center gap-2 flex-shrink-0'
-            );
+            d3.select(`#filter-${d.id}`).attr('class', activeClass).attr('aria-pressed', 'true');
 
             // Filter Chart
             filterMarkers(d.id);
@@ -453,10 +564,7 @@ export function setupFilters(categories, translations, onFilterChange) {
         });
 
     // Set active
-    d3.select(`#filter-${state.activeFilter}`).attr(
-        'class',
-        'px-3 py-1 text-[9px] font-mono uppercase tracking-[0.15em] opacity-100 border border-bitcoin-orange bg-bitcoin-orange/5 transition-all flex items-center gap-2 flex-shrink-0'
-    );
+    d3.select(`#filter-${state.activeFilter}`).attr('class', activeClass).attr('aria-pressed', 'true');
 }
 
 // ... existing imports ...
@@ -474,9 +582,9 @@ export function renderEducationalContent(translations) {
         const contentEl = document.getElementById('did-you-know-content');
 
         if (container && titleEl && textEl) {
-            titleEl.textContent = t.didYouKnowTitle + ' ';
+            titleEl.textContent = t.didYouKnowTitle;
             textEl.textContent = fact.text;
-            container.style.display = 'flex';
+            container.style.display = 'block';
 
             // Click interaction
             contentEl.onclick = () => {
@@ -486,6 +594,7 @@ export function renderEducationalContent(translations) {
             };
 
             // Tooltip or cursor style if date exists
+            contentEl.disabled = !fact.date;
             contentEl.style.cursor = fact.date ? 'pointer' : 'default';
             if (fact.date) {
                 contentEl.title = state.lang === 'es' ? 'Haz clic para ver en el gráfico' : 'Click to see on chart';
@@ -529,16 +638,16 @@ export function renderMarketCycleLegend(translations) {
     const bullLegendItem = document.createElement('div');
     bullLegendItem.className = 'flex items-center gap-2';
     bullLegendItem.innerHTML = `
-        <div class="w-4 h-4 bg-[#28a745]/10 border border-[#28a745]/20"></div>
-        <span class="editorial-label text-[11px] !tracking-widest !normal-case" data-i18n-key="legendBullMarket">${translations[state.lang].legendBullMarket}</span>
+        <span class="inline-block h-2.5 w-2.5 border border-[#16a34a]/70 bg-[#16a34a]/25" aria-hidden="true"></span>
+        <span class="text-[13px] text-muted-foreground" data-i18n-key="legendBullMarket">${translations[state.lang].legendBullMarket}</span>
     `;
     legendEl.appendChild(bullLegendItem);
 
     const bearLegendItem = document.createElement('div');
     bearLegendItem.className = 'flex items-center gap-2';
     bearLegendItem.innerHTML = `
-        <div class="w-4 h-4 bg-[#dc3545]/10 border border-[#dc3545]/20"></div>
-        <span class="editorial-label text-[11px] !tracking-widest !normal-case" data-i18n-key="legendBearMarket">${translations[state.lang].legendBearMarket}</span>
+        <span class="inline-block h-2.5 w-2.5 border border-[#dc2626]/70 bg-[#dc2626]/25" aria-hidden="true"></span>
+        <span class="text-[13px] text-muted-foreground" data-i18n-key="legendBearMarket">${translations[state.lang].legendBearMarket}</span>
     `;
     legendEl.appendChild(bearLegendItem);
 
@@ -555,7 +664,7 @@ export function renderScaleButton() {
     const isLog = state.scale === 'log';
     const label = getTranslation(isLog ? 'scaleLog' : 'scaleLinear');
 
-    button.innerHTML = `<i data-lucide="${isLog ? 'maximize-2' : 'trending-up'}" class="w-3 h-3"></i><span>${label}</span>`;
+    button.innerHTML = `<i data-lucide="${isLog ? 'maximize-2' : 'trending-up'}" class="w-3.5 h-3.5" aria-hidden="true"></i><span>${label}</span>`;
     button.setAttribute('aria-label', label);
     button.setAttribute('aria-pressed', String(isLog));
 

@@ -5,9 +5,11 @@
     "main": "main.js",
     "scripts": {
         "dev": "vite",
+        "prebuild": "node scripts/generate-pages.mjs",
         "build": "vite build",
         "preview": "vite preview",
         "lint": "eslint .",
+        "generate:pages": "node scripts/generate-pages.mjs",
         "update:prices": "node scripts/update-prices.mjs",
         "indexnow": "node scripts/indexnow.mjs"
     },

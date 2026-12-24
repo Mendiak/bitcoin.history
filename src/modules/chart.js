@@ -269,7 +269,7 @@ function setupMarkerInteractions() {
                 else if (year >= 2024) reward = '6.25 BTC ➔ 3.125 BTC';
 
                 if (reward) {
-                    extraContent = `<div class="mt-2 pt-2 border-top small text-muted">${reward}</div>`;
+                    extraContent = `<div class="mt-2 border-t border-border pt-2 text-xs text-muted-foreground">${reward}</div>`;
                 }
             }
 
@@ -277,7 +277,7 @@ function setupMarkerInteractions() {
                 .classed('tooltip-event', true)
                 .style('opacity', 1)
                 .html(
-                    `<strong>${d['title_' + state.lang]}</strong><br/><small class="text-[11px] opacity-70">${d3.utcFormat('%d %b %Y')(d.date)}</small><hr/>${d['description_tooltip_' + state.lang]}${extraContent}`
+                    `<strong class="block text-foreground">${d['title_' + state.lang]}</strong><small class="text-xs text-muted-foreground">${d3.utcFormat('%d %b %Y')(d.date)}</small><hr class="my-2 border-border"/>${d['description_tooltip_' + state.lang]}${extraContent}`
                 )
                 .style('left', event.pageX + 15 + 'px')
                 .style('top', event.pageY - 28 + 'px');
@@ -311,11 +311,11 @@ function mousemove(event) {
     const cycle = marketCyclesData.find((c) => d.date >= c.startDate && d.date <= c.endDate);
     let cycleInfo = '';
     if (cycle) {
-        const cycleName = cycle.label;
-        const cycleColor = cycle.type === 'bull' ? '#28a745' : '#dc3545';
-        cycleInfo = `<div class="mt-2 flex items-center gap-2 border-t border-border/40 pt-2 text-[12px]">
-            <span class="inline-block h-1.5 w-1.5 rounded-full" style="background-color: ${cycleColor}"></span>
-            <span style="color: ${cycleColor}">${cycleName}</span>
+        const cycleName = cycle['label_' + state.lang] || cycle.label;
+        const cycleClass = cycle.type === 'bull' ? 'cycle-bull' : 'cycle-bear';
+        cycleInfo = `<div class="mt-2 flex items-center gap-2 border-t border-border pt-2 text-[13px]">
+            <span class="inline-block h-2 w-2 rounded-full bg-current ${cycleClass}" aria-hidden="true"></span>
+            <span class="${cycleClass}">${cycleName}</span>
         </div>`;
     }
 
@@ -353,16 +353,16 @@ function mousemove(event) {
         const itemText = itemLabel ? `${quantity} ${itemLabel}` : '';
 
         if (itemText) {
-            purchasingInfo = `<div class="mt-2 border-t border-border/40 pt-2 text-[12px]">
-                <span class="text-muted-foreground uppercase text-[11px] tracking-wider">${currentTranslations.purchasingPower}</span><br/>
-                <span class="text-foreground font-semibold">${currentTranslations.canBuy} ${itemText}</span>
+            purchasingInfo = `<div class="mt-2 border-t border-border pt-2 text-[13px]">
+                <span class="block text-xs text-muted-foreground">${currentTranslations.purchasingPower}</span>
+                <span class="block font-medium text-foreground">${currentTranslations.canBuy} ${itemText}</span>
             </div>`;
         }
     }
 
     tooltip
         .html(
-            `${d3.utcFormat('%d %b %Y')(d.date)}<br/>` +
+            `<span class="text-xs text-muted-foreground">${d3.utcFormat('%d %b %Y')(d.date)}</span><br/>` +
                 `<strong class="tooltip-price">${d3.format('$,.2f')(d.price)}</strong>` +
                 cycleInfo +
                 purchasingInfo
@@ -444,7 +444,7 @@ export function showFactOnChart(dateStr) {
                 .style('opacity', 1)
                 .classed('tooltip-event', true)
                 .html(
-                    `<strong>${d['title_' + state.lang]}</strong><br/><small>${d3.utcFormat('%d %b %Y')(d.date)}</small><hr/>${d['description_tooltip_' + state.lang]}`
+                    `<strong class="block text-foreground">${d['title_' + state.lang]}</strong><small class="text-xs text-muted-foreground">${d3.utcFormat('%d %b %Y')(d.date)}</small><hr class="my-2 border-border"/>${d['description_tooltip_' + state.lang]}`
                 )
                 .style('left', screenX + 15 + 'px')
                 .style('top', screenY - 28 + 'px');

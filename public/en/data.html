@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bitcoin Price Data and Methodology | Bitcoin History</title>
+<meta name="description" content="Open dataset with 5,993 daily Bitcoin closes from July 17, 2010 to December 24, 2026, 61 sourced historical events and a transparent methodology. JSON download." />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<meta name="author" content="Mikel Aramendia" />
+<meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#fbfaf9" media="(prefers-color-scheme: light)" />
+<link rel="canonical" href="https://bitcoin-history.vercel.app/en/data.html" />
+<link rel="alternate" hreflang="es" href="https://bitcoin-history.vercel.app/datos.html" />
+<link rel="alternate" hreflang="en" href="https://bitcoin-history.vercel.app/en/data.html" />
+<link rel="alternate" hreflang="x-default" href="https://bitcoin-history.vercel.app/datos.html" />
+<link rel="icon" type="image/png" href="/assets/favicon.png" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Bitcoin History" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="es_ES" />
+<meta property="og:url" content="https://bitcoin-history.vercel.app/en/data.html" />
+<meta property="og:title" content="Bitcoin Price Data and Methodology | Bitcoin History" />
+<meta property="og:description" content="Open dataset with 5,993 daily Bitcoin closes from July 17, 2010 to December 24, 2026, 61 sourced historical events and a transparent methodology. JSON download." />
+<meta property="og:image" content="https://bitcoin-history.vercel.app/assets/images/screenshot.png" />
+<meta property="og:image:width" content="1179" />
+<meta property="og:image:height" content="914" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Bitcoin Price Data and Methodology | Bitcoin History" />
+<meta name="twitter:description" content="Open dataset with 5,993 daily Bitcoin closes from July 17, 2010 to December 24, 2026, 61 sourced historical events and a transparent methodology. JSON download." />
+<meta name="twitter:image" content="https://bitcoin-history.vercel.app/assets/images/screenshot.png" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TT8LDGJ0T6"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-TT8LDGJ0T6');
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Dataset","name":"Bitcoin historical price (daily close)","description":"Daily Bitcoin closing price series in US dollars from July 17, 2010 to December 24, 2026, paired with 61 documented historical events.","url":"https://bitcoin-history.vercel.app/en/data.html","sameAs":"https://bitcoin-history.vercel.app/bitcoin-price-history.json","creator":{"@type":"Person","name":"Mikel Aramendia","url":"https://mendiak.github.io/portfolio/"},"license":"https://github.com/Mendiak/bitcoin.history/blob/main/LICENSE","isAccessibleForFree":true,"temporalCoverage":"2010-07-17/2026-12-24","spatialCoverage":"Global","variableMeasured":"BTC/USD daily close price","keywords":["Bitcoin","BTC","price history","halving","market cycles"],"distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://bitcoin-history.vercel.app/bitcoin-price-history.json"},{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://bitcoin-history.vercel.app/events.json"},{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"https://bitcoin-history.vercel.app/market-cycles.json"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://bitcoin-history.vercel.app/"},{"@type":"ListItem","position":2,"name":"Data and methodology"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where does the price data come from?","acceptedAnswer":{"@type":"Answer","text":"The historical series combines daily closes from Kaggle and Bitcoinity for 2010-2014 with daily Coinbase (BTC-USD) candles for later dates. Each day is added using the UTC close."}},{"@type":"Question","name":"How often is the data updated?","acceptedAnswer":{"@type":"Answer","text":"A GitHub Actions workflow runs every day at 03:17 UTC and appends any missing closes. The current series runs through December 24, 2026."}},{"@type":"Question","name":"Are prices adjusted for inflation?","acceptedAnswer":{"@type":"Answer","text":"No. All prices are nominal US dollars. A bitcoin from 2013 expressed in today’s dollars would be a different figure."}},{"@type":"Question","name":"Can I reuse the data?","acceptedAnswer":{"@type":"Answer","text":"Yes. The project is released under the ISC licence. You may download the JSON files and cite the source by linking to bitcoin-history.vercel.app."}}]}]}</script>
+<style>:root{
+  --bg:#09090b;--fg:#f4f0ea;--muted:#a1a1aa;--border:rgba(255,255,255,.13);
+  --card:#111114;--card-2:#17171b;--accent:#f7931a;--accent-ink:#09090b;
+  --pos:#4ade80;--neg:#f87171;--radius:10px;
+  color-scheme:dark light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Helvetica Neue",Helvetica,Arial,"Liberation Sans",sans-serif;font-size:16px;line-height:1.65;text-rendering:optimizeLegibility}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--fg)}
+.mono{font-family:ui-monospace,"JetBrains Mono",Consolas,monospace}
+.label{font-family:ui-monospace,"JetBrains Mono",Consolas,monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:var(--accent-ink);padding:8px 14px;z-index:10}
+.skip:focus{left:12px;top:12px}
+.site-header{border-bottom:1px solid var(--border);padding:18px 0}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:10px;color:var(--fg);text-decoration:none;font-weight:700;letter-spacing:-.02em;font-size:18px}
+.brand .btc{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#09090b;font-size:15px;font-weight:700}
+.nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-size:14px}
+.nav a{color:var(--fg);text-decoration:none;opacity:.82}
+.nav a:hover{opacity:1;color:var(--accent)}
+.nav .lang{border:1px solid var(--border);border-radius:999px;padding:3px 11px;font-size:12px;font-family:ui-monospace,"JetBrains Mono",Consolas,monospace;letter-spacing:.08em;text-transform:uppercase}
+main{padding:40px 0 72px}
+.crumbs{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 28px;padding:0;font-size:13px;color:var(--muted)}
+.crumbs a{color:var(--muted)}
+.crumbs a:hover{color:var(--accent)}
+.crumbs li+li::before{content:"/";margin-right:8px;opacity:.5}
+.hero{margin-bottom:34px}
+.hero h1{font-size:clamp(34px,5.2vw,56px);line-height:1.02;letter-spacing:-.035em;margin:12px 0 14px;font-weight:700}
+.hero .lead{font-size:clamp(17px,2vw,20px);color:var(--muted);max-width:760px;margin:0}
+h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.02em;line-height:1.15;margin:0 0 14px}
+h3{font-size:19px;letter-spacing:-.01em;margin:0 0 8px}
+p{margin:0 0 14px}
+.section{margin-top:52px;padding-top:30px;border-top:1px solid var(--border)}
+.section:first-of-type{border-top:0;padding-top:0}
+.accent-line{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.accent-line::after{content:"";height:1px;flex:1;background:var(--border)}
+.accent-line .label{color:var(--accent)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin:22px 0}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 16px 14px}
+.stat .label{display:block;margin-bottom:6px}
+.stat .value{font-size:clamp(20px,2.4vw,27px);font-weight:700;letter-spacing:-.025em;line-height:1.15}
+.stat .sub{font-size:12px;color:var(--muted);margin-top:5px}
+.pos{color:var(--pos)}.neg{color:var(--neg)}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
+.chart{margin:22px 0 8px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 12px 8px}
+.chart svg{display:block;width:100%;height:auto}
+.chart figcaption{font-size:12px;color:var(--muted);padding:4px 8px 6px}
+.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius);background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+caption{text-align:left;padding:12px 14px;font-size:12px;color:var(--muted)}
+th,td{padding:9px 12px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--border)}
+th:first-child,td:first-child{text-align:left}
+thead th{font-family:ui-monospace,"JetBrains Mono",Consolas,monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:var(--card-2)}
+.year-chips{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 0;padding:0;list-style:none}
+.year-chips a{display:inline-block;padding:4px 10px;border:1px solid var(--border);border-radius:999px;font-size:12.5px;text-decoration:none;color:var(--muted);font-family:ui-monospace,"JetBrains Mono",Consolas,monospace}
+.year-chips a:hover{border-color:var(--accent);color:var(--accent)}
+.year-chips a[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:#09090b;font-weight:700}
+.event-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.event{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px}
+.event-meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:6px}
+.badge{display:inline-block;font-family:ui-monospace,"JetBrains Mono",Consolas,monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:var(--accent-soft,rgba(247,147,26,.16));color:var(--accent)}
+.cat-technology{--cat:#5b9bb0}.cat-market{--cat:#9b7fd4}.cat-adoption{--cat:#7fa36b}.cat-regulation{--cat:#c9707a}.cat-security{--cat:#6b86b5}.cat-halving{--cat:#f7931a}
+.marker-num{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--cat,var(--accent));color:#fff;font-family:ui-monospace,"JetBrains Mono",Consolas,monospace;font-size:11px;font-weight:700;line-height:1}
+.evt-point{cursor:help}
+.evt-dot{fill:var(--cat,var(--accent));stroke:var(--card);stroke-width:2}
+.evt-halo{fill:var(--cat,var(--accent));opacity:0;transition:opacity .15s}
+.evt-point:hover .evt-halo{opacity:.28}
+.evt-num{font-family:ui-monospace,"JetBrains Mono",Consolas,monospace;font-size:9.5px;font-weight:700;fill:var(--fg);paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round;pointer-events:none}
+.event time{font-family:ui-monospace,"JetBrains Mono",Consolas,monospace;font-size:12px;color:var(--muted)}
+.event h3{margin:0 0 4px}
+.event p{margin:0;color:var(--muted);font-size:14.5px}
+.event .src{display:inline-block;margin-top:8px;font-size:13px}
+details{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px 18px;margin:10px 0}
+details summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";color:var(--accent);font-family:ui-monospace,Consolas,monospace;font-size:20px;line-height:1}
+details[open] summary::after{content:"−"}
+details .answer{padding-top:10px;color:var(--muted);font-size:15px}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:8px;font-weight:600;font-size:14px;text-decoration:none;border:1px solid var(--accent);background:var(--accent);color:#09090b}
+.btn:hover{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+.btn.ghost{background:transparent;color:var(--fg);border-color:var(--border)}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent);background:transparent}
+.pager{display:flex;justify-content:space-between;gap:16px;margin-top:28px;font-size:14px}
+.pager a{font-weight:600;text-decoration:none}
+.note{font-size:13px;color:var(--muted);background:var(--card);border-left:3px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0;padding:12px 16px;margin:18px 0}
+.site-footer{border-top:1px solid var(--border);padding:26px 0 44px;font-size:13px;color:var(--muted)}
+.site-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px}
+.site-footer a{color:var(--muted)}
+.site-footer a:hover{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+@media (prefers-color-scheme:light){
+  :root{--bg:#fbfaf9;--fg:#18181b;--muted:#52525b;--border:rgba(9,9,11,.14);--card:#ffffff;--card-2:#f5f3ef;--accent:#c2410c;--accent-ink:#ffffff;--pos:#15803d;--neg:#b91c1c}
+  .brand .btc,.year-chips a[aria-current="page"],.btn{color:#ffffff}
+}
+@media (max-width:640px){
+  .wrap{padding:0 18px}
+  th,td{padding:8px 9px}
+  main{padding-top:28px}
+}
+@media print{.site-header,.site-footer,.btn-row,.pager,.year-chips{display:none}body{background:#fff;color:#000}}</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="btc" aria-hidden="true">₿</span>Bitcoin History</a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="/">Chart</a>
+      <a href="/halving.html">Halving</a>
+      <a href="/en/data.html">Data</a>
+      <a href="/en/cycles.html">Cycles</a>
+      <a class="lang" href="/datos.html" hreflang="es">ES</a>
+    </nav>
+  </div>
+</header>
+<main id="contenido">
+  <div class="wrap">
+    <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Home</a></li><li aria-current="page">Data and methodology</li></ol></nav>
+    <header class="hero">
+      <span class="label">Open data</span>
+      <h1>Data and methodology</h1>
+      <p class="lead">This project publishes a daily series of Bitcoin closing prices in US dollars from July 17, 2010 to December 24, 2026, paired with 61 documented historical events and 15 market cycles. Everything is downloadable and auditable.</p>
+    </header>
+
+    <section aria-label="Dataset summary">
+      <div class="cards">
+        <div class="stat"><span class="label">Daily closes</span><div class="value">5,993</div><div class="sub">Jul 17, 2010 → Dec 24, 2026</div></div>
+<div class="stat"><span class="label">All-time high</span><div class="value">$124,728.00</div><div class="sub">October 6, 2025</div></div>
+<div class="stat"><span class="label">All-time low</span><div class="value">$0.0495</div><div class="sub">July 17, 2010</div></div>
+<div class="stat"><span class="label">Documented events</span><div class="value">61</div><div class="sub">with linked sources</div></div>
+<div class="stat"><span class="label">Market cycles</span><div class="value">15</div><div class="sub">bull and bear phases</div></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="archivos">
+      <div class="accent-line"><span class="label">Downloads</span></div>
+      <h2 id="archivos">Dataset files</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>All files are open JSON except the XML sitemap.</caption>
+          <thead><tr><th scope="col">File</th><th scope="col">Contents</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a href="/bitcoin-price-history.json"><span class="mono">bitcoin-price-history.json</span></a></th><td style="text-align:left;white-space:normal">5,993 daily closes [timestamp_ms, usd_price]</td></tr>
+<tr><th scope="row"><a href="/events.json"><span class="mono">events.json</span></a></th><td style="text-align:left;white-space:normal">61 events with bilingual title, description and sources</td></tr>
+<tr><th scope="row"><a href="/market-cycles.json"><span class="mono">market-cycles.json</span></a></th><td style="text-align:left;white-space:normal">15 market cycles (dates, type and description)</td></tr>
+<tr><th scope="row"><a href="/sitemap.xml"><span class="mono">sitemap.xml</span></a></th><td style="text-align:left;white-space:normal">Index of every page in the archive</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="btn-row">
+        <a class="btn" href="/bitcoin-price-history.json" download>Download prices (JSON)</a>
+        <a class="btn ghost" href="/events.json" download>Download events (JSON)</a>
+        <a class="btn ghost" href="https://github.com/Mendiak/bitcoin.history" target="_blank" rel="noopener noreferrer">View code on GitHub</a>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="construccion">
+      <div class="accent-line"><span class="label">Process</span></div>
+      <h2 id="construccion">How the series is built</h2>
+      <ol>
+        <li>Historical closes from 2010 to 2014 come from Kaggle and Bitcoinity.</li>
+        <li>Later days are filled with daily Coinbase (BTC-USD) candles, using the 23:59 UTC close.</li>
+        <li>A GitHub Actions workflow runs daily at 03:17 UTC, appends missing closes and regenerates the static pages in this archive.</li>
+        <li>The 61 events are an editorial selection with Spanish and English descriptions and linked sources. The 15 cycles are a manual delimitation of bull and bear phases.</li>
+      </ol>
+    </section>
+
+    <section class="section" aria-labelledby="limitaciones">
+      <div class="accent-line"><span class="label">Transparency</span></div>
+      <h2 id="limitaciones">Methodology and limitations</h2>
+      <ul>
+        <li>Prices are <strong>nominal US dollars</strong>, not adjusted for inflation.</li>
+        <li>Each point is a <strong>daily close</strong>, not an intraday high or low. The highs and lows on the yearly pages are also daily closes.</li>
+        <li>Event impact figures (+30, +90 and +365 days) are descriptive statistics: correlation is not causation.</li>
+        <li>The last day of the series may be revised while the market is still open.</li>
+        <li>The 2026 period is partial and runs through December 24, 2026.</li>
+      </ul>
+      <div class="note">Spotted an error in an event or a source? The dataset is open: feel free to open an issue or a pull request on GitHub.</div>
+    </section>
+
+    <section class="section" aria-labelledby="anios">
+      <div class="accent-line"><span class="label">By year</span></div>
+      <h2 id="anios">Bitcoin price year by year</h2>
+      <p>Each year has its own page with a chart, monthly table, historical events and FAQs.</p>
+      <ul class="year-chips">
+        <li><a href="/en/bitcoin-price-2010.html">2010</a></li><li><a href="/en/bitcoin-price-2011.html">2011</a></li><li><a href="/en/bitcoin-price-2012.html">2012</a></li><li><a href="/en/bitcoin-price-2013.html">2013</a></li><li><a href="/en/bitcoin-price-2014.html">2014</a></li><li><a href="/en/bitcoin-price-2015.html">2015</a></li><li><a href="/en/bitcoin-price-2016.html">2016</a></li><li><a href="/en/bitcoin-price-2017.html">2017</a></li><li><a href="/en/bitcoin-price-2018.html">2018</a></li><li><a href="/en/bitcoin-price-2019.html">2019</a></li><li><a href="/en/bitcoin-price-2020.html">2020</a></li><li><a href="/en/bitcoin-price-2021.html">2021</a></li><li><a href="/en/bitcoin-price-2022.html">2022</a></li><li><a href="/en/bitcoin-price-2023.html">2023</a></li><li><a href="/en/bitcoin-price-2024.html">2024</a></li><li><a href="/en/bitcoin-price-2025.html">2025</a></li><li><a href="/en/bitcoin-price-2026.html">2026</a></li>
+      </ul>
+    </section>
+
+    <section class="section" aria-label="FAQ">
+      <h2>Frequently asked questions</h2><details><summary>Where does the price data come from?</summary><div class="answer">The historical series combines daily closes from Kaggle and Bitcoinity for 2010-2014 with daily Coinbase (BTC-USD) candles for later dates. Each day is added using the UTC close.</div></details>
+<details><summary>How often is the data updated?</summary><div class="answer">A GitHub Actions workflow runs every day at 03:17 UTC and appends any missing closes. The current series runs through December 24, 2026.</div></details>
+<details><summary>Are prices adjusted for inflation?</summary><div class="answer">No. All prices are nominal US dollars. A bitcoin from 2013 expressed in today’s dollars would be a different figure.</div></details>
+<details><summary>Can I reuse the data?</summary><div class="answer">Yes. The project is released under the ISC licence. You may download the JSON files and cite the source by linking to bitcoin-history.vercel.app.</div></details>
+    </section>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <span class="label">Data</span><br />
+      Daily BTC/USD closes updated to December 24, 2026.
+    </div>
+    <div>
+      <a href="/">Interactive chart</a> ·
+      <a href="/en/data.html">Methodology</a> ·
+      <a href="https://github.com/Mendiak/bitcoin.history" target="_blank" rel="noopener noreferrer">GitHub</a> ·
+      <a href="https://github.com/Mendiak/bitcoin.history/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">ISC</a><br />
+      © 2026 Mikel Aramendia
+    </div>
+  </div>
+</footer>
+</body>
+</html>

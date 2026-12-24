@@ -17,9 +17,10 @@ Interactive archive of Bitcoin's price history, paired with the events that shap
 
 Most Bitcoin charts answer *"how much was it worth?"*. This one tries to answer *"what happened, and what changed afterwards?"*. Every milestone is dated, categorised, sourced and measured against the price series itself.
 
-- **5,900+ daily closes** from July 2010 to today.
-- **56 historical events** with bilingual descriptions and sources.
+- **5,990+ daily closes** from July 2010 to today.
+- **61 historical events** with bilingual descriptions and sources, including the 2026 quantum scare and cycle low.
 - **Measured impact**: each event shows the price change at +30, +90 and +365 days.
+- **Static archive pages**: 17 year-by-year price pages (ES/EN) with charts, monthly tables and FAQ, plus data/methodology and market-cycle pages, all generated from the same dataset.
 
 ## Features
 
@@ -34,22 +35,27 @@ Most Bitcoin charts answer *"how much was it worth?"*. This one tries to answer 
 - **Light and dark themes**, following system preference with manual override.
 - **Dataset transparency**: visible data cutoff date and a link to the raw JSON.
 - **Accessibility**: keyboard-accessible timeline, focus states, ARIA labelling of the chart, `prefers-reduced-motion` respected.
-- **SEO**: canonical URLs, Open Graph/Twitter cards, `robots.txt`, `sitemap.xml`, `llms.txt`, and JSON-LD (`WebSite`, `WebPage`, `Dataset`, `BreadcrumbList`, `Article`).
+- **Static, crawlable year pages**: `/precio-bitcoin-{año}.html` (ES) and `/en/bitcoin-price-{año}.html` (EN) with inline SVG chart, monthly table, events, FAQ and `hreflang`.
+- **Data & cycles pages**: `/datos.html` and `/ciclos.html` (ES) plus `/en/data.html` and `/en/cycles.html` (EN) with methodology and downloadable JSON.
+- **SEO**: canonical URLs, `hreflang`, Open Graph/Twitter cards, `robots.txt`, a generated `sitemap.xml` with all 40 URLs, `llms.txt`, JSON-LD (`WebSite`, `WebPage`, `Dataset`, `BreadcrumbList`, `Article`, `FAQPage`), and GA4 tracking on every page.
 
 ## Data
 
 | Dataset | File | Coverage | Source |
 | --- | --- | --- | --- |
 | Daily BTC/USD close | `public/bitcoin-price-history.json` | 2010-07-17 → today | Kaggle, Bitcoinity, extended with Coinbase candles |
-| Events | `public/events.json` | 2008 → 2026 | Curated, with per-event sources |
-| Market cycles | `public/market-cycles.json` | 2011 → 2026 | Curated |
+| Events | `public/events.json` | 2008 → 2026 | 61 curated events, with per-event sources |
+| Market cycles | `public/market-cycles.json` | 2010 → 2026 | 15 curated phases |
 | UI copy | `public/translations.json` | — | ES/EN |
 
-A GitHub Actions workflow (`.github/workflows/update-prices.yml`) runs every day at 03:17 UTC and appends the missing daily candles. It commits only when the series changes.
+A GitHub Actions workflow (`.github/workflows/update-prices.yml`) runs every day at 03:17 UTC, appends the missing daily candles, regenerates the static pages/sitemap and commits only when something changes.
+
+The static pages and `sitemap.xml` / `llms.txt` are generated from the JSON datasets by `scripts/generate-pages.mjs`; it also runs automatically before `npm run build` (`prebuild`).
 
 ```bash
 npm run update:prices            # append missing daily closes
 npm run update:prices -- --dry-run
+npm run generate:pages           # rebuild year/data/cycle pages + sitemap + llms.txt
 ```
 
 Historical closes are UTC-based. The price series is nominal USD, not inflation-adjusted. Event impact figures are descriptive statistics; correlation is not causation.
@@ -86,14 +92,21 @@ npm run lint
 │   ├── market-cycles.json
 │   ├── translations.json
 │   ├── robots.txt
-│   ├── sitemap.xml
-│   ├── llms.txt
+│   ├── sitemap.xml             # generated (40 URLs, hreflang)
+│   ├── llms.txt                # generated
+│   ├── precio-bitcoin-YYYY.html      # 17 generated year pages (ES)
+│   ├── en/bitcoin-price-YYYY.html    # 17 generated year pages (EN)
+│   ├── en/data.html · en/cycles.html # generated English pages
 │   └── assets/
 ├── scripts/
-│   └── update-prices.mjs      # Coinbase candles → JSON
+│   ├── update-prices.mjs      # Coinbase candles → JSON
+│   ├── generate-pages.mjs     # year/data/cycle pages + sitemap + llms.txt
+│   └── indexnow.mjs
 ├── src/
 │   ├── main.js                # chart page entry point
 │   ├── halving-main.js        # halving page entry point
+│   ├── datos-main.js          # data & methodology page
+│   ├── cycles-main.js         # market cycles page
 │   ├── index.css              # Tailwind + editorial design tokens
 │   └── modules/
 │       ├── chart.js           # D3 chart, zoom, tooltips
@@ -103,10 +116,14 @@ npm run lint
 │       ├── dateLocale.js      # d3 locales (es/en)
 │       ├── data.js            # loading + live price sources
 │       ├── halving.js         # emission infographic
+│       ├── cycles.js          # cycle calculations
+│       ├── footer.js          # shared footer
 │       ├── icons.js           # single Lucide registry
 │       └── utils.js           # theme, glossary, analytics
 ├── index.html
 ├── halving.html
+├── datos.html
+├── ciclos.html
 └── vite.config.js
 ```
 

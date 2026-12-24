@@ -960,14 +960,36 @@
     ]
   },
   {
+    "date": "2026-03-30",
+    "category": "Security",
+    "title_es": "Google Quantum AI reduce el coste teórico de romper ECDSA",
+    "description_tooltip_es": "Dos estudios de Google Quantum AI y Caltech rebajan a menos de 1.500 qubits lógicos el ataque teórico contra las firmas de Bitcoin.",
+    "description_full_es": "Contexto histórico: El 30 de marzo de 2026 se publicaron dos trabajos —uno de Google Quantum AI y otro de Oratomic/Caltech— que reducían drásticamente los recursos estimados para romper la criptografía de curva elíptica (ECDSA) que protege las claves de Bitcoin. Google situó el ataque en torno a 500.000 qubits físicos (menos de 1.500 lógicos) capaces de recuperar una clave pública en minutos.\n\nImportancia técnica/económica: El hallazgo no puso en peligro Bitcoin de forma inmediata —las máquinas necesarias aún están a años de distancia— pero reavivó el debate sobre las firmas resistentes a la computación cuántica y aceleró propuestas como BIP 360 y SHRINCS.\n\nLección aprendida: Bitcoin es un sistema con años de horizonte de actualización. Los riesgos criptográficos a largo plazo se gestionan con investigación abierta, no con pánico, pero obligan a planificar la migración con antelación.",
+    "title_en": "Google Quantum AI Lowers Estimated Cost of Breaking ECDSA",
+    "description_tooltip_en": "Two studies from Google Quantum AI and Caltech lower the theoretical attack on Bitcoin signatures to fewer than 1,500 logical qubits.",
+    "description_full_en": "Historical context: On March 30, 2026, two papers — one from Google Quantum AI and one from Oratomic/Caltech — slashed the estimated resources needed to break the elliptic-curve cryptography (ECDSA) that secures Bitcoin keys. Google put the attack at roughly 500,000 physical qubits (fewer than 1,500 logical qubits) capable of recovering a public key in minutes.\n\nTechnical/economic significance: The finding did not endanger Bitcoin immediately — the required machines are still years away — but it reignited the debate over quantum-resistant signatures and accelerated proposals such as BIP 360 and SHRINCS.\n\nLesson learned: Bitcoin is a system with a multi-year upgrade horizon. Long-term cryptographic risks are managed through open research rather than panic, but they require planning migration well in advance.",
+    "links": [
+      {
+        "text_es": "Cronología del susto cuántico de diciembre (Bit.com)",
+        "text_en": "December quantum scare timeline (Bit.com)",
+        "url": "https://www.bit.com/knowledge-hub/december-2026-encryption-scare-post-quantum-cryptography"
+      },
+      {
+        "text_es": "Actualizaciones cuánticas ya en desarrollo (ETF Trends)",
+        "text_en": "Quantum upgrades already in progress (ETF Trends)",
+        "url": "https://www.etftrends.com/coinshares-content-hub/quantum-headlines-rattle-bitcoin-upgrades-underway/"
+      }
+    ]
+  },
+  {
     "date": "2026-06-30",
     "category": "Market",
-    "title_es": "Mínimo del ciclo: $58.524",
-    "description_tooltip_es": "Bitcoin marca el mínimo de su corrección en $58.524, un 53% por debajo del máximo de octubre de 2025.",
-    "description_full_es": "Contexto histórico: El 30 de junio de 2026 Bitcoin marcó el mínimo de su corrección en 58.524 dólares, un 53,1% por debajo del máximo histórico de 124.728 dólares registrado en octubre de 2025.\n\nImportancia técnica/económica: La caída fue severa pero no excepcional: las correcciones anteriores de Bitcoin también superaron el 50%. La red mantuvo su ritmo de bloques y la emisión siguió siendo predecible, sin intervención alguna para sostener el precio.\n\nLección aprendida: Las caídas del 50% o más han sido habituales en la historia de Bitcoin. La magnitud de esta corrección no fue una anomalía estadística, sino una repetición del patrón de ciclos anteriores.",
-    "title_en": "Cycle Low: $58,524",
-    "description_tooltip_en": "Bitcoin marks the low of its correction at $58,524, 53% below the October 2025 peak.",
-    "description_full_en": "Historical context: On June 30, 2026, Bitcoin marked the low of its correction at $58,524, 53.1% below the all-time high of $124,728 recorded in October 2025.\n\nTechnical/economic significance: The drop was severe but not exceptional: previous Bitcoin corrections also exceeded 50%. The network kept its block pace and issuance remained predictable, with no intervention to support the price.\n\nLesson learned: Drawdowns of 50% or more have been common in Bitcoin history. The depth of this correction was not a statistical anomaly but a repeat of the previous cycle pattern.",
+    "title_es": "Corrección de junio: mínimo en $58.524",
+    "description_tooltip_es": "Bitcoin marca un mínimo intermedio de $58.524, un 53% por debajo del máximo de octubre de 2025, antes de volver a caer en diciembre.",
+    "description_full_es": "Contexto histórico: El 30 de junio de 2026 Bitcoin marcó un mínimo intermedio de 58.524 dólares, un 53,1% por debajo del máximo histórico de 124.728 dólares registrado en octubre de 2025.\n\nImportancia técnica/económica: La caída fue severa pero no excepcional: las correcciones anteriores de Bitcoin también superaron el 50%. La red mantuvo su ritmo de bloques y la emisión siguió siendo predecible, sin intervención alguna para sostener el precio.\n\nLección aprendida: El mercado rebotó durante el verano, pero el mínimo de junio no fue el suelo definitivo del ciclo: en diciembre de 2026 el precio volvería a marcar un mínimo más bajo, en 43.023 dólares.",
+    "title_en": "June Correction Low: $58,524",
+    "description_tooltip_en": "Bitcoin marks an intermediate low of $58,524, 53% below the October 2025 peak, before falling again in December.",
+    "description_full_en": "Historical context: On June 30, 2026, Bitcoin marked an intermediate low of $58,524, 53.1% below the all-time high of $124,728 recorded in October 2025.\n\nTechnical/economic significance: The drop was severe but not exceptional: previous Bitcoin corrections also exceeded 50%. The network kept its block pace and issuance remained predictable, with no intervention to support the price.\n\nLesson learned: The market bounced during the summer, but the June low was not the definitive cycle floor: in December 2026 the price would mark a lower low at $43,023.",
     "links": [
       {
         "text_es": "Datos históricos de precio (CoinGecko)",
@@ -978,6 +1000,89 @@
         "text_es": "Serie completa de precios (JSON)",
         "text_en": "Full price series (JSON)",
         "url": "https://bitcoin-history.vercel.app/bitcoin-price-history.json"
+      }
+    ]
+  },
+  {
+    "date": "2026-11-13",
+    "category": "Market",
+    "title_es": "Bitcoin cae bajo $68.000: liquidaciones por $1.600 millones",
+    "description_tooltip_es": "Una ola de ventas forzadas y la salida de dinero de los ETF borran las ganancias del verano; Bitcoin cierra en $68.236.",
+    "description_full_es": "Contexto histórico: El 13 de noviembre de 2026 Bitcoin cayó por debajo de los 68.000 dólares (cierre en 68.236 $), en una jornada con más de 1.600 millones de dólares en posiciones apalancadas liquidadas. El mercado venía de un máximo de 124.728 $ en octubre de 2025 y de un rebote veraniego que se estaba agotando.\n\nImportancia técnica/económica: Las salidas de los ETF de Bitcoin al contado y la reducción de la oferta de stablecoins dejaron menos demanda de compra; el apalancamiento amplificó la caída. El 20 de noviembre el precio cerraba ya por debajo de 60.000 dólares.\n\nLección aprendida: En los mercados bajistas, las liquidaciones forzadas convierten correcciones ordenadas en caídas abruptas. El precio puede tardar meses en reflejar un cambio de narrativa.",
+    "title_en": "Bitcoin Falls Below $68,000 as Liquidations Hit $1.6 Billion",
+    "description_tooltip_en": "A wave of forced selling and ETF outflows erase summer gains; Bitcoin closes at $68,236.",
+    "description_full_en": "Historical context: On November 13, 2026, Bitcoin fell below $68,000 (closing at $68,236) in a session that saw more than $1.6 billion in leveraged positions liquidated. The market was coming off a $124,728 peak in October 2025 and a summer rebound that was running out of steam.\n\nTechnical/economic significance: Outflows from spot Bitcoin ETFs and a shrinking stablecoin supply left less buying demand; leverage amplified the decline. By November 20 the price had closed below $60,000.\n\nLesson learned: In bear markets, forced liquidations turn orderly corrections into abrupt declines. Price can take months to reflect a change in narrative.",
+    "links": [
+      {
+        "text_es": "Bitcoin cae bajo $68.000 (News.Bitcoin.com)",
+        "text_en": "Bitcoin crashes below $68K (News.Bitcoin.com)",
+        "url": "https://news.bitcoin.com/market-updates/bitcoin-price-crashes-below-68k-as-crypto-liquidations-hit-1-6b/"
+      },
+      {
+        "text_es": "La caída de noviembre borra las ganancias del verano (News.Bitcoin.com)",
+        "text_en": "November rout erases summer gains (News.Bitcoin.com)",
+        "url": "https://news.bitcoin.com/market-updates/bitcoin-price-takes-a-beating-as-november-rout-erases-summer-gains/"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-02",
+    "category": "Security",
+    "title_es": "La advertencia post-cuántica desata el pánico vendedor",
+    "description_tooltip_es": "EE. UU. insta a acelerar la migración a criptografía resistente a la cuántica tras hallazgos de laboratorios de IA; Bitcoin cae un 26% en tres días.",
+    "description_full_es": "Contexto histórico: A finales de noviembre de 2026, Anthropic publicó trabajos sobre criptografía basada en retículos y el 2 de diciembre una advertencia de Estados Unidos sobre criptografía post-cuántica —junto con rumores sin respaldo sobre avances de la IA— desató fuertes ventas. Bitcoin pasó de unos 58.800 $ el día 2 a 43.023 $ el día 5, una caída del 26%.\n\nImportancia técnica/económica: OpenAI negó las afirmaciones sobre supuestos avances; los desarrolladores de Bitcoin priorizaron las firmas post-cuánticas (BIP 360, SHRINCS) con propuestas previstas para enero de 2027. La red siguió produciendo bloques con normalidad y la cadena no sufrió ningún compromiso.\n\nLección aprendida: Una narrativa de riesgo tecnológico puede mover el precio mucho antes de que exista una amenaza real. La respuesta de ingeniería —abierta y por fases— es la que termina importando.",
+    "title_en": "Post-Quantum Warning Triggers Seller Panic",
+    "description_tooltip_en": "The US urges faster migration to quantum-resistant cryptography after AI-lab findings; Bitcoin falls 26% in three days.",
+    "description_full_en": "Historical context: In late November 2026, Anthropic published work on lattice-based cryptography, and on December 2 a US advisory on post-quantum cryptography — together with unsubstantiated rumours about AI breakthroughs — triggered heavy selling. Bitcoin went from around $58,800 on the 2nd to $43,023 on the 5th, a 26% drop.\n\nTechnical/economic significance: OpenAI denied claims about supposed AI breakthroughs; Bitcoin developers made post-quantum signatures (BIP 360, SHRINCS) a top priority, with proposals targeted for January 2027. The network kept producing blocks normally and the chain was not compromised.\n\nLesson learned: A technology-risk narrative can move price long before a real threat exists. The engineering response — open and phased — is what ultimately matters.",
+    "links": [
+      {
+        "text_es": "Perspectivas de 21Shares para diciembre de 2026",
+        "text_en": "21Shares December 2026 outlook",
+        "url": "https://www.21shares.com/en-us/insights/bitcoin-outlook-december-2026"
+      },
+      {
+        "text_es": "El susto cuántico de diciembre (Rootstock Labs)",
+        "text_en": "The December quantum scare (Rootstock Labs)",
+        "url": "https://www.rootstocklabs.com/blog/bitcoin-forward-december-2026-the-quantum-scare/"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-05",
+    "category": "Market",
+    "title_es": "Nuevo mínimo del ciclo: cierre en $43.023",
+    "description_tooltip_es": "Bitcoin cierra en $43.023, un 65% por debajo del máximo de octubre de 2025 y su nivel más bajo desde 2024.",
+    "description_full_es": "Contexto histórico: El 5 de diciembre de 2026 Bitcoin cerró en 43.023 dólares tras llegar a marcar alrededor de 40.800 $ en el intradía. Suponía un 65,5% de caída desde el máximo histórico de 124.728 $ de octubre de 2025 y un 51,5% de descenso en lo que iba de año. Encadenaba así su segundo año natural consecutivo en negativo (2025 cerró con un -7,3%).\n\nImportancia técnica/económica: El mínimo coincidió con el pánico por la criptografía post-cuántica, salidas de los ETF y una Fed que volvió a subir tipos. La red, mientras tanto, mantuvo su ritmo de bloques y su emisión programada.\n\nLección aprendida: Las caídas superiores al 65% han sido raras pero no inéditas en Bitcoin (2022: -77%). El precio es volátil; la política monetaria del protocolo, predecible.",
+    "title_en": "New Cycle Low: $43,023 Close",
+    "description_tooltip_en": "Bitcoin closes at $43,023, 65% below the October 2025 peak and its lowest level since 2024.",
+    "description_full_en": "Historical context: On December 5, 2026, Bitcoin closed at $43,023 after touching roughly $40,800 intraday. That was 65.5% below the all-time high of $124,728 from October 2025 and a 51.5% decline year to date. It was also its second consecutive negative calendar year (2025 closed down 7.3%).\n\nTechnical/economic significance: The low coincided with the post-quantum cryptography panic, ETF outflows and a Fed that raised rates again. The network, meanwhile, kept its block pace and scheduled issuance.\n\nLesson learned: Drawdowns of more than 65% have been rare but not unprecedented in Bitcoin (2022: -77%). Price is volatile; the protocol's monetary policy is predictable.",
+    "links": [
+      {
+        "text_es": "Por qué Bitcoin cae el 5 de diciembre (Yahoo Finance)",
+        "text_en": "Why Bitcoin fell on December 5 (Yahoo Finance)",
+        "url": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-plunges-below-42-000-175720896.html"
+      },
+      {
+        "text_es": "Perspectivas de 21Shares para diciembre de 2026",
+        "text_en": "21Shares December 2026 outlook",
+        "url": "https://www.21shares.com/en-us/insights/bitcoin-outlook-december-2026"
+      }
+    ]
+  },
+  {
+    "date": "2026-12-09",
+    "category": "Regulation",
+    "title_es": "La Fed sube tipos: Bitcoin rebota a $50.000 y vuelve a caer",
+    "description_tooltip_es": "El rebote posterior al pánico se topa con una nueva subida de tipos de la Reserva Federal; Bitcoin cierra en $50.439 y retrocede en los días siguientes.",
+    "description_full_es": "Contexto histórico: Tras el mínimo del 5 de diciembre, Bitcoin rebotó por encima de 51.000 $ a la espera de la reunión de la Reserva Federal del 9 de diciembre de 2026. El banco central volvió a subir los tipos de interés y el precio cerró esa jornada en 50.439 $, para caer de nuevo hasta 43.982 $ el 16 de diciembre.\n\nImportancia técnica/económica: Los ETF de Bitcoin al contado registraron una semana de entradas de 571 millones de dólares hasta el 11 de diciembre —tras seis semanas de salidas por 7.800 millones—, pero los reembolsos se reanudaron después de la decisión de la Fed. En lo que iba de diciembre el saldo neto seguía siendo negativo.\n\nLección aprendida: Aunque el detonante sea específico del sector —en este caso, el susto cuántico—, la política monetaria sigue marcando el tono del mercado a corto plazo.",
+    "title_en": "Fed Hikes Rates: Bitcoin Rebounds to $50,000 and Slips Again",
+    "description_tooltip_en": "The post-panic rebound runs into another Federal Reserve rate hike; Bitcoin closes at $50,439 and retreats in the following days.",
+    "description_full_en": "Historical context: After the December 5 low, Bitcoin rebounded above $51,000 ahead of the Federal Reserve meeting on December 9, 2026. The central bank raised interest rates again and the price closed that session at $50,439, before falling back to $43,982 on December 16.\n\nTechnical/economic significance: Spot Bitcoin ETFs saw $571 million of inflows in the week to December 11 — after six weeks of outflows totalling $7.8 billion — but redemptions resumed after the Fed decision. Net flows for December remained negative.\n\nLesson learned: Even when the trigger is sector-specific — in this case, the quantum scare — monetary policy still sets the tone for the market in the short term.",
+    "links": [
+      {
+        "text_es": "Bitcoin Forward de diciembre de 2026 (Rootstock Labs)",
+        "text_en": "Bitcoin Forward December 2026 (Rootstock Labs)",
+        "url": "https://www.rootstocklabs.com/blog/bitcoin-forward-december-2026-the-quantum-scare/"
       }
     ]
   }

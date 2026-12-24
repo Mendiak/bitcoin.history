@@ -1,7 +1,6 @@
 import * as d3 from 'd3';
 import { state } from './state.js';
 import { getTranslation } from './i18n.js';
-import { renderIcons } from './icons.js';
 
 export function calculateStats(priceData, livePrice = null) {
     if (!priceData || !priceData.prices) return { ath: 0, athDate: null, currentPrice: 0, daysSinceGenesis: 0 };
@@ -42,35 +41,30 @@ export function renderStats(stats, containerId) {
     const athDate = stats.athDate ? formatDate(stats.athDate) : '';
 
     container.innerHTML = `
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-12 py-12 border-b border-border/20">
-            <div class="flex flex-col gap-2">
-                <div class="flex items-center gap-2">
-                    <i data-lucide="trending-up" class="w-2.5 h-2.5 text-bitcoin-orange opacity-40"></i>
-                    <span class="editorial-label text-[10px]">${getTranslation('statATH')}</span>
-                </div>
-                <span class="text-xs uppercase tracking-widest font-heading font-medium">${getTranslation('statATHSub')}</span>
-                <p class="text-4xl font-mono font-bold tracking-tighter text-bitcoin-orange mt-2">${d3.format('$,.0f')(stats.ath)}</p>
-                ${athDate ? `<span class="text-[10px] font-mono uppercase tracking-[0.15em] text-muted-foreground">${athDate}</span>` : ''}
+        <div class="grid grid-cols-1 gap-8 border-b border-border py-10 sm:grid-cols-3 sm:gap-10">
+            <div>
+                <p class="editorial-label mb-3">${getTranslation('statATHSub')}</p>
+                <p class="font-mono text-3xl font-semibold tracking-tight text-bitcoin-orange sm:text-4xl">${d3.format('$,.0f')(stats.ath)}</p>
+                ${athDate ? `<p class="mt-2 text-sm text-muted-foreground">${athDate}</p>` : ''}
             </div>
-            <div class="flex flex-col gap-2 border-l border-border/10 pl-12">
-                <div class="flex items-center gap-2">
-                    <i data-lucide="clock" class="w-2.5 h-2.5 opacity-40"></i>
-                    <span class="editorial-label text-[10px]">${getTranslation('statDaysGenesis')}</span>
-                </div>
-                <span class="text-xs uppercase tracking-widest font-heading font-medium">${getTranslation('statDaysGenesisSub')}</span>
-                <p class="text-4xl font-mono font-bold tracking-tighter mt-2">${formatDayCount(stats.daysSinceGenesis)} <span class="text-xs font-heading uppercase tracking-widest opacity-60 ml-2">${getTranslation('statDaysUnit')}</span></p>
+            <div>
+                <p class="editorial-label mb-3">${getTranslation('statDaysGenesisSub')}</p>
+                <p class="font-mono text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+                    ${formatDayCount(stats.daysSinceGenesis)}
+                    <span class="ml-1 font-sans text-base font-normal text-muted-foreground">${getTranslation('statDaysUnit')}</span>
+                </p>
             </div>
-            <div class="flex flex-col gap-2 border-l border-border/10 pl-12">
-                <div class="flex items-center gap-2">
-                    <i data-lucide="dollar-sign" class="w-2.5 h-2.5 opacity-40"></i>
-                    <span class="editorial-label text-[10px]">${getTranslation('statCurrentPrice')}</span>
-                    ${stats.isLive ? '<span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span>' : ''}
-                </div>
-                <span class="text-xs uppercase tracking-widest font-heading font-medium">${getTranslation('statCurrentPriceSub')}</span>
-                <p class="text-4xl font-mono font-bold tracking-tighter mt-2">${d3.format('$,.2f')(stats.currentPrice)}</p>
+            <div>
+                <p class="editorial-label mb-3 flex items-center gap-2">
+                    ${getTranslation('statCurrentPriceSub')}
+                    ${
+                        stats.isLive
+                            ? `<span class="inline-flex items-center gap-1.5 text-xs font-normal text-muted-foreground"><span class="h-1.5 w-1.5 rounded-full bg-green-500" aria-hidden="true"></span><span class="sr-only">${state.lang === 'es' ? 'En vivo' : 'Live'}</span></span>`
+                            : ''
+                    }
+                </p>
+                <p class="font-mono text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">${d3.format('$,.2f')(stats.currentPrice)}</p>
             </div>
         </div>
     `;
-
-    renderIcons();
 }

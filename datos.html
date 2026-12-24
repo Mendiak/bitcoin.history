@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="color-scheme" content="light dark" />
+        <script>
+            // Solo para evitar el flash (FOUC) antes de que cargue el módulo JS
+            try {
+                var storedTheme = localStorage.getItem('theme');
+                var theme =
+                    storedTheme === 'light' || storedTheme === 'dark'
+                        ? storedTheme
+                        : matchMedia('(prefers-color-scheme: dark)').matches
+                          ? 'dark'
+                          : 'light';
+                document.documentElement.setAttribute('data-bs-theme', theme);
+                if (storedTheme) document.querySelector('meta[name="color-scheme"]').content = storedTheme;
+            } catch (e) {}
+        </script>
+        <title>Datos y metodología del gráfico de Bitcoin | Bitcoin History</title>
+        <meta
+            name="description"
+            id="meta-description"
+            content="De dónde salen los precios y los 61 eventos del gráfico de Bitcoin: fuentes, actualización diaria, cálculo del impacto y limitaciones."
+        />
+        <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+        <meta name="author" content="Mikel Aramendia" />
+        <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)" data-theme="dark" />
+        <meta name="theme-color" content="#fbfaf9" media="(prefers-color-scheme: light)" data-theme="light" />
+        <link rel="canonical" href="https://bitcoin-history.vercel.app/datos.html" />
+        <link rel="alternate" hreflang="es" href="https://bitcoin-history.vercel.app/datos.html" />
+        <link rel="alternate" hreflang="en" href="https://bitcoin-history.vercel.app/en/data.html" />
+        <link rel="alternate" hreflang="x-default" href="https://bitcoin-history.vercel.app/datos.html" />
+
+        <!-- Google tag (gtag.js) -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-TT8LDGJ0T6"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() {
+                dataLayer.push(arguments);
+            }
+            gtag('js', new Date());
+            gtag('config', 'G-TT8LDGJ0T6');
+        </script>
+
+        <meta property="og:type" content="article" />
+        <meta property="og:site_name" content="Bitcoin History" />
+        <meta property="og:locale" id="og-locale" content="es_ES" />
+        <meta property="og:locale:alternate" id="og-locale-alt" content="en_US" />
+        <meta property="og:url" content="https://bitcoin-history.vercel.app/datos.html" />
+        <meta
+            property="og:title"
+            id="og-title"
+            content="Datos y metodología del gráfico de Bitcoin | Bitcoin History"
+        />
+        <meta
+            property="og:description"
+            id="og-description"
+            content="De dónde salen los precios y los 61 eventos del gráfico de Bitcoin: fuentes, actualización diaria, cálculo del impacto y limitaciones."
+        />
+        <meta property="og:image" content="https://bitcoin-history.vercel.app/assets/images/screenshot.png" />
+        <meta property="og:image:type" content="image/png" />
+        <meta property="og:image:alt" content="Gráfico del precio de Bitcoin y su cronología de eventos" />
+        <meta property="og:image:width" content="1179" />
+        <meta property="og:image:height" content="914" />
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:url" content="https://bitcoin-history.vercel.app/datos.html" />
+        <meta
+            name="twitter:title"
+            id="twitter-title"
+            content="Datos y metodología del gráfico de Bitcoin | Bitcoin History"
+        />
+        <meta
+            name="twitter:description"
+            id="twitter-description"
+            content="De dónde salen los precios y los 61 eventos del gráfico de Bitcoin: fuentes, actualización diaria, cálculo del impacto y limitaciones."
+        />
+        <meta name="twitter:image" content="https://bitcoin-history.vercel.app/assets/images/screenshot.png" />
+        <meta name="twitter:image:alt" content="Gráfico del precio de Bitcoin y su cronología de eventos" />
+
+        <script type="application/ld+json" id="data-structured-data">
+            {
+                "@context": "https://schema.org",
+                "@graph": [
+                    {
+                        "@type": "Article",
+                        "headline": "De dónde salen los datos del gráfico de Bitcoin",
+                        "description": "De dónde salen los precios y los 61 eventos del gráfico de Bitcoin: fuentes, actualización diaria, cálculo del impacto y limitaciones.",
+                        "inLanguage": ["es", "en"],
+                        "image": "https://bitcoin-history.vercel.app/assets/images/screenshot.png",
+                        "mainEntityOfPage": "https://bitcoin-history.vercel.app/datos.html",
+                        "datePublished": "2026-12-24",
+                        "dateModified": "2026-12-24",
+                        "keywords": [
+                            "Bitcoin price data",
+                            "Bitcoin dataset",
+                            "methodology",
+                            "data sources",
+                            "Bitcoin historical events"
+                        ],
+                        "author": {
+                            "@type": "Person",
+                            "name": "Mikel Aramendia",
+                            "url": "https://mendiak.github.io/portfolio/"
+                        },
+                        "publisher": {
+                            "@type": "Person",
+                            "name": "Mikel Aramendia",
+                            "url": "https://mendiak.github.io/portfolio/"
+                        },
+                        "about": { "@type": "Thing", "name": "Bitcoin price history data" },
+                        "isPartOf": { "@id": "https://bitcoin-history.vercel.app/#website" }
+                    },
+                    {
+                        "@type": "Dataset",
+                        "@id": "https://bitcoin-history.vercel.app/datos.html#dataset",
+                        "name": "Precio histórico de Bitcoin (2010–2026)",
+                        "description": "Serie diaria del precio de cierre de Bitcoin en dólares estadounidenses desde el 17 de julio de 2010 hasta el 24 de diciembre de 2026, junto con más de 60 eventos históricos documentados y 15 ciclos de mercado.",
+                        "url": "https://bitcoin-history.vercel.app/bitcoin-price-history.json",
+                        "creator": {
+                            "@type": "Person",
+                            "name": "Mikel Aramendia",
+                            "url": "https://mendiak.github.io/portfolio/"
+                        },
+                        "license": "https://github.com/Mendiak/bitcoin.history/blob/main/LICENSE",
+                        "isAccessibleForFree": true,
+                        "dateModified": "2026-12-24",
+                        "temporalCoverage": "2010-07-17/2026-12-24",
+                        "spatialCoverage": "Global",
+                        "variableMeasured": "BTC/USD daily close price",
+                        "keywords": ["Bitcoin", "BTC", "price history", "halving", "market cycles"],
+                        "distribution": [
+                            {
+                                "@type": "DataDownload",
+                                "encodingFormat": "application/json",
+                                "contentUrl": "https://bitcoin-history.vercel.app/bitcoin-price-history.json"
+                            },
+                            {
+                                "@type": "DataDownload",
+                                "encodingFormat": "application/json",
+                                "contentUrl": "https://bitcoin-history.vercel.app/events.json"
+                            },
+                            {
+                                "@type": "DataDownload",
+                                "encodingFormat": "application/json",
+                                "contentUrl": "https://bitcoin-history.vercel.app/market-cycles.json"
+                            }
+                        ]
+                    },
+                    {
+                        "@type": "BreadcrumbList",
+                        "itemListElement": [
+                            {
+                                "@type": "ListItem",
+                                "position": 1,
+                                "name": "Bitcoin History",
+                                "item": "https://bitcoin-history.vercel.app/"
+                            },
+                            {
+                                "@type": "ListItem",
+                                "position": 2,
+                                "name": "Datos y metodología",
+                                "item": "https://bitcoin-history.vercel.app/datos.html"
+                            }
+                        ]
+                    }
+                ]
+            }
+        </script>
+        <link rel="icon" type="image/png" href="assets/favicon.png" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
+    </head>
+
+    <body id="top" class="selection:bg-bitcoin-orange/30" data-page="data">
+        <div class="max-w-6xl mx-auto px-6 sm:px-10 lg:px-16 py-10 sm:py-14 relative min-h-screen">
+            <header class="mb-10">
+                <div id="top-right-controls" class="w-full flex items-center justify-end gap-4 z-50 mb-12">
+                    <div class="flex items-center gap-2 sm:gap-4">
+                        <div class="flex items-center gap-1" role="group" aria-label="Idioma / Language">
+                            <button class="lang-btn" id="lang-es" type="button" lang="es">ES</button>
+                            <button class="lang-btn" id="lang-en" type="button" lang="en">EN</button>
+                        </div>
+                        <button
+                            id="theme-toggle"
+                            type="button"
+                            class="inline-flex h-9 w-9 items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
+                            data-i18n-title="theme"
+                            title="Cambiar Tema"
+                            aria-label="Cambiar Tema"
+                        >
+                            <i data-lucide="sun" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <nav class="mb-10" aria-label="Migas de pan">
+                    <a
+                        href="/"
+                        class="group inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+                    >
+                        <i
+                            data-lucide="arrow-left"
+                            class="w-4 h-4 group-hover:-translate-x-0.5 transition-transform"
+                        ></i>
+                        <span data-i18n-key="backToMain">Volver al gráfico principal</span>
+                    </a>
+                </nav>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end">
+                    <div class="lg:col-span-8">
+                        <p class="editorial-label text-bitcoin-orange mb-3" data-i18n-key="dataLabel">Metodología</p>
+                        <h1
+                            class="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.05] animate-editorial-fade"
+                            data-i18n-key="dataTitle"
+                        >
+                            De dónde salen los datos
+                        </h1>
+                    </div>
+                    <div class="lg:col-span-4 lg:pb-1">
+                        <p class="text-base leading-relaxed text-muted-foreground" data-i18n-key="dataSubtitle">
+                            Las fuentes, las reglas y los límites del gráfico, para que puedas comprobar cada cifra
+                            antes de citarla.
+                        </p>
+                    </div>
+                </div>
+            </header>
+
+            <main>
+                <section class="grid grid-cols-2 lg:grid-cols-4 gap-6 py-8 border-y border-border" aria-label="Cifras de la serie">
+                    <div class="flex min-w-0 flex-col gap-1">
+                        <span class="editorial-label" data-i18n-key="dataStatStart">Inicio de la serie</span>
+                        <span id="data-stat-start" class="font-mono text-2xl font-semibold tracking-tight">17 jul 2010</span>
+                    </div>
+                    <div class="flex min-w-0 flex-col gap-1">
+                        <span class="editorial-label" data-i18n-key="dataStatCloses">Cierres diarios</span>
+                        <span id="data-stat-closes" class="font-mono text-2xl font-semibold tracking-tight">5.993</span>
+                    </div>
+                    <div class="flex min-w-0 flex-col gap-1">
+                        <span class="editorial-label" data-i18n-key="dataStatEvents">Eventos con fuentes</span>
+                        <span id="data-stat-events" class="font-mono text-2xl font-semibold tracking-tight">61</span>
+                    </div>
+                    <div class="flex min-w-0 flex-col gap-1">
+                        <span class="editorial-label" data-i18n-key="dataStatUpdate">Actualización</span>
+                        <span class="font-mono text-2xl font-semibold tracking-tight" data-i18n-key="dataStatUpdateValue">Diaria</span>
+                    </div>
+                </section>
+
+                <div class="mt-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
+                    <div class="lg:col-span-7 space-y-12">
+                        <section>
+                            <p class="editorial-label text-bitcoin-orange mb-3">01</p>
+                            <h2
+                                class="font-heading text-2xl sm:text-3xl font-semibold tracking-tight mb-4"
+                                data-i18n-key="dataPriceTitle"
+                            >
+                                La serie de precios
+                            </h2>
+                            <p
+                                class="text-[15px] sm:text-base leading-relaxed text-muted-foreground"
+                                data-i18n-key="dataPriceText"
+                            >
+                                La serie empieza el 17 de julio de 2010 y llega hasta la última vela diaria cerrada.
+                                Reúne más de 5.900 cierres diarios en dólares estadounidenses: Kaggle y Bitcoinity para
+                                el histórico y velas diarias de Coinbase para los días nuevos. Un flujo de GitHub
+                                Actions se ejecuta cada día a las 03:17 UTC, añade los días que faltan y solo publica si
+                                la serie cambia. Los precios son nominales, no ajustados por inflación, y usan el
+                                cierre diario en UTC.
+                            </p>
+                        </section>
+
+                        <section>
+                            <p class="editorial-label text-bitcoin-orange mb-3">02</p>
+                            <h2
+                                class="font-heading text-2xl sm:text-3xl font-semibold tracking-tight mb-4"
+                                data-i18n-key="dataEventsTitle"
+                            >
+                                Los eventos, uno a uno
+                            </h2>
+                            <p
+                                class="text-[15px] sm:text-base leading-relaxed text-muted-foreground"
+                                data-i18n-key="dataEventsText"
+                            >
+                                Cada hito está fechado, asignado a una de seis categorías (tecnología, mercado,
+                                adopción, regulación, seguridad y halving) y descrito en español e inglés. Todos
+                                enlazan a sus fuentes. Los eventos anteriores al primer precio de la serie se muestran
+                                sobre una línea punteada: sirven de contexto, no son cotizaciones reales.
+                            </p>
+                        </section>
+
+                        <section>
+                            <p class="editorial-label text-bitcoin-orange mb-3">03</p>
+                            <h2
+                                class="font-heading text-2xl sm:text-3xl font-semibold tracking-tight mb-4"
+                                data-i18n-key="dataImpactTitle"
+                            >
+                                Cómo se calcula el impacto
+                            </h2>
+                            <p
+                                class="text-[15px] sm:text-base leading-relaxed text-muted-foreground"
+                                data-i18n-key="dataImpactText"
+                            >
+                                Para cada evento se compara el precio en la fecha del evento con el precio 30, 90 y
+                                365 días después, cuando hay datos suficientes. Son variaciones descriptivas: un evento
+                                puede coincidir con una subida y no ser su causa. El aviso aparece también en el propio
+                                modal de cada evento.
+                            </p>
+                        </section>
+                    </div>
+
+                    <aside class="lg:col-span-5 lg:border-l lg:border-border lg:pl-10 space-y-12">
+                        <section>
+                            <p class="editorial-label text-bitcoin-orange mb-3">04</p>
+                            <h2
+                                class="font-heading text-2xl sm:text-3xl font-semibold tracking-tight mb-4"
+                                data-i18n-key="dataHowToTitle"
+                            >
+                                Cómo leer el gráfico
+                            </h2>
+                            <p
+                                class="text-[15px] sm:text-base leading-relaxed text-muted-foreground"
+                                data-i18n-key="dataHowToText"
+                            >
+                                La escala logarítmica es la vista por defecto porque muestra los mismos porcentajes
+                                con la misma altura: pasar de 0,05 a 1 dólar se ve igual que pasar de 10.000 a
+                                200.000. El gráfico inferior sirve para hacer zoom arrastrando; los filtros ocultan
+                                categorías de eventos sin tocar el precio; y al pasar el cursor por cualquier punto se
+                                ve el precio, el ciclo de mercado activo y qué se podía comprar con 1 BTC.
+                            </p>
+                        </section>
+
+                        <section>
+                            <p class="editorial-label text-bitcoin-orange mb-3">05</p>
+                            <h2
+                                class="font-heading text-2xl sm:text-3xl font-semibold tracking-tight mb-4"
+                                data-i18n-key="dataDownloadTitle"
+                            >
+                                Descargar y citar
+                            </h2>
+                            <p
+                                class="text-[15px] sm:text-base leading-relaxed text-muted-foreground mb-4"
+                                data-i18n-key="dataDownloadText"
+                            >
+                                Los datos son abiertos. Puedes enlazar o descargar la serie de precios, los eventos y
+                                los ciclos de mercado directamente:
+                            </p>
+                            <ul class="space-y-2 text-sm font-medium">
+                                <li>
+                                    <a
+                                        href="/bitcoin-price-history.json"
+                                        class="inline-flex items-center gap-2 underline underline-offset-4 decoration-border hover:text-bitcoin-orange hover:decoration-bitcoin-orange transition-colors"
+                                        data-i18n-key="dataDownloadPrices"
+                                        >Serie de precios (JSON)</a
+                                    >
+                                </li>
+                                <li>
+                                    <a
+                                        href="/events.json"
+                                        class="inline-flex items-center gap-2 underline underline-offset-4 decoration-border hover:text-bitcoin-orange hover:decoration-bitcoin-orange transition-colors"
+                                        data-i18n-key="dataDownloadEvents"
+                                        >Eventos (JSON)</a
+                                    >
+                                </li>
+                                <li>
+                                    <a
+                                        href="/market-cycles.json"
+                                        class="inline-flex items-center gap-2 underline underline-offset-4 decoration-border hover:text-bitcoin-orange hover:decoration-bitcoin-orange transition-colors"
+                                        data-i18n-key="dataDownloadCycles"
+                                        >Ciclos de mercado (JSON)</a
+                                    >
+                                </li>
+                            </ul>
+                            <p class="mt-4 text-sm leading-relaxed text-muted-foreground" data-i18n-key="dataLicenseText">
+                                Licencia del código y los datos: consulta el repositorio en GitHub.
+                            </p>
+                            <a
+                                href="https://github.com/Mendiak/bitcoin.history"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="mt-2 inline-flex items-center gap-2 text-sm font-medium underline underline-offset-4 decoration-border hover:text-bitcoin-orange hover:decoration-bitcoin-orange transition-colors"
+                                data-i18n-key="footerSourceCode"
+                                >Código Fuente</a
+                            >
+                        </section>
+
+                        <section>
+                            <p class="editorial-label text-bitcoin-orange mb-3">06</p>
+                            <h2
+                                class="font-heading text-2xl sm:text-3xl font-semibold tracking-tight mb-4"
+                                data-i18n-key="dataCorrectionsTitle"
+                            >
+                                Correcciones y fuentes
+                            </h2>
+                            <p
+                                class="text-[15px] sm:text-base leading-relaxed text-muted-foreground mb-4"
+                                data-i18n-key="dataCorrectionsText"
+                            >
+                                Si detectas un dato erróneo o una fuente rota, abre una incidencia en el repositorio.
+                                Cada corrección se revisa contra la fuente original antes de publicarse.
+                            </p>
+                            <a
+                                href="https://github.com/Mendiak/bitcoin.history/issues"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="inline-flex items-center gap-2 text-sm font-medium underline underline-offset-4 decoration-border hover:text-bitcoin-orange hover:decoration-bitcoin-orange transition-colors"
+                                data-i18n-key="dataCorrectionsLink"
+                                >Abrir una incidencia en GitHub</a
+                            >
+                        </section>
+                    </aside>
+                </div>
+
+                <!-- Vuelta al gráfico -->
+                <div class="mt-20 pt-10 pb-4 border-t border-border flex flex-col sm:flex-row sm:items-end justify-between gap-8">
+                    <div>
+                        <p class="editorial-label text-bitcoin-orange mb-3" data-i18n-key="chartSectionLabel">
+                            Gráfico
+                        </p>
+                        <p
+                            class="text-editorial-section font-heading font-semibold tracking-tight mb-2"
+                            data-i18n-key="backToChartTitle"
+                        >
+                            Vuelve al gráfico
+                        </p>
+                        <p class="text-base text-muted-foreground max-w-xl" data-i18n-key="backToChartDescription">
+                            Explora la serie completa de precios y los eventos que marcaron cada ciclo.
+                        </p>
+                    </div>
+                    <a
+                        href="/"
+                        class="group inline-flex h-12 items-center gap-3 px-6 bg-foreground text-background hover:bg-bitcoin-orange hover:text-[#160d02] transition-colors flex-shrink-0"
+                    >
+                        <i data-lucide="arrow-left" class="w-4 h-4 group-hover:-translate-x-0.5 transition-transform"></i>
+                        <span class="text-sm font-medium" data-i18n-key="backToChartCta">Ver el gráfico completo</span>
+                    </a>
+                </div>
+            </main>
+
+            <!-- Footer -->
+            <footer id="site-footer" class="mt-0 border-t border-border pb-10 pt-12" aria-label="Pie de página"></footer>
+        </div>
+
+        <!-- Modal de Glosario (dialog nativo) -->
+        <dialog
+            id="glossaryModal"
+            closedby="any"
+            aria-labelledby="glossaryModalLabel"
+            class="modal-dialog m-auto w-[calc(100%-2rem)] max-w-3xl border-0 bg-transparent p-0 text-left text-foreground"
+        >
+            <div class="flex max-h-[calc(100dvh-2rem)] flex-col overflow-hidden border border-border bg-card text-left">
+                <div class="flex items-center justify-between gap-4 border-b border-border px-6 py-5">
+                    <h2
+                        id="glossaryModalLabel"
+                        class="text-xl font-semibold tracking-tight sm:text-2xl"
+                        data-i18n-key="glossaryTitle"
+                    >
+                        Glosario de Conceptos
+                    </h2>
+                    <button
+                        type="button"
+                        data-modal-close
+                        aria-label="Cerrar"
+                        data-i18n-title="modalClose"
+                        class="-mr-2 inline-flex h-10 w-10 flex-shrink-0 items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
+                    >
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+                <div id="glossaryModalBody" class="min-h-0 overflow-y-auto px-6 py-6"></div>
+                <div class="flex justify-end border-t border-border px-6 py-4">
+                    <button
+                        type="button"
+                        data-modal-close
+                        class="inline-flex h-11 items-center justify-center border border-border px-5 text-sm font-medium text-foreground hover:border-foreground/40 hover:bg-muted transition-colors"
+                        data-i18n-key="modalClose"
+                    >
+                        Cerrar
+                    </button>
+                </div>
+            </div>
+        </dialog>
+
+        <script type="module" src="/src/datos-main.js"></script>
+    </body>
+</html>

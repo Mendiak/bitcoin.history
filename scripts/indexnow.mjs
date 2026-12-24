@@ -8,7 +8,12 @@
 
 const HOST = 'bitcoin-history.vercel.app';
 const KEY = '949ccd040be5de489ea82b3d66610686';
-const URLS = [`https://${HOST}/`, `https://${HOST}/halving.html`];
+const URLS = [
+    `https://${HOST}/`,
+    `https://${HOST}/halving.html`,
+    `https://${HOST}/ciclos.html`,
+    `https://${HOST}/datos.html`,
+];
 
 const response = await fetch('https://api.indexnow.org/indexnow', {
     method: 'POST',

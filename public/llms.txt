@@ -1,18 +1,42 @@
 # Bitcoin History
 
-Interactive archive of Bitcoin's price history (2010–present) mapped against the key technological, regulatory and market events that shaped the network.
+Interactive archive of Bitcoin's price history (2010-07-17 to 2026-12-24) mapped against the key technological, regulatory and market events that shaped the network. Bilingual Spanish/English.
 
 ## Pages
 
 - `/` — Interactive price chart with event timeline, category filters and per-event price impact.
 - `/halving.html` — Explainer of the halving mechanism and Bitcoin's emission curve.
+- `/datos.html` (ES) · `/en/data.html` (EN) — Dataset summary, methodology, limitations and downloads.
+- `/ciclos.html` (ES) · `/en/cycles.html` (EN) — The 15 bull and bear market cycles, with dates, duration and change.
+- Yearly price pages with chart, monthly table, events and FAQ:
+- `/precio-bitcoin-2010.html` (ES) · `/en/bitcoin-price-2010.html` (EN)
+- `/precio-bitcoin-2011.html` (ES) · `/en/bitcoin-price-2011.html` (EN)
+- `/precio-bitcoin-2012.html` (ES) · `/en/bitcoin-price-2012.html` (EN)
+- `/precio-bitcoin-2013.html` (ES) · `/en/bitcoin-price-2013.html` (EN)
+- `/precio-bitcoin-2014.html` (ES) · `/en/bitcoin-price-2014.html` (EN)
+- `/precio-bitcoin-2015.html` (ES) · `/en/bitcoin-price-2015.html` (EN)
+- `/precio-bitcoin-2016.html` (ES) · `/en/bitcoin-price-2016.html` (EN)
+- `/precio-bitcoin-2017.html` (ES) · `/en/bitcoin-price-2017.html` (EN)
+- `/precio-bitcoin-2018.html` (ES) · `/en/bitcoin-price-2018.html` (EN)
+- `/precio-bitcoin-2019.html` (ES) · `/en/bitcoin-price-2019.html` (EN)
+- `/precio-bitcoin-2020.html` (ES) · `/en/bitcoin-price-2020.html` (EN)
+- `/precio-bitcoin-2021.html` (ES) · `/en/bitcoin-price-2021.html` (EN)
+- `/precio-bitcoin-2022.html` (ES) · `/en/bitcoin-price-2022.html` (EN)
+- `/precio-bitcoin-2023.html` (ES) · `/en/bitcoin-price-2023.html` (EN)
+- `/precio-bitcoin-2024.html` (ES) · `/en/bitcoin-price-2024.html` (EN)
+- `/precio-bitcoin-2025.html` (ES) · `/en/bitcoin-price-2025.html` (EN)
+- `/precio-bitcoin-2026.html` (ES) · `/en/bitcoin-price-2026.html` (EN)
 
 ## Data
 
-- Price series: daily BTC/USD from 2010-07-17 to 2026-10-26, sourced from Kaggle, Bitcoinity and Coinbase (daily cron update).
-- Event dataset: 56 documented milestones with category, date and bilingual descriptions, each with sources.
+- Price series: 5993 daily BTC/USD closes from 2010-07-17 to 2026-12-24, sourced from Kaggle, Bitcoinity and Coinbase (daily cron update at 03:17 UTC). Raw JSON: `/bitcoin-price-history.json`.
+- Event dataset: 61 documented milestones with category, date and bilingual descriptions, each with sources: `/events.json`.
+- Market cycles: 15 curated phases: `/market-cycles.json`.
+- Full index: `/sitemap.xml`.
 
 ## Notes
 
 - Prices are nominal USD, not inflation-adjusted.
+- The newest daily close may be revised until the UTC day closes.
 - Event impact figures show price change at +30, +90 and +365 days; correlation is not causation.
+- Licence: ISC. Author: Mikel Aramendia (https://mendiak.github.io/portfolio/).

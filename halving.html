@@ -1,42 +1,73 @@
 <!doctype html>
-<html lang="es" data-bs-theme="dark">
+<html lang="es">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="color-scheme" content="light dark" />
+        <script>
+            // Solo para evitar el flash (FOUC) antes de que cargue el módulo JS
+            try {
+                var storedTheme = localStorage.getItem('theme');
+                var theme =
+                    storedTheme === 'light' || storedTheme === 'dark'
+                        ? storedTheme
+                        : matchMedia('(prefers-color-scheme: dark)').matches
+                          ? 'dark'
+                          : 'light';
+                document.documentElement.setAttribute('data-bs-theme', theme);
+                if (storedTheme) document.querySelector('meta[name="color-scheme"]').content = storedTheme;
+            } catch (e) {}
+        </script>
         <title>Halving de Bitcoin: qué es y cuándo ocurre | Bitcoin History</title>
         <meta
             name="description"
-            content="Entiende el mecanismo de escasez de Bitcoin: cómo funciona el halving, la curva de emisión y por qué cada cuatro años se reduce la recompensa de bloque."
+            id="meta-description"
+            content="Qué es el halving de Bitcoin, cuándo ocurre y cómo reduce la recompensa de los mineros: fechas, cifras y la curva de emisión hasta 2140."
         />
         <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
         <meta name="author" content="Mikel Aramendia" />
-        <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)" />
-        <meta name="theme-color" content="#fbfaf9" media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)" data-theme="dark" />
+        <meta name="theme-color" content="#fbfaf9" media="(prefers-color-scheme: light)" data-theme="light" />
         <link rel="canonical" href="https://bitcoin-history.vercel.app/halving.html" />
+
+        <!-- Google tag (gtag.js) -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-TT8LDGJ0T6"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() {
+                dataLayer.push(arguments);
+            }
+            gtag('js', new Date());
+            gtag('config', 'G-TT8LDGJ0T6');
+        </script>
 
         <meta property="og:type" content="article" />
         <meta property="og:site_name" content="Bitcoin History" />
-        <meta property="og:locale" content="es_ES" />
-        <meta property="og:locale:alternate" content="en_US" />
+        <meta property="og:locale" id="og-locale" content="es_ES" />
+        <meta property="og:locale:alternate" id="og-locale-alt" content="en_US" />
         <meta property="og:url" content="https://bitcoin-history.vercel.app/halving.html" />
-        <meta property="og:title" content="Halving de Bitcoin: qué es y cuándo ocurre" />
+        <meta property="og:title" id="og-title" content="Halving de Bitcoin: qué es y cuándo ocurre | Bitcoin History" />
         <meta
             property="og:description"
-            content="Cómo funciona el halving, la curva de emisión y por qué cada cuatro años se reduce la recompensa de bloque."
+            id="og-description"
+            content="Qué es el halving de Bitcoin, cuándo ocurre y cómo reduce la recompensa de los mineros: fechas, cifras y la curva de emisión hasta 2140."
         />
         <meta property="og:image" content="https://bitcoin-history.vercel.app/assets/images/screenshot.png" />
+        <meta property="og:image:type" content="image/png" />
         <meta property="og:image:alt" content="Curva de emisión de Bitcoin y ciclos de halving" />
         <meta property="og:image:width" content="1179" />
         <meta property="og:image:height" content="914" />
 
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:url" content="https://bitcoin-history.vercel.app/halving.html" />
-        <meta name="twitter:title" content="Halving de Bitcoin: qué es y cuándo ocurre" />
+        <meta name="twitter:title" id="twitter-title" content="Halving de Bitcoin: qué es y cuándo ocurre | Bitcoin History" />
         <meta
             name="twitter:description"
-            content="Cómo funciona el halving, la curva de emisión y por qué cada cuatro años se reduce la recompensa de bloque."
+            id="twitter-description"
+            content="Qué es el halving de Bitcoin, cuándo ocurre y cómo reduce la recompensa de los mineros: fechas, cifras y la curva de emisión hasta 2140."
         />
         <meta name="twitter:image" content="https://bitcoin-history.vercel.app/assets/images/screenshot.png" />
+        <meta name="twitter:image:alt" content="Curva de emisión de Bitcoin y ciclos de halving" />
 
         <script type="application/ld+json">
             {
@@ -45,10 +76,13 @@
                     {
                         "@type": "Article",
                         "headline": "Halving de Bitcoin: qué es y cuándo ocurre",
-                        "description": "Cómo funciona el halving, la curva de emisión y por qué cada cuatro años se reduce la recompensa de bloque.",
-                        "inLanguage": "es",
+                        "description": "Qué es el halving de Bitcoin, cuándo ocurre y cómo reduce la recompensa de los mineros: fechas, cifras y la curva de emisión hasta 2140.",
+                        "inLanguage": ["es", "en"],
                         "image": "https://bitcoin-history.vercel.app/assets/images/screenshot.png",
                         "mainEntityOfPage": "https://bitcoin-history.vercel.app/halving.html",
+                        "datePublished": "2026-10-26",
+                        "dateModified": "2026-12-24",
+                        "keywords": ["Bitcoin", "halving", "block reward", "Bitcoin emission", "21 million"],
                         "author": {
                             "@type": "Person",
                             "name": "Mikel Aramendia",
@@ -59,7 +93,8 @@
                             "name": "Mikel Aramendia",
                             "url": "https://mendiak.github.io/portfolio/"
                         },
-                        "about": { "@type": "Thing", "name": "Bitcoin halving" }
+                        "about": { "@type": "Thing", "name": "Bitcoin halving" },
+                        "isPartOf": { "@id": "https://bitcoin-history.vercel.app/#website" }
                     },
                     {
                         "@type": "BreadcrumbList",
@@ -85,98 +120,77 @@
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
-            href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap"
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
             rel="stylesheet"
         />
     </head>
 
-    <body class="selection:bg-bitcoin-orange/30" data-page="halving">
-        <div
-            class="max-w-6xl mx-auto px-6 sm:px-12 lg:px-16 py-12 relative border-x border-border/20 min-h-screen selection:bg-bitcoin-orange/20"
-        >
-            <header class="mb-32">
-                <div
-                    id="top-right-controls"
-                    class="w-full flex items-center justify-end gap-4 z-50 mb-8 pb-3 border-b border-border/20"
-                >
-                    <div class="flex items-center gap-6">
-                        <div class="flex items-center gap-2" role="group">
-                            <button
-                                class="text-[10px] font-mono tracking-tighter text-muted-foreground hover:text-foreground transition-colors"
-                                id="lang-es"
-                            >
-                                ES
-                            </button>
-                            <span class="text-[10px] font-mono opacity-40" aria-hidden="true">/</span>
-                            <button
-                                class="text-[10px] font-mono tracking-tighter text-muted-foreground hover:text-foreground transition-colors"
-                                id="lang-en"
-                            >
-                                EN
-                            </button>
+    <body id="top" class="selection:bg-bitcoin-orange/30" data-page="halving">
+                <div class="max-w-6xl mx-auto px-6 sm:px-10 lg:px-16 py-10 sm:py-14 relative min-h-screen">
+            <header class="mb-16 sm:mb-24">
+                <div id="top-right-controls" class="w-full flex items-center justify-end gap-4 z-50 mb-10">
+                    <div class="flex items-center gap-2 sm:gap-4">
+                        <div class="flex items-center gap-1" role="group" aria-label="Idioma / Language">
+                            <button class="lang-btn" id="lang-es" type="button" lang="es">ES</button>
+                            <button class="lang-btn" id="lang-en" type="button" lang="en">EN</button>
                         </div>
                         <button
                             id="theme-toggle"
-                            class="text-muted-foreground hover:text-foreground transition-colors"
+                            type="button"
+                            class="inline-flex h-9 w-9 items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
                             data-i18n-title="theme"
                             title="Cambiar Tema"
                             aria-label="Cambiar Tema"
                         >
-                            <i data-lucide="sun" class="w-3.5 h-3.5"></i>
+                            <i data-lucide="sun" class="w-4 h-4"></i>
                         </button>
                     </div>
                 </div>
 
-                <nav class="w-full mb-20">
+                <nav class="w-full mb-14 sm:mb-20" aria-label="Volver">
                     <a
-                        href="index.html"
-                        class="inline-flex items-center gap-4 text-xs font-mono uppercase tracking-[0.2em] text-foreground/60 hover:text-bitcoin-orange transition-all group"
+                        href="/"
+                        class="group inline-flex h-9 items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
                     >
-                        <div
-                            class="w-8 h-8 rounded-full border border-border/20 flex items-center justify-center group-hover:border-bitcoin-orange/40 group-hover:bg-bitcoin-orange/5 transition-all"
-                        >
-                            <i
-                                data-lucide="arrow-left"
-                                class="w-4 h-4 group-hover:-translate-x-1 transition-transform"
-                            ></i>
-                        </div>
-                        <span data-i18n-key="backToMain">Main Index</span>
+                        <i
+                            data-lucide="arrow-left"
+                            class="w-4 h-4 transition-transform group-hover:-translate-x-0.5"
+                            aria-hidden="true"
+                        ></i>
+                        <span data-i18n-key="backToMain">Volver al gráfico principal</span>
                     </a>
                 </nav>
 
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end">
                     <div class="lg:col-span-8">
-                        <div class="flex items-center gap-4 mb-8">
-                            <span class="editorial-label text-bitcoin-orange" data-i18n-key="scarcityEngine"
-                                >Scarcity Engine</span
-                            >
-                            <div class="h-[1px] bg-bitcoin-orange/20 grow"></div>
-                        </div>
+                        <p class="editorial-label text-bitcoin-orange mb-3" data-i18n-key="scarcityEngine">
+                            Motor de Escasez
+                        </p>
                         <h1
-                            class="text-6xl sm:text-8xl font-heading font-bold tracking-tighter leading-[0.85] mb-8 animate-editorial-fade"
+                            class="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.05] animate-editorial-fade"
                             data-i18n-key="halvingTitle"
                         >
-                            El Ciclo del Halving
+                            El halving de Bitcoin, explicado
                         </h1>
                     </div>
-                    <div class="lg:col-span-4 lg:pb-2">
+                    <div class="lg:col-span-4 lg:pb-1">
                         <p
-                            class="font-serif italic text-xl sm:text-2xl leading-tight text-muted-foreground"
+                            class="text-base sm:text-lg leading-relaxed text-muted-foreground"
                             data-i18n-key="halvingSubtitle"
                         >
-                            Entiende la ingeniería de la escasez: por qué Bitcoin es el primer activo digital limitado
-                            del mundo.
+                            Qué es, cuándo ocurre y cómo el protocolo recorta la emisión cada 210.000 bloques hasta el
+                            límite de 21 millones.
                         </p>
                     </div>
                 </div>
             </header>
 
             <main>
-                <section class="mb-32">
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
+                <section class="mb-20 sm:mb-24">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
                         <div class="lg:col-span-8">
                             <p
-                                class="text-3xl sm:text-4xl leading-[1.1] text-foreground font-serif italic editorial-dropcap"
+                                class="text-2xl sm:text-3xl font-medium leading-snug tracking-tight text-foreground"
                                 data-i18n-key="halvingExplanation"
                             >
                                 El halving es un evento programado en el código de Bitcoin que ocurre aproximadamente
@@ -186,11 +200,11 @@
                         </div>
                         <div class="lg:col-span-4">
                             <div class="editorial-sidebar">
-                                <h2 class="editorial-label text-bitcoin-orange mb-4" data-i18n-key="whatIsHalving">
-                                    Concept
+                                <h2 class="editorial-label text-bitcoin-orange mb-2" data-i18n-key="whatIsHalving">
+                                    Concepto
                                 </h2>
                                 <p
-                                    class="text-sm text-muted-foreground leading-relaxed italic"
+                                    class="text-[15px] text-muted-foreground leading-relaxed"
                                     data-i18n-key="sidebarExplanation"
                                 >
                                     Este mecanismo garantiza que la emisión sea finita y decreciente hasta alcanzar un
@@ -201,251 +215,192 @@
                     </div>
                 </section>
 
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-stretch">
-                    <!-- Columna de la Animación (El Grifo) -->
-                    <div>
-                        <div class="glass-panel h-full p-12 text-center flex flex-col justify-between overflow-hidden">
-                            <div>
-                                <h3 class="editorial-label text-muted-foreground mb-12" data-i18n-key="tapTitle">
-                                    The Supply Valve
-                                </h3>
-                                <div
-                                    id="halving-visual-container"
-                                    class="relative py-24 bg-muted/5 border border-border/10 overflow-hidden flex flex-col items-center justify-center gap-8"
-                                >
-                                    <i data-lucide="droplet" class="w-16 h-16 text-bitcoin-orange/40 animate-pulse"></i>
-                                    <div class="text-center relative z-10">
-                                        <span
-                                            class="block text-7xl font-mono font-bold tracking-tighter"
-                                            id="current-emission-rate"
-                                            >--</span
-                                        >
-                                        <span
-                                            class="text-[10px] font-mono uppercase tracking-[0.3em] text-muted-foreground mt-4 inline-block"
-                                            data-i18n-key="btcPerBlock"
-                                            >BTC per Block</span
-                                        >
-                                    </div>
-                                    <!-- Background decorative element -->
-                                    <div
-                                        class="absolute inset-0 opacity-[0.03] pointer-events-none flex items-center justify-center"
-                                    >
-                                        <span class="text-[20rem] font-bold font-heading">21M</span>
-                                    </div>
-                                </div>
-                            </div>
+                <!-- El grifo de la oferta + la matemática de la escasez -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14">
+                    <div class="flex h-full flex-col border-t border-border pt-8">
+                        <h3 class="editorial-label mb-8" data-i18n-key="tapTitle">El Grifo de la Oferta</h3>
 
-                            <div class="mt-16">
-                                <div
-                                    id="halving-selector"
-                                    class="flex flex-wrap justify-center gap-3 mb-10"
-                                    role="group"
-                                >
-                                    <!-- Los botones se generarán dinámicamente -->
-                                </div>
-                                <div
-                                    id="era-story-container"
-                                    class="mt-4 p-10 bg-muted/10 border-l-4 border-bitcoin-orange text-left relative overflow-hidden"
-                                >
-                                    <div class="flex items-center gap-3 mb-6">
-                                        <i data-lucide="scroll-text" class="w-3 h-3 text-bitcoin-orange opacity-60"></i>
-                                        <h4 class="editorial-label text-bitcoin-orange" data-i18n-key="storyTitle">
-                                            Era Chronicles
-                                        </h4>
-                                    </div>
-                                    <p
-                                        class="text-xl leading-snug italic text-foreground/90 font-serif"
-                                        id="era-story-text"
-                                    ></p>
-                                </div>
+                        <div
+                            id="halving-visual-container"
+                            class="flex flex-col items-center justify-center py-8 text-center sm:py-10"
+                        >
+                            <span
+                                id="current-emission-rate"
+                                class="block font-mono text-6xl font-semibold leading-none tracking-tight text-foreground sm:text-7xl lg:text-8xl"
+                                aria-live="polite"
+                                >--</span
+                            >
+                            <span class="mt-4 text-sm text-muted-foreground" data-i18n-key="btcPerBlock"
+                                >BTC por bloque</span
+                            >
+                        </div>
+
+                        <div class="mt-10">
+                            <div
+                                id="halving-selector"
+                                class="mb-8 flex flex-wrap gap-2"
+                                role="group"
+                                aria-label="Eras del halving"
+                            >
+                                <!-- Los botones se generan dinámicamente -->
+                            </div>
+                            <div id="era-story-container" class="border-l-2 border-bitcoin-orange pl-5">
+                                <h4 class="editorial-label text-bitcoin-orange mb-2" data-i18n-key="storyTitle">
+                                    Crónica de la Era
+                                </h4>
                                 <p
-                                    class="mt-8 text-[10px] font-mono uppercase tracking-widest text-muted-foreground"
-                                    id="halving-description"
+                                    class="text-lg font-medium leading-snug text-foreground sm:text-xl"
+                                    id="era-story-text"
                                 ></p>
                             </div>
+                            <p class="mt-5 text-sm leading-relaxed text-muted-foreground" id="halving-description"></p>
                         </div>
                     </div>
 
-                    <!-- Columna de Datos y Gráfico de Emisión -->
-                    <div>
-                        <div class="glass-panel h-full p-12 flex flex-col">
-                            <div class="flex items-center gap-3 mb-12">
-                                <h3 class="editorial-label text-muted-foreground" data-i18n-key="mathTitle">
-                                    The Scarcity Equation
-                                </h3>
-                            </div>
+                    <div class="flex h-full flex-col border-t border-border pt-8">
+                        <h3 class="editorial-label mb-8" data-i18n-key="mathTitle">
+                            La Matemática de la Escasez
+                        </h3>
 
-                            <div id="emission-stats" class="space-y-10 mb-16">
-                                <div class="flex justify-between items-end pb-4 border-b border-border/20 group">
-                                    <div class="flex flex-col gap-1">
-                                        <div class="flex items-center gap-2">
-                                            <i
-                                                data-lucide="gift"
-                                                class="w-2.5 h-2.5 text-bitcoin-orange opacity-40"
-                                            ></i>
-                                            <span class="editorial-label text-[10px]" data-i18n-key="blockReward"
-                                                >Reward</span
-                                            >
-                                        </div>
-                                        <span class="text-xs uppercase tracking-widest font-heading font-medium"
-                                            >Block Subsidy</span
-                                        >
-                                    </div>
-                                    <span id="current-reward" class="text-2xl font-mono font-bold text-bitcoin-orange"
-                                        >-- BTC</span
-                                    >
-                                </div>
-                                <div class="flex justify-between items-end pb-4 border-b border-border/20 group">
-                                    <div class="flex flex-col gap-1">
-                                        <div class="flex items-center gap-2">
-                                            <i data-lucide="waves" class="w-2.5 h-2.5 text-sky-500 opacity-40"></i>
-                                            <span class="editorial-label text-[10px]" data-i18n-key="annualInflation"
-                                                >Flow</span
-                                            >
-                                        </div>
-                                        <span class="text-xs uppercase tracking-widest font-heading font-medium"
-                                            >Annual Inflation</span
-                                        >
-                                    </div>
-                                    <span id="current-inflation" class="text-2xl font-mono font-bold text-sky-500"
-                                        >-- %</span
-                                    >
-                                </div>
-                                <div class="flex justify-between items-end pb-4 border-b border-border/20 group">
-                                    <div class="flex flex-col gap-1">
-                                        <div class="flex items-center gap-2">
-                                            <i
-                                                data-lucide="database"
-                                                class="w-2.5 h-2.5 text-foreground opacity-40"
-                                            ></i>
-                                            <span class="editorial-label text-[10px]" data-i18n-key="totalSupply"
-                                                >Stock</span
-                                            >
-                                        </div>
-                                        <span class="text-xs uppercase tracking-widest font-heading font-medium"
-                                            >Circulating Supply</span
-                                        >
-                                    </div>
-                                    <span id="total-supply" class="text-2xl font-mono font-bold">-- BTC</span>
-                                </div>
+                        <dl id="emission-stats" class="mb-10 divide-y divide-border border-y border-border">
+                            <div class="flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+                                <dt
+                                    class="text-[15px] text-muted-foreground"
+                                    data-i18n-key="blockReward"
+                                >
+                                    Recompensa por bloque
+                                </dt>
+                                <dd
+                                    id="current-reward"
+                                    class="font-mono text-2xl font-semibold tracking-tight text-bitcoin-orange"
+                                >
+                                    -- BTC
+                                </dd>
                             </div>
+                            <div class="flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+                                <dt
+                                    class="text-[15px] text-muted-foreground"
+                                    data-i18n-key="annualInflation"
+                                >
+                                    Inflación anual
+                                </dt>
+                                <dd
+                                    id="current-inflation"
+                                    class="font-mono text-2xl font-semibold tracking-tight text-foreground"
+                                >
+                                    -- %
+                                </dd>
+                            </div>
+                            <div class="flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+                                <dt
+                                    class="text-[15px] text-muted-foreground"
+                                    data-i18n-key="totalSupply"
+                                >
+                                    Suministro circulante
+                                </dt>
+                                <dd
+                                    id="total-supply"
+                                    class="font-mono text-2xl font-semibold tracking-tight text-foreground"
+                                >
+                                    -- BTC
+                                </dd>
+                            </div>
+                        </dl>
 
-                            <div id="emission-chart" class="mt-auto h-[320px] opacity-80">
-                                <!-- Gráfico D3 de la curva de emisión -->
-                            </div>
+                        <div
+                            id="emission-chart"
+                            class="mt-auto h-[300px] w-full sm:h-[320px]"
+                            role="img"
+                            aria-label="Curva de emisión de Bitcoin hasta 2040"
+                        >
+                            <!-- Gráfico D3 de la curva de emisión -->
                         </div>
                     </div>
                 </div>
 
-                <!-- Explicación Didáctica -->
-                <div class="mt-32 border-t border-border pt-24">
-                    <div class="max-w-4xl mx-auto text-center mb-24">
-                        <div class="flex flex-col items-center gap-4">
-                            <i data-lucide="shield-check" class="w-8 h-8 text-bitcoin-orange/40 mb-2"></i>
-                            <h2
-                                class="text-4xl sm:text-5xl font-heading font-bold tracking-tighter leading-none mb-6"
-                                data-i18n-key="howItWorksTitle"
-                            >
-                                ¿Cómo funciona exactamente?
-                            </h2>
+                <!-- Cómo funciona -->
+                <section class="mt-24 border-t border-border pt-14 sm:mt-32 sm:pt-20">
+                    <div class="mb-10 max-w-2xl">
+                        <h2
+                            class="mb-4 text-3xl font-semibold tracking-tight sm:text-4xl"
+                            data-i18n-key="howItWorksTitle"
+                        >
+                            ¿Cómo funciona exactamente?
+                        </h2>
+                        <p
+                            class="text-lg leading-relaxed text-muted-foreground"
+                            data-i18n-key="howItWorksSubtitle"
+                        >
+                            Bitcoin no depende de la confianza en instituciones, sino en la certeza de las
+                            matemáticas. Así es como el protocolo asegura su escasez absoluta.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 gap-10 border-t border-border pt-8 md:grid-cols-3 md:gap-12">
+                        <div>
+                            <span class="mb-3 block font-mono text-xs text-bitcoin-orange">01</span>
+                            <h3 class="mb-2 text-lg font-semibold" data-i18n-key="step1Title">
+                                Emisión Programada
+                            </h3>
                             <p
-                                class="text-xl sm:text-2xl font-serif italic text-muted-foreground leading-relaxed max-w-2xl"
-                                data-i18n-key="howItWorksSubtitle"
+                                class="text-[15px] leading-relaxed text-muted-foreground"
+                                data-i18n-key="step1Text"
                             >
-                                Bitcoin no depende de la confianza en instituciones, sino en la certeza de las
-                                matemáticas. Así es como el protocolo asegura su escasez absoluta.
+                                Nadie puede imprimir más Bitcoin. Las reglas están escritas en código desde 2009.
+                            </p>
+                        </div>
+                        <div>
+                            <span class="mb-3 block font-mono text-xs text-bitcoin-orange">02</span>
+                            <h3 class="mb-2 text-lg font-semibold" data-i18n-key="step2Title">Cada 4 Años</h3>
+                            <p
+                                class="text-[15px] leading-relaxed text-muted-foreground"
+                                data-i18n-key="step2Text"
+                            >
+                                Aproximadamente cada 210,000 bloques, la recompensa para los mineros se corta a la
+                                mitad.
+                            </p>
+                        </div>
+                        <div>
+                            <span class="mb-3 block font-mono text-xs text-bitcoin-orange">03</span>
+                            <h3 class="mb-2 text-lg font-semibold" data-i18n-key="step3Title">
+                                Límite: 21 Millones
+                            </h3>
+                            <p
+                                class="text-[15px] leading-relaxed text-muted-foreground"
+                                data-i18n-key="step3Text"
+                            >
+                                Esto asegura que Bitcoin sea deflacionario. El último BTC se minará en 2140.
                             </p>
                         </div>
                     </div>
+                </section>
 
-                    <div
-                        class="grid grid-cols-1 md:grid-cols-3 border border-border divide-y md:divide-y-0 md:divide-x divide-border"
-                    >
-                        <div class="p-12 flex flex-col gap-10 hover:bg-muted/5 transition-colors">
-                            <div class="flex items-center justify-between">
-                                <div class="w-10 h-10 bg-bitcoin-orange/5 flex items-center justify-center">
-                                    <i data-lucide="code" class="w-5 h-5 text-bitcoin-orange/60"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <h3 class="editorial-label text-bitcoin-orange mb-4" data-i18n-key="step1Title">
-                                    Emisión Programada
-                                </h3>
-                                <p
-                                    class="text-lg text-muted-foreground leading-relaxed italic"
-                                    data-i18n-key="step1Text"
-                                >
-                                    Nadie puede imprimir más Bitcoin. Las reglas están escritas en código desde 2009.
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="p-12 flex flex-col gap-10 hover:bg-muted/5 transition-colors">
-                            <div class="flex items-center justify-between">
-                                <div class="w-10 h-10 bg-bitcoin-orange/5 flex items-center justify-center">
-                                    <i data-lucide="calendar" class="w-5 h-5 text-bitcoin-orange/60"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <h3 class="editorial-label text-bitcoin-orange mb-4" data-i18n-key="step2Title">
-                                    Cada 4 Años
-                                </h3>
-                                <p
-                                    class="text-lg text-muted-foreground leading-relaxed italic"
-                                    data-i18n-key="step2Text"
-                                >
-                                    Aproximadamente cada 210,000 bloques, la recompensa para los mineros se corta a la
-                                    mitad.
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="p-12 flex flex-col gap-10 hover:bg-muted/5 transition-colors">
-                            <div class="flex items-center justify-between">
-                                <div class="w-10 h-10 bg-bitcoin-orange/5 flex items-center justify-center">
-                                    <i data-lucide="lock" class="w-5 h-5 text-bitcoin-orange/60"></i>
-                                </div>
-                            </div>
-                            <div>
-                                <h3 class="editorial-label text-bitcoin-orange mb-4" data-i18n-key="step3Title">
-                                    Límite: 21 Millones
-                                </h3>
-                                <p
-                                    class="text-lg text-muted-foreground leading-relaxed italic"
-                                    data-i18n-key="step3Text"
-                                >
-                                    Esto asegura que Bitcoin sea deflacionario. El último BTC se minará en 2140.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Insight Educativo: Oferta Semirrígida -->
-                <div class="mt-32 border-t border-border pt-24">
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
-                        <!-- Columna Principal: El Concepto -->
+                <!-- Oferta semirrígida e implicaciones -->
+                <section class="mt-24 border-t border-border pt-14 sm:mt-32 sm:pt-20">
+                    <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
                         <div class="lg:col-span-8">
-                            <div class="flex items-center gap-3 mb-8">
-                                <div class="w-8 h-px bg-bitcoin-orange/40"></div>
-                                <h2 class="editorial-label text-bitcoin-orange" data-i18n-key="educationalInsightTitle">
-                                    Oferta Semirrígida
-                                </h2>
-                            </div>
-
+                            <h2
+                                class="editorial-label text-bitcoin-orange mb-5"
+                                data-i18n-key="educationalInsightTitle"
+                            >
+                                Oferta Semirrígida
+                            </h2>
                             <p
-                                class="text-3xl sm:text-4xl font-serif italic text-foreground leading-[1.1] mb-12"
+                                class="mb-8 text-2xl font-medium leading-snug tracking-tight text-foreground sm:text-3xl"
                                 data-i18n-key="educationalInsightText"
                             >
                                 A diferencia del dinero fiat, cuya oferta puede ser ampliada ilimitadamente por decisión
                                 política, Bitcoin tiene una política monetaria inmutable. Su ritmo de emisión programado
                                 disminuye cada 4 años, convirtiéndolo en el primer activo con escasez digital absoluta.
                             </p>
-
-                            <div class="flex items-start gap-6 p-8 bg-muted/20 border border-border">
-                                <i data-lucide="lightbulb" class="w-6 h-6 text-bitcoin-orange mt-1 shrink-0"></i>
+                            <div class="flex items-start gap-4 border-l-2 border-bitcoin-orange pl-5">
+                                <i
+                                    data-lucide="lightbulb"
+                                    class="mt-0.5 h-5 w-5 shrink-0 text-bitcoin-orange"
+                                    aria-hidden="true"
+                                ></i>
                                 <p
-                                    class="text-lg text-muted-foreground leading-relaxed italic"
+                                    class="text-base leading-relaxed text-muted-foreground"
                                     data-i18n-key="educationalInsightNote"
                                 >
                                     Este diseño algorítmico replica la extracción de metales preciosos: al principio es
@@ -455,41 +410,32 @@
                             </div>
                         </div>
 
-                        <!-- Barra Lateral: Implicaciones -->
-                        <div class="lg:col-span-4 lg:border-l lg:border-border lg:pl-16">
-                            <div class="flex items-center gap-3 mb-8">
-                                <i data-lucide="trending-up" class="w-4 h-4 text-sky-500"></i>
-                                <h3 class="editorial-label text-sky-500" data-i18n-key="economicImplicationsTitle">
-                                    Implicaciones Económicas
-                                </h3>
-                            </div>
-
-                            <div class="space-y-10">
-                                <div class="group">
-                                    <h4
-                                        class="text-[10px] font-mono font-bold uppercase tracking-widest text-muted-foreground mb-3 group-hover:text-foreground transition-colors"
-                                        data-i18n-key="supplyShockTitle"
-                                    >
+                        <aside class="lg:col-span-4 lg:border-l lg:border-border lg:pl-10">
+                            <h3
+                                class="editorial-label text-bitcoin-orange mb-6"
+                                data-i18n-key="economicImplicationsTitle"
+                            >
+                                Implicaciones Económicas
+                            </h3>
+                            <div class="space-y-8">
+                                <div>
+                                    <h4 class="mb-2 text-base font-semibold" data-i18n-key="supplyShockTitle">
                                         Choque de Oferta
                                     </h4>
                                     <p
-                                        class="text-sm text-muted-foreground leading-relaxed italic"
+                                        class="text-[15px] leading-relaxed text-muted-foreground"
                                         data-i18n-key="economicImplicationsText"
                                     >
                                         La oferta limitada genera un "choque de oferta" periódico. Al ser predecible,
                                         Bitcoin elimina el riesgo de devaluación por impresión excesiva.
                                     </p>
                                 </div>
-
-                                <div class="group">
-                                    <h4
-                                        class="text-[10px] font-mono font-bold uppercase tracking-widest text-muted-foreground mb-3 group-hover:text-foreground transition-colors"
-                                        data-i18n-key="reserveAssetTitle"
-                                    >
+                                <div>
+                                    <h4 class="mb-2 text-base font-semibold" data-i18n-key="reserveAssetTitle">
                                         Activo de Reserva
                                     </h4>
                                     <p
-                                        class="text-sm text-muted-foreground leading-relaxed italic"
+                                        class="text-[15px] leading-relaxed text-muted-foreground"
                                         data-i18n-key="reserveAssetDescription"
                                     >
                                         Se consolida como un refugio contra la inflación y un activo de valor a largo
@@ -498,83 +444,74 @@
                                     </p>
                                 </div>
                             </div>
-                        </div>
+                        </aside>
                     </div>
-                </div>
+                </section>
 
                 <!-- Comparativa Bitcoin vs Fiat -->
-                <div class="mt-40 border-t border-border pt-24">
-                    <div class="max-w-4xl mb-24">
+                <section class="mt-24 border-t border-border pt-14 sm:mt-32 sm:pt-20">
+                    <div class="mb-10 max-w-2xl">
                         <h2
-                            class="text-4xl sm:text-5xl font-heading font-bold tracking-tighter mb-8"
+                            class="mb-4 text-3xl font-semibold tracking-tight sm:text-4xl"
                             data-i18n-key="comparisonTitle"
                         >
                             Bitcoin vs. El Sistema Tradicional
                         </h2>
                         <p
-                            class="text-2xl font-serif italic text-muted-foreground leading-snug max-w-3xl"
+                            class="text-lg leading-relaxed text-muted-foreground"
                             data-i18n-key="comparisonSubtitle"
                         >
-                            Mientras que el sistema tradicional se basa en la flexibilidad y la expansión discrecional,
-                            Bitcoin introduce un paradigma de reglas inmutables y escasez programada.
+                            Por qué la oferta semirrígida de Bitcoin lo hace distinto del dinero que emiten los bancos
+                            centrales.
                         </p>
                     </div>
 
-                    <div class="space-y-20">
-                        <!-- Header de Columnas -->
-                        <div class="grid grid-cols-2 border-y border-border divide-x divide-border">
-                            <div class="py-8 px-10 flex items-center justify-center gap-4 bg-bitcoin-orange/[0.02]">
-                                <i data-lucide="bitcoin" class="w-5 h-5 text-bitcoin-orange"></i>
-                                <span class="editorial-label text-bitcoin-orange" data-i18n-key="bitcoinModel"
+                    <div class="border-t border-border">
+                        <div class="grid grid-cols-2 border-b border-border">
+                            <div class="py-4 pr-4 sm:pr-8">
+                                <span
+                                    class="text-sm font-semibold text-bitcoin-orange"
+                                    data-i18n-key="bitcoinModel"
                                     >Bitcoin</span
                                 >
                             </div>
-                            <div class="py-8 px-10 flex items-center justify-center gap-4 bg-sky-500/[0.02]">
-                                <i data-lucide="landmark" class="w-5 h-5 text-sky-500"></i>
-                                <span class="editorial-label text-sky-500" data-i18n-key="fiatModel">Dinero Fiat</span>
+                            <div class="border-l border-border py-4 pl-4 sm:pl-8">
+                                <span
+                                    class="text-sm font-semibold text-muted-foreground"
+                                    data-i18n-key="fiatModel"
+                                    >Dinero Fiat</span
+                                >
                             </div>
                         </div>
 
-                        <!-- Fila 1: Suministro -->
-                        <div class="group">
-                            <div class="flex items-center gap-3 mb-10 px-4">
-                                <div
-                                    class="w-4 h-px bg-border group-hover:w-12 group-hover:bg-bitcoin-orange/40 transition-all duration-500"
-                                ></div>
-                                <i
-                                    data-lucide="box"
-                                    class="w-3 h-3 text-muted-foreground/40 group-hover:text-bitcoin-orange transition-colors"
-                                ></i>
-                                <span
-                                    class="editorial-label text-muted-foreground/60 group-hover:text-foreground transition-colors"
-                                    data-i18n-key="featureSupply"
-                                    >Suministro Máximo</span
-                                >
-                            </div>
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-20 px-10">
-                                <div class="flex flex-col gap-2">
+                        <div class="border-b border-border py-6">
+                            <p class="mb-3 text-[13px] font-medium text-muted-foreground" data-i18n-key="featureSupply">
+                                Suministro Máximo
+                            </p>
+                            <div class="grid grid-cols-2">
+                                <div class="pr-4 sm:pr-8">
                                     <p
-                                        class="text-4xl font-mono font-bold text-bitcoin-orange leading-none tracking-tighter"
+                                        class="break-words text-lg font-semibold leading-tight tracking-tight text-bitcoin-orange sm:text-2xl lg:text-3xl"
                                         data-i18n-key="supplyBitcoin"
                                     >
-                                        21 Millones
+                                        21 Millones (Inalterable)
                                     </p>
                                     <p
-                                        class="text-sm text-muted-foreground italic"
+                                        class="mt-2 text-sm leading-relaxed text-muted-foreground"
                                         data-i18n-key="comparisonSupplyBtcDesc"
                                     >
                                         Escasez absoluta definida por código.
                                     </p>
                                 </div>
-                                <div class="flex flex-col gap-2 md:border-l md:border-border md:pl-20">
+                                <div class="border-l border-border pl-4 sm:pl-8">
                                     <p
-                                        class="text-4xl font-serif italic text-foreground leading-none"
+                                        class="break-words text-lg font-semibold leading-tight tracking-tight text-foreground sm:text-2xl lg:text-3xl"
                                         data-i18n-key="supplyFiat"
                                     >
-                                        Ilimitado
+                                        Ilimitado (Según necesidad)
                                     </p>
                                     <p
-                                        class="text-sm text-muted-foreground italic"
+                                        class="mt-2 text-sm leading-relaxed text-muted-foreground"
                                         data-i18n-key="comparisonSupplyFiatDesc"
                                     >
                                         Expandible según necesidades institucionales.
@@ -583,46 +520,37 @@
                             </div>
                         </div>
 
-                        <!-- Fila 2: Emisión -->
-                        <div class="group">
-                            <div class="flex items-center gap-3 mb-10 px-4">
-                                <div
-                                    class="w-4 h-px bg-border group-hover:w-12 group-hover:bg-bitcoin-orange/40 transition-all duration-500"
-                                ></div>
-                                <i
-                                    data-lucide="zap"
-                                    class="w-3 h-3 text-muted-foreground/40 group-hover:text-bitcoin-orange transition-colors"
-                                ></i>
-                                <span
-                                    class="editorial-label text-muted-foreground/60 group-hover:text-foreground transition-colors"
-                                    data-i18n-key="featureIssuance"
-                                    >Política de Emisión</span
-                                >
-                            </div>
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-20 px-10">
-                                <div class="flex flex-col gap-2">
+                        <div class="border-b border-border py-6">
+                            <p
+                                class="mb-3 text-[13px] font-medium text-muted-foreground"
+                                data-i18n-key="featureIssuance"
+                            >
+                                Política de Emisión
+                            </p>
+                            <div class="grid grid-cols-2">
+                                <div class="pr-4 sm:pr-8">
                                     <p
-                                        class="text-4xl font-mono font-bold text-bitcoin-orange leading-none tracking-tighter"
+                                        class="break-words text-lg font-semibold leading-tight tracking-tight text-bitcoin-orange sm:text-2xl lg:text-3xl"
                                         data-i18n-key="issuanceBitcoin"
                                     >
-                                        Algorítmica
+                                        Algorítmica (Halving)
                                     </p>
                                     <p
-                                        class="text-sm text-muted-foreground italic"
+                                        class="mt-2 text-sm leading-relaxed text-muted-foreground"
                                         data-i18n-key="comparisonIssuanceBtcDesc"
                                     >
                                         El Halving asegura una emisión decreciente.
                                     </p>
                                 </div>
-                                <div class="flex flex-col gap-2 md:border-l md:border-border md:pl-20">
+                                <div class="border-l border-border pl-4 sm:pl-8">
                                     <p
-                                        class="text-4xl font-serif italic text-foreground leading-none"
+                                        class="break-words text-lg font-semibold leading-tight tracking-tight text-foreground sm:text-2xl lg:text-3xl"
                                         data-i18n-key="issuanceFiat"
                                     >
                                         Discrecional
                                     </p>
                                     <p
-                                        class="text-sm text-muted-foreground italic"
+                                        class="mt-2 text-sm leading-relaxed text-muted-foreground"
                                         data-i18n-key="comparisonIssuanceFiatDesc"
                                     >
                                         Decidida por comités de bancos centrales.
@@ -631,46 +559,37 @@
                             </div>
                         </div>
 
-                        <!-- Fila 3: Control -->
-                        <div class="group">
-                            <div class="flex items-center gap-3 mb-10 px-4">
-                                <div
-                                    class="w-4 h-px bg-border group-hover:w-12 group-hover:bg-bitcoin-orange/40 transition-all duration-500"
-                                ></div>
-                                <i
-                                    data-lucide="users"
-                                    class="w-3 h-3 text-muted-foreground/40 group-hover:text-bitcoin-orange transition-colors"
-                                ></i>
-                                <span
-                                    class="editorial-label text-muted-foreground/60 group-hover:text-foreground transition-colors"
-                                    data-i18n-key="featureControl"
-                                    >Quién tiene el control</span
-                                >
-                            </div>
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-20 px-10">
-                                <div class="flex flex-col gap-2">
+                        <div class="border-b border-border py-6">
+                            <p
+                                class="mb-3 text-[13px] font-medium text-muted-foreground"
+                                data-i18n-key="featureControl"
+                            >
+                                Quién tiene el control
+                            </p>
+                            <div class="grid grid-cols-2">
+                                <div class="pr-4 sm:pr-8">
                                     <p
-                                        class="text-4xl font-mono font-bold text-bitcoin-orange leading-none tracking-tighter"
+                                        class="break-words text-lg font-semibold leading-tight tracking-tight text-bitcoin-orange sm:text-2xl lg:text-3xl"
                                         data-i18n-key="controlBitcoin"
                                     >
-                                        Nadie
+                                        Red Global Descentralizada
                                     </p>
                                     <p
-                                        class="text-sm text-muted-foreground italic"
+                                        class="mt-2 text-sm leading-relaxed text-muted-foreground"
                                         data-i18n-key="comparisonControlBtcDesc"
                                     >
                                         Red global de nodos descentralizada.
                                     </p>
                                 </div>
-                                <div class="flex flex-col gap-2 md:border-l md:border-border md:pl-20">
+                                <div class="border-l border-border pl-4 sm:pl-8">
                                     <p
-                                        class="text-4xl font-serif italic text-foreground leading-none"
+                                        class="break-words text-lg font-semibold leading-tight tracking-tight text-foreground sm:text-2xl lg:text-3xl"
                                         data-i18n-key="controlFiat"
                                     >
-                                        Gobiernos
+                                        Gobiernos e Instituciones
                                     </p>
                                     <p
-                                        class="text-sm text-muted-foreground italic"
+                                        class="mt-2 text-sm leading-relaxed text-muted-foreground"
                                         data-i18n-key="comparisonControlFiatDesc"
                                     >
                                         Bancos centrales e instituciones financieras.
@@ -679,46 +598,37 @@
                             </div>
                         </div>
 
-                        <!-- Fila 4: Verificabilidad -->
-                        <div class="group pb-20 border-b border-border">
-                            <div class="flex items-center gap-3 mb-10 px-4">
-                                <div
-                                    class="w-4 h-px bg-border group-hover:w-12 group-hover:bg-bitcoin-orange/40 transition-all duration-500"
-                                ></div>
-                                <i
-                                    data-lucide="eye"
-                                    class="w-3 h-3 text-muted-foreground/40 group-hover:text-bitcoin-orange transition-colors"
-                                ></i>
-                                <span
-                                    class="editorial-label text-muted-foreground/60 group-hover:text-foreground transition-colors"
-                                    data-i18n-key="featureVerifiability"
-                                    >Verificabilidad</span
-                                >
-                            </div>
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-20 px-10">
-                                <div class="flex flex-col gap-2">
+                        <div class="py-6">
+                            <p
+                                class="mb-3 text-[13px] font-medium text-muted-foreground"
+                                data-i18n-key="featureVerifiability"
+                            >
+                                Verificabilidad
+                            </p>
+                            <div class="grid grid-cols-2">
+                                <div class="pr-4 sm:pr-8">
                                     <p
-                                        class="text-4xl font-mono font-bold text-bitcoin-orange leading-none tracking-tighter"
+                                        class="break-words text-lg font-semibold leading-tight tracking-tight text-bitcoin-orange sm:text-2xl lg:text-3xl"
                                         data-i18n-key="verifiabilityBitcoin"
                                     >
-                                        Total
+                                        Transparente (Cualquiera)
                                     </p>
                                     <p
-                                        class="text-sm text-muted-foreground italic"
+                                        class="mt-2 text-sm leading-relaxed text-muted-foreground"
                                         data-i18n-key="comparisonVerifiabilityBtcDesc"
                                     >
                                         Cualquier persona con un nodo puede auditarla.
                                     </p>
                                 </div>
-                                <div class="flex flex-col gap-2 md:border-l md:border-border md:pl-20">
+                                <div class="border-l border-border pl-4 sm:pl-8">
                                     <p
-                                        class="text-4xl font-serif italic text-foreground leading-none"
+                                        class="break-words text-lg font-semibold leading-tight tracking-tight text-foreground sm:text-2xl lg:text-3xl"
                                         data-i18n-key="verifiabilityFiat"
                                     >
-                                        Baja
+                                        Opaca (Solo Instituciones)
                                     </p>
                                     <p
-                                        class="text-sm text-muted-foreground italic"
+                                        class="mt-2 text-sm leading-relaxed text-muted-foreground"
                                         data-i18n-key="comparisonVerifiabilityFiatDesc"
                                     >
                                         Sistemas opacos reservados a instituciones.
@@ -727,216 +637,135 @@
                             </div>
                         </div>
                     </div>
-                </div>
+                </section>
 
                 <!-- Vuelta al gráfico -->
-                <div
-                    class="mt-24 pt-12 pb-4 border-t border-border/20 flex flex-col sm:flex-row sm:items-end justify-between gap-8"
-                >
-                    <div>
-                        <div class="flex items-center gap-4 mb-4">
-                            <span class="editorial-label text-bitcoin-orange" data-i18n-key="chartSectionLabel">
-                                Chart
-                            </span>
-                            <div class="h-[1px] bg-bitcoin-orange/20 grow"></div>
-                        </div>
-                        <p class="text-editorial-section font-heading font-bold" data-i18n-key="backToChartTitle">
-                            Vuelve al gráfico
+                <div class="mt-24 flex flex-col justify-between gap-8 border-t border-border pb-4 pt-12 sm:flex-row sm:items-end">
+                    <div class="max-w-xl">
+                        <p class="editorial-label text-bitcoin-orange mb-3" data-i18n-key="chartSectionLabel">
+                            Gráfico
                         </p>
-                        <p class="text-muted-foreground text-sm max-w-md mt-3" data-i18n-key="backToChartDescription">
+                        <h2
+                            class="text-editorial-section mb-3 font-semibold tracking-tight"
+                            data-i18n-key="backToChartTitle"
+                        >
+                            Vuelve al gráfico
+                        </h2>
+                        <p
+                            class="text-base leading-relaxed text-muted-foreground"
+                            data-i18n-key="backToChartDescription"
+                        >
                             Explora la serie completa de precios y los eventos que marcaron cada ciclo.
                         </p>
                     </div>
                     <a
-                        href="index.html"
-                        class="group inline-flex items-center gap-3 px-6 py-3 bg-foreground text-background hover:bg-bitcoin-orange transition-all duration-500 flex-shrink-0"
+                        href="/"
+                        class="group inline-flex h-12 flex-shrink-0 items-center gap-3 bg-foreground px-6 text-background transition-colors hover:bg-bitcoin-orange hover:text-[#160d02]"
                     >
-                        <i data-lucide="arrow-left" class="w-3 h-3 group-hover:-translate-x-1 transition-transform"></i>
-                        <span class="text-[10px] font-mono uppercase tracking-[0.2em]" data-i18n-key="backToChartCta">
-                            Ver cronología
+                        <i
+                            data-lucide="arrow-left"
+                            class="h-4 w-4 transition-transform group-hover:-translate-x-0.5"
+                            aria-hidden="true"
+                        ></i>
+                        <span class="text-sm font-medium" data-i18n-key="backToChartCta">
+                            Ver el gráfico completo
                         </span>
                     </a>
                 </div>
             </main>
 
-            <footer class="mt-20 pt-16 pb-12 border-t border-border">
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
-                    <div>
-                        <div class="flex items-center gap-2 mb-4">
-                            <i data-lucide="terminal" class="w-3 h-3 text-muted-foreground"></i>
-                            <h2
-                                class="text-xs font-heading font-bold uppercase tracking-[0.2em] text-muted-foreground"
-                                data-i18n-key="footerProtocol"
-                            >
-                                Protocol
-                            </h2>
-                        </div>
-                        <p class="text-sm text-muted-foreground mb-2" data-i18n-key="dataSource"></p>
-                        <div class="flex gap-6 mb-8">
-                            <a
-                                href="index.html"
-                                class="text-sm font-medium hover:text-bitcoin-orange transition-colors underline underline-offset-4 decoration-border hover:decoration-bitcoin-orange"
-                                data-i18n-key="navChart"
-                                >Gráfico</a
-                            >
-                            <a
-                                href="halving.html"
-                                class="text-sm font-medium hover:text-bitcoin-orange transition-colors underline underline-offset-4 decoration-border hover:decoration-bitcoin-orange"
-                                data-i18n-key="navHalving"
-                                >Halving</a
-                            >
-                            <a
-                                href="https://github.com/Mendiak/bitcoin.history"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="text-sm font-medium hover:text-bitcoin-orange transition-colors underline underline-offset-4 decoration-border hover:decoration-bitcoin-orange"
-                                data-i18n-key="footerSourceCode"
-                                >Source Code</a
-                            >
-                            <a
-                                href="#"
-                                id="view-glossary-link"
-                                class="text-sm font-medium hover:text-bitcoin-orange transition-colors underline underline-offset-4 decoration-border hover:decoration-bitcoin-orange"
-                                data-i18n-key="viewGlossary"
-                                >Ver Glosario Completo</a
-                            >
-                        </div>
-                        <div class="mt-8">
-                            <script
-                                type="text/javascript"
-                                src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js"
-                                data-name="bmc-button"
-                                data-slug="Mendiak"
-                                data-color="#FFDD00"
-                                data-emoji=""
-                                data-font="Arial"
-                                data-text="Buy me a coffee"
-                                data-outline-color="#000000"
-                                data-font-color="#000000"
-                                data-coffee-color="#ffffff"
-                            ></script>
-                        </div>
-                    </div>
-                    <div class="md:text-right">
-                        <div class="flex items-center md:justify-end gap-2 mb-4">
-                            <i data-lucide="user" class="w-3 h-3 text-muted-foreground"></i>
-                            <h2
-                                class="text-xs font-heading font-bold uppercase tracking-[0.2em] text-muted-foreground"
-                                data-i18n-key="footerAuthor"
-                            >
-                                Author
-                            </h2>
-                        </div>
-                        <p class="text-sm font-medium mb-4">
-                            <a
-                                href="https://mendiak.github.io/portfolio/"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="hover:text-bitcoin-orange transition-colors underline underline-offset-4 decoration-border hover:decoration-bitcoin-orange"
-                                >Mikel Aramendia</a
-                            >
-                        </p>
-                        <div id="footer-quote" class="text-sm text-muted-foreground italic max-w-xs md:ml-auto"></div>
-                    </div>
-                </div>
-            </footer>
+            <footer id="site-footer" class="mt-0 border-t border-border pb-10 pt-12" aria-label="Pie de página"></footer>
         </div>
 
-        <!-- Modal de Evento (Custom Tailwind) -->
-        <div
+        <!-- Modal de Evento (dialog nativo: Esc, foco atrapado y fondo inerte) -->
+        <dialog
             id="eventModal"
-            class="fixed inset-0 z-[100] hidden"
-            role="dialog"
-            aria-modal="true"
+            closedby="any"
             aria-labelledby="eventModalLabel"
+            class="modal-dialog m-auto w-[calc(100%-2rem)] max-w-2xl border-0 bg-transparent p-0 text-left text-foreground"
         >
-            <div class="fixed inset-0 bg-background/80 backdrop-blur-sm transition-opacity"></div>
-            <div class="fixed inset-0 z-10 overflow-y-auto">
-                <div class="flex min-h-full items-center justify-center p-4 text-center sm:p-0">
-                    <div
-                        class="relative transform overflow-hidden rounded-lg bg-card border border-border text-left shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-2xl"
+            <div
+                class="flex max-h-[calc(100dvh-2rem)] flex-col overflow-hidden border border-border bg-card text-left"
+            >
+                <div class="flex items-center justify-between gap-4 border-b border-border px-6 py-5">
+                    <h1 id="eventModalLabel" class="text-xl font-semibold tracking-tight sm:text-2xl">
+                        Título del Evento
+                    </h1>
+                    <button
+                        type="button"
+                        data-modal-close
+                        aria-label="Cerrar"
+                        data-i18n-title="modalClose"
+                        class="-mr-2 inline-flex h-10 w-10 flex-shrink-0 items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
                     >
-                        <div class="px-6 py-4 border-b border-border flex justify-between items-center">
-                            <h2 id="eventModalLabel" class="text-xl font-heading font-bold">Título del Evento</h2>
-                            <button
-                                type="button"
-                                data-modal-close
-                                class="text-muted-foreground hover:text-foreground transition-colors"
-                            >
-                                <i data-lucide="x" class="w-5 h-5"></i>
-                            </button>
-                        </div>
-                        <div
-                            id="eventModalBody"
-                            class="px-6 py-6 text-muted-foreground leading-relaxed max-h-[60vh] overflow-y-auto"
-                        >
-                            <!-- Contenido -->
-                        </div>
-                        <div
-                            class="px-6 py-4 border-t border-border flex flex-col sm:flex-row justify-between items-center gap-4"
-                        >
-                            <div id="eventModalLinks" class="flex flex-wrap gap-2"></div>
-                            <button
-                                type="button"
-                                data-modal-close
-                                class="px-4 py-2 text-sm font-medium border border-border rounded-md hover:bg-muted transition-colors"
-                                data-i18n-key="modalClose"
-                            >
-                                Cerrar
-                            </button>
-                        </div>
-                    </div>
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+                <div
+                    id="eventModalBody"
+                    class="min-h-0 overflow-y-auto px-6 py-6 text-muted-foreground leading-relaxed"
+                >
+                    <!-- Contenido -->
+                </div>
+                <div
+                    class="flex flex-col items-stretch justify-between gap-4 border-t border-border px-6 py-4 sm:flex-row sm:items-center"
+                >
+                    <div id="eventModalLinks" class="flex flex-wrap gap-2"></div>
+                    <button
+                        type="button"
+                        data-modal-close
+                        class="inline-flex h-11 items-center justify-center border border-border px-5 text-sm font-medium text-foreground hover:border-foreground/40 hover:bg-muted transition-colors"
+                        data-i18n-key="modalClose"
+                    >
+                        Cerrar
+                    </button>
                 </div>
             </div>
-        </div>
+        </dialog>
 
-        <!-- Modal para el Glosario Completo -->
-        <div
+        <!-- Modal de Glosario (dialog nativo) -->
+        <dialog
             id="glossaryModal"
-            class="fixed inset-0 z-[100] hidden"
-            role="dialog"
-            aria-modal="true"
+            closedby="any"
             aria-labelledby="glossaryModalLabel"
+            class="modal-dialog m-auto w-[calc(100%-2rem)] max-w-3xl border-0 bg-transparent p-0 text-left text-foreground"
         >
-            <div class="fixed inset-0 bg-background/80 backdrop-blur-sm transition-opacity"></div>
-            <div class="fixed inset-0 z-10 overflow-y-auto">
-                <div class="flex min-h-full items-center justify-center p-4 text-center sm:p-0">
-                    <div
-                        class="relative transform overflow-hidden rounded-lg bg-card border border-border text-left shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-3xl"
+            <div
+                class="flex max-h-[calc(100dvh-2rem)] flex-col overflow-hidden border border-border bg-card text-left"
+            >
+                <div class="flex items-center justify-between gap-4 border-b border-border px-6 py-5">
+                    <h1
+                        id="glossaryModalLabel"
+                        class="text-xl font-semibold tracking-tight sm:text-2xl"
+                        data-i18n-key="glossaryTitle"
                     >
-                        <div class="px-6 py-4 border-b border-border flex justify-between items-center">
-                            <h2
-                                id="glossaryModalLabel"
-                                class="text-xl font-heading font-bold"
-                                data-i18n-key="glossaryTitle"
-                            >
-                                Glosario de Conceptos
-                            </h2>
-                            <button
-                                type="button"
-                                data-modal-close
-                                class="text-muted-foreground hover:text-foreground transition-colors"
-                            >
-                                <i data-lucide="x" class="w-5 h-5"></i>
-                            </button>
-                        </div>
-                        <div id="glossaryModalBody" class="px-6 py-6 max-h-[70vh] overflow-y-auto">
-                            <!-- Los términos del glosario se inyectarán aquí -->
-                        </div>
-                        <div class="px-6 py-4 border-t border-border flex justify-end">
-                            <button
-                                type="button"
-                                data-modal-close
-                                class="px-4 py-2 text-sm font-medium border border-border rounded-md hover:bg-muted transition-colors"
-                                data-i18n-key="modalClose"
-                            >
-                                Cerrar
-                            </button>
-                        </div>
-                    </div>
+                        Glosario de Conceptos
+                    </h1>
+                    <button
+                        type="button"
+                        data-modal-close
+                        aria-label="Cerrar"
+                        data-i18n-title="modalClose"
+                        class="-mr-2 inline-flex h-10 w-10 flex-shrink-0 items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
+                    >
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+                <div id="glossaryModalBody" class="min-h-0 overflow-y-auto px-6 py-6">
+                    <!-- Los términos del glosario se inyectarán aquí -->
+                </div>
+                <div class="flex justify-end border-t border-border px-6 py-4">
+                    <button
+                        type="button"
+                        data-modal-close
+                        class="inline-flex h-11 items-center justify-center border border-border px-5 text-sm font-medium text-foreground hover:border-foreground/40 hover:bg-muted transition-colors"
+                        data-i18n-key="modalClose"
+                    >
+                        Cerrar
+                    </button>
                 </div>
             </div>
-        </div>
+        </dialog>
 
         <script type="module" src="/src/halving-main.js"></script>
     </body>

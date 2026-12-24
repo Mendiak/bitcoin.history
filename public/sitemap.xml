@@ -1,15 +1,353 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://bitcoin-history.vercel.app/</loc>
     <lastmod>2026-12-24</lastmod>
-    <changefreq>monthly</changefreq>
+    <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://bitcoin-history.vercel.app/halving.html</loc>
     <lastmod>2026-12-24</lastmod>
-    <changefreq>yearly</changefreq>
+    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bitcoin-history.vercel.app/datos.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bitcoin-history.vercel.app/en/data.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin-history.vercel.app/datos.html" />
+  </url>
+  <url>
+    <loc>https://bitcoin-history.vercel.app/en/data.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bitcoin-history.vercel.app/datos.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin-history.vercel.app/datos.html" />
+  </url>
+  <url>
+    <loc>https://bitcoin-history.vercel.app/ciclos.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bitcoin-history.vercel.app/en/cycles.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin-history.vercel.app/ciclos.html" />
+  </url>
+  <url>
+    <loc>https://bitcoin-history.vercel.app/en/cycles.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bitcoin-history.vercel.app/ciclos.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin-history.vercel.app/ciclos.html" />
+  </url>
+  <url>
+    <loc>https://bitcoin-history.vercel.app/precio-bitcoin-2010.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bitcoin-history.vercel.app/precio-bitcoin-2010.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://bitcoin-history.vercel.app/en/bitcoin-price-2010.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin-history.vercel.app/precio-bitcoin-2010.html" />
+  </url>
+  <url>
+    <loc>https://bitcoin-history.vercel.app/en/bitcoin-price-2010.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bitcoin-history.vercel.app/precio-bitcoin-2010.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://bitcoin-history.vercel.app/en/bitcoin-price-2010.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin-history.vercel.app/precio-bitcoin-2010.html" />
+  </url>
+  <url>
+    <loc>https://bitcoin-history.vercel.app/precio-bitcoin-2011.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bitcoin-history.vercel.app/precio-bitcoin-2011.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://bitcoin-history.vercel.app/en/bitcoin-price-2011.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin-history.vercel.app/precio-bitcoin-2011.html" />
+  </url>
+  <url>
+    <loc>https://bitcoin-history.vercel.app/en/bitcoin-price-2011.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bitcoin-history.vercel.app/precio-bitcoin-2011.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://bitcoin-history.vercel.app/en/bitcoin-price-2011.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin-history.vercel.app/precio-bitcoin-2011.html" />
+  </url>
+  <url>
+    <loc>https://bitcoin-history.vercel.app/precio-bitcoin-2012.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bitcoin-history.vercel.app/precio-bitcoin-2012.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://bitcoin-history.vercel.app/en/bitcoin-price-2012.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin-history.vercel.app/precio-bitcoin-2012.html" />
+  </url>
+  <url>
+    <loc>https://bitcoin-history.vercel.app/en/bitcoin-price-2012.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bitcoin-history.vercel.app/precio-bitcoin-2012.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://bitcoin-history.vercel.app/en/bitcoin-price-2012.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin-history.vercel.app/precio-bitcoin-2012.html" />
+  </url>
+  <url>
+    <loc>https://bitcoin-history.vercel.app/precio-bitcoin-2013.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bitcoin-history.vercel.app/precio-bitcoin-2013.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://bitcoin-history.vercel.app/en/bitcoin-price-2013.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin-history.vercel.app/precio-bitcoin-2013.html" />
+  </url>
+  <url>
+    <loc>https://bitcoin-history.vercel.app/en/bitcoin-price-2013.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bitcoin-history.vercel.app/precio-bitcoin-2013.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://bitcoin-history.vercel.app/en/bitcoin-price-2013.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin-history.vercel.app/precio-bitcoin-2013.html" />
+  </url>
+  <url>
+    <loc>https://bitcoin-history.vercel.app/precio-bitcoin-2014.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bitcoin-history.vercel.app/precio-bitcoin-2014.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://bitcoin-history.vercel.app/en/bitcoin-price-2014.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin-history.vercel.app/precio-bitcoin-2014.html" />
+  </url>
+  <url>
+    <loc>https://bitcoin-history.vercel.app/en/bitcoin-price-2014.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bitcoin-history.vercel.app/precio-bitcoin-2014.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://bitcoin-history.vercel.app/en/bitcoin-price-2014.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin-history.vercel.app/precio-bitcoin-2014.html" />
+  </url>
+  <url>
+    <loc>https://bitcoin-history.vercel.app/precio-bitcoin-2015.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bitcoin-history.vercel.app/precio-bitcoin-2015.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://bitcoin-history.vercel.app/en/bitcoin-price-2015.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin-history.vercel.app/precio-bitcoin-2015.html" />
+  </url>
+  <url>
+    <loc>https://bitcoin-history.vercel.app/en/bitcoin-price-2015.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bitcoin-history.vercel.app/precio-bitcoin-2015.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://bitcoin-history.vercel.app/en/bitcoin-price-2015.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin-history.vercel.app/precio-bitcoin-2015.html" />
+  </url>
+  <url>
+    <loc>https://bitcoin-history.vercel.app/precio-bitcoin-2016.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bitcoin-history.vercel.app/precio-bitcoin-2016.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://bitcoin-history.vercel.app/en/bitcoin-price-2016.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin-history.vercel.app/precio-bitcoin-2016.html" />
+  </url>
+  <url>
+    <loc>https://bitcoin-history.vercel.app/en/bitcoin-price-2016.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bitcoin-history.vercel.app/precio-bitcoin-2016.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://bitcoin-history.vercel.app/en/bitcoin-price-2016.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin-history.vercel.app/precio-bitcoin-2016.html" />
+  </url>
+  <url>
+    <loc>https://bitcoin-history.vercel.app/precio-bitcoin-2017.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bitcoin-history.vercel.app/precio-bitcoin-2017.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://bitcoin-history.vercel.app/en/bitcoin-price-2017.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin-history.vercel.app/precio-bitcoin-2017.html" />
+  </url>
+  <url>
+    <loc>https://bitcoin-history.vercel.app/en/bitcoin-price-2017.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bitcoin-history.vercel.app/precio-bitcoin-2017.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://bitcoin-history.vercel.app/en/bitcoin-price-2017.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin-history.vercel.app/precio-bitcoin-2017.html" />
+  </url>
+  <url>
+    <loc>https://bitcoin-history.vercel.app/precio-bitcoin-2018.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bitcoin-history.vercel.app/precio-bitcoin-2018.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://bitcoin-history.vercel.app/en/bitcoin-price-2018.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin-history.vercel.app/precio-bitcoin-2018.html" />
+  </url>
+  <url>
+    <loc>https://bitcoin-history.vercel.app/en/bitcoin-price-2018.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bitcoin-history.vercel.app/precio-bitcoin-2018.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://bitcoin-history.vercel.app/en/bitcoin-price-2018.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin-history.vercel.app/precio-bitcoin-2018.html" />
+  </url>
+  <url>
+    <loc>https://bitcoin-history.vercel.app/precio-bitcoin-2019.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bitcoin-history.vercel.app/precio-bitcoin-2019.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://bitcoin-history.vercel.app/en/bitcoin-price-2019.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin-history.vercel.app/precio-bitcoin-2019.html" />
+  </url>
+  <url>
+    <loc>https://bitcoin-history.vercel.app/en/bitcoin-price-2019.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bitcoin-history.vercel.app/precio-bitcoin-2019.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://bitcoin-history.vercel.app/en/bitcoin-price-2019.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin-history.vercel.app/precio-bitcoin-2019.html" />
+  </url>
+  <url>
+    <loc>https://bitcoin-history.vercel.app/precio-bitcoin-2020.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bitcoin-history.vercel.app/precio-bitcoin-2020.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://bitcoin-history.vercel.app/en/bitcoin-price-2020.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin-history.vercel.app/precio-bitcoin-2020.html" />
+  </url>
+  <url>
+    <loc>https://bitcoin-history.vercel.app/en/bitcoin-price-2020.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bitcoin-history.vercel.app/precio-bitcoin-2020.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://bitcoin-history.vercel.app/en/bitcoin-price-2020.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin-history.vercel.app/precio-bitcoin-2020.html" />
+  </url>
+  <url>
+    <loc>https://bitcoin-history.vercel.app/precio-bitcoin-2021.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bitcoin-history.vercel.app/precio-bitcoin-2021.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://bitcoin-history.vercel.app/en/bitcoin-price-2021.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin-history.vercel.app/precio-bitcoin-2021.html" />
+  </url>
+  <url>
+    <loc>https://bitcoin-history.vercel.app/en/bitcoin-price-2021.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bitcoin-history.vercel.app/precio-bitcoin-2021.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://bitcoin-history.vercel.app/en/bitcoin-price-2021.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin-history.vercel.app/precio-bitcoin-2021.html" />
+  </url>
+  <url>
+    <loc>https://bitcoin-history.vercel.app/precio-bitcoin-2022.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bitcoin-history.vercel.app/precio-bitcoin-2022.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://bitcoin-history.vercel.app/en/bitcoin-price-2022.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin-history.vercel.app/precio-bitcoin-2022.html" />
+  </url>
+  <url>
+    <loc>https://bitcoin-history.vercel.app/en/bitcoin-price-2022.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bitcoin-history.vercel.app/precio-bitcoin-2022.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://bitcoin-history.vercel.app/en/bitcoin-price-2022.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin-history.vercel.app/precio-bitcoin-2022.html" />
+  </url>
+  <url>
+    <loc>https://bitcoin-history.vercel.app/precio-bitcoin-2023.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bitcoin-history.vercel.app/precio-bitcoin-2023.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://bitcoin-history.vercel.app/en/bitcoin-price-2023.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin-history.vercel.app/precio-bitcoin-2023.html" />
+  </url>
+  <url>
+    <loc>https://bitcoin-history.vercel.app/en/bitcoin-price-2023.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bitcoin-history.vercel.app/precio-bitcoin-2023.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://bitcoin-history.vercel.app/en/bitcoin-price-2023.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin-history.vercel.app/precio-bitcoin-2023.html" />
+  </url>
+  <url>
+    <loc>https://bitcoin-history.vercel.app/precio-bitcoin-2024.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bitcoin-history.vercel.app/precio-bitcoin-2024.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://bitcoin-history.vercel.app/en/bitcoin-price-2024.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin-history.vercel.app/precio-bitcoin-2024.html" />
+  </url>
+  <url>
+    <loc>https://bitcoin-history.vercel.app/en/bitcoin-price-2024.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bitcoin-history.vercel.app/precio-bitcoin-2024.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://bitcoin-history.vercel.app/en/bitcoin-price-2024.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin-history.vercel.app/precio-bitcoin-2024.html" />
+  </url>
+  <url>
+    <loc>https://bitcoin-history.vercel.app/precio-bitcoin-2025.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bitcoin-history.vercel.app/precio-bitcoin-2025.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://bitcoin-history.vercel.app/en/bitcoin-price-2025.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin-history.vercel.app/precio-bitcoin-2025.html" />
+  </url>
+  <url>
+    <loc>https://bitcoin-history.vercel.app/en/bitcoin-price-2025.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bitcoin-history.vercel.app/precio-bitcoin-2025.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://bitcoin-history.vercel.app/en/bitcoin-price-2025.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin-history.vercel.app/precio-bitcoin-2025.html" />
+  </url>
+  <url>
+    <loc>https://bitcoin-history.vercel.app/precio-bitcoin-2026.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bitcoin-history.vercel.app/precio-bitcoin-2026.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://bitcoin-history.vercel.app/en/bitcoin-price-2026.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin-history.vercel.app/precio-bitcoin-2026.html" />
+  </url>
+  <url>
+    <loc>https://bitcoin-history.vercel.app/en/bitcoin-price-2026.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="es" href="https://bitcoin-history.vercel.app/precio-bitcoin-2026.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://bitcoin-history.vercel.app/en/bitcoin-price-2026.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bitcoin-history.vercel.app/precio-bitcoin-2026.html" />
   </url>
 </urlset>

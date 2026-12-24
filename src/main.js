@@ -5,7 +5,7 @@ import * as d3 from 'd3';
 import { state } from './modules/state.js';
 import { loadData, fetchLivePrice } from './modules/data.js';
 import { setTranslations, setLanguage, getTranslation, setDatasetMeta } from './modules/i18n.js';
-import { initTheme, setTheme, setStoredTheme, trackEvent } from './modules/utils.js';
+import { initTheme, toggleTheme, trackEvent, getPreferredLanguage } from './modules/utils.js';
 import { initChart, updateChart, resetZoom } from './modules/chart.js';
 import {
     initUI,
@@ -64,7 +64,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const isMobile = window.innerWidth < 768;
         const viewBoxWidth = isMobile ? 400 : 960;
         const viewBoxHeight = 500;
-        const padding = 64; // glass-panel p-8 (arriba + abajo)
+        const padding = 0; // el gráfico ya no vive dentro de una tarjeta con padding
         const innerWidth = container.clientWidth - padding;
         const height = Math.max(420, (innerWidth * viewBoxHeight) / viewBoxWidth + padding);
         container.style.minHeight = `${Math.round(height)}px`;
@@ -78,6 +78,9 @@ document.addEventListener('DOMContentLoaded', function () {
         renderIcons();
     };
     updateThemeButtonIcon(document.documentElement.getAttribute('data-bs-theme'));
+    window.addEventListener('themechange', (event) => {
+        updateThemeButtonIcon(event.detail.theme);
+    });
 
     // Loading
     loadData()
@@ -87,8 +90,7 @@ document.addEventListener('DOMContentLoaded', function () {
             initUI(); // Setup modal etc
 
             // Idioma antes de dibujar: ejes y fechas deben formatearse en el idioma correcto
-            const preferredLang =
-                localStorage.getItem('bitcoinHistoryLang') || (navigator.language.startsWith('es') ? 'es' : 'en');
+            const preferredLang = getPreferredLanguage();
             applyDateLocale(preferredLang);
 
             // Serie de precios para calcular el impacto real de cada evento
@@ -196,10 +198,7 @@ document.addEventListener('DOMContentLoaded', function () {
             d3.select('#lang-en').on('click', () => setLanguage('en', { onLanguageChange }));
 
             themeToggleButton.addEventListener('click', () => {
-                const currentTheme = document.documentElement.getAttribute('data-bs-theme');
-                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-                setTheme(newTheme);
-                setStoredTheme(newTheme);
+                const newTheme = toggleTheme();
                 updateThemeButtonIcon(newTheme);
                 trackEvent('toggle_theme', { theme: newTheme });
             });
@@ -211,7 +210,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 chartContainer.innerHTML = `
                 <div class="text-center py-16">
                     <p class="editorial-label text-bitcoin-orange mb-4">Error</p>
-                    <p class="font-serif italic text-muted-foreground">No se pudieron cargar los datos del gráfico. ${error.message}</p>
+                    <p class="text-base leading-relaxed text-muted-foreground">No se pudieron cargar los datos del gráfico. ${error.message}</p>
                 </div>`;
             }
         });

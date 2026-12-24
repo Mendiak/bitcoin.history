@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="color-scheme" content="light dark" />
+        <script>
+            // Solo para evitar el flash (FOUC) antes de que cargue el módulo JS
+            try {
+                var storedTheme = localStorage.getItem('theme');
+                var theme =
+                    storedTheme === 'light' || storedTheme === 'dark'
+                        ? storedTheme
+                        : matchMedia('(prefers-color-scheme: dark)').matches
+                          ? 'dark'
+                          : 'light';
+                document.documentElement.setAttribute('data-bs-theme', theme);
+                if (storedTheme) document.querySelector('meta[name="color-scheme"]').content = storedTheme;
+            } catch (e) {}
+        </script>
+        <title>Ciclos de mercado de Bitcoin: toros y osos desde 2010 | Bitcoin History</title>
+        <meta
+            name="description"
+            id="meta-description"
+            content="Los ciclos alcistas y bajistas de Bitcoin desde 2010: fechas, duración, rentabilidad y caída máxima de cada fase, sobre el precio real."
+        />
+        <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+        <meta name="author" content="Mikel Aramendia" />
+        <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)" data-theme="dark" />
+        <meta name="theme-color" content="#fbfaf9" media="(prefers-color-scheme: light)" data-theme="light" />
+        <link rel="canonical" href="https://bitcoin-history.vercel.app/ciclos.html" />
+        <link rel="alternate" hreflang="es" href="https://bitcoin-history.vercel.app/ciclos.html" />
+        <link rel="alternate" hreflang="en" href="https://bitcoin-history.vercel.app/en/cycles.html" />
+        <link rel="alternate" hreflang="x-default" href="https://bitcoin-history.vercel.app/ciclos.html" />
+
+        <!-- Google tag (gtag.js) -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-TT8LDGJ0T6"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() {
+                dataLayer.push(arguments);
+            }
+            gtag('js', new Date());
+            gtag('config', 'G-TT8LDGJ0T6');
+        </script>
+
+        <meta property="og:type" content="article" />
+        <meta property="og:site_name" content="Bitcoin History" />
+        <meta property="og:locale" id="og-locale" content="es_ES" />
+        <meta property="og:locale:alternate" id="og-locale-alt" content="en_US" />
+        <meta property="og:url" content="https://bitcoin-history.vercel.app/ciclos.html" />
+        <meta
+            property="og:title"
+            id="og-title"
+            content="Ciclos de mercado de Bitcoin: toros y osos desde 2010 | Bitcoin History"
+        />
+        <meta
+            property="og:description"
+            id="og-description"
+            content="Los ciclos alcistas y bajistas de Bitcoin desde 2010: fechas, duración, rentabilidad y caída máxima de cada fase, sobre el precio real."
+        />
+        <meta property="og:image" content="https://bitcoin-history.vercel.app/assets/images/screenshot.png" />
+        <meta property="og:image:type" content="image/png" />
+        <meta property="og:image:alt" content="Gráfico del precio de Bitcoin con las fases alcistas y bajistas" />
+        <meta property="og:image:width" content="1179" />
+        <meta property="og:image:height" content="914" />
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:url" content="https://bitcoin-history.vercel.app/ciclos.html" />
+        <meta
+            name="twitter:title"
+            id="twitter-title"
+            content="Ciclos de mercado de Bitcoin: toros y osos desde 2010 | Bitcoin History"
+        />
+        <meta
+            name="twitter:description"
+            id="twitter-description"
+            content="Los ciclos alcistas y bajistas de Bitcoin desde 2010: fechas, duración, rentabilidad y caída máxima de cada fase, sobre el precio real."
+        />
+        <meta name="twitter:image" content="https://bitcoin-history.vercel.app/assets/images/screenshot.png" />
+        <meta name="twitter:image:alt" content="Gráfico del precio de Bitcoin con las fases alcistas y bajistas" />
+
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@graph": [
+                    {
+                        "@type": "Article",
+                        "headline": "Los ciclos de Bitcoin, fase a fase",
+                        "description": "Los ciclos alcistas y bajistas de Bitcoin desde 2010: fechas, duración, rentabilidad y caída máxima de cada fase, sobre el precio real.",
+                        "inLanguage": ["es", "en"],
+                        "image": "https://bitcoin-history.vercel.app/assets/images/screenshot.png",
+                        "mainEntityOfPage": "https://bitcoin-history.vercel.app/ciclos.html",
+                        "datePublished": "2026-12-24",
+                        "dateModified": "2026-12-24",
+                        "keywords": ["Bitcoin", "market cycles", "bull market", "bear market", "drawdown"],
+                        "author": {
+                            "@type": "Person",
+                            "name": "Mikel Aramendia",
+                            "url": "https://mendiak.github.io/portfolio/"
+                        },
+                        "publisher": {
+                            "@type": "Person",
+                            "name": "Mikel Aramendia",
+                            "url": "https://mendiak.github.io/portfolio/"
+                        },
+                        "about": { "@type": "Thing", "name": "Bitcoin market cycles" },
+                        "isPartOf": { "@id": "https://bitcoin-history.vercel.app/#website" }
+                    },
+                    {
+                        "@type": "Dataset",
+                        "@id": "https://bitcoin-history.vercel.app/ciclos.html#dataset",
+                        "name": "Ciclos de mercado de Bitcoin (2010–2026)",
+                        "description": "Fases alcistas y bajistas del precio de Bitcoin, con fechas de inicio y fin, etiqueta y descripción en español e inglés.",
+                        "url": "https://bitcoin-history.vercel.app/market-cycles.json",
+                        "creator": {
+                            "@type": "Person",
+                            "name": "Mikel Aramendia",
+                            "url": "https://mendiak.github.io/portfolio/"
+                        },
+                        "license": "https://github.com/Mendiak/bitcoin.history/blob/main/LICENSE",
+                        "isAccessibleForFree": true,
+                        "dateModified": "2026-12-24",
+                        "temporalCoverage": "2010-08-05/2026-12-24",
+                        "spatialCoverage": "Global",
+                        "distribution": [
+                            {
+                                "@type": "DataDownload",
+                                "encodingFormat": "application/json",
+                                "contentUrl": "https://bitcoin-history.vercel.app/market-cycles.json"
+                            }
+                        ]
+                    },
+                    {
+                        "@type": "BreadcrumbList",
+                        "itemListElement": [
+                            {
+                                "@type": "ListItem",
+                                "position": 1,
+                                "name": "Bitcoin History",
+                                "item": "https://bitcoin-history.vercel.app/"
+                            },
+                            {
+                                "@type": "ListItem",
+                                "position": 2,
+                                "name": "Ciclos de mercado",
+                                "item": "https://bitcoin-history.vercel.app/ciclos.html"
+                            }
+                        ]
+                    }
+                ]
+            }
+        </script>
+        <link rel="icon" type="image/png" href="assets/favicon.png" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
+    </head>
+
+    <body id="top" class="selection:bg-bitcoin-orange/30" data-page="cycles">
+        <div class="max-w-6xl mx-auto px-6 sm:px-10 lg:px-16 py-10 sm:py-14 relative min-h-screen">
+            <header class="mb-10">
+                <div id="top-right-controls" class="w-full flex items-center justify-end gap-4 z-50 mb-12">
+                    <div class="flex items-center gap-2 sm:gap-4">
+                        <div class="flex items-center gap-1" role="group" aria-label="Idioma / Language">
+                            <button class="lang-btn" id="lang-es" type="button" lang="es">ES</button>
+                            <button class="lang-btn" id="lang-en" type="button" lang="en">EN</button>
+                        </div>
+                        <button
+                            id="theme-toggle"
+                            type="button"
+                            class="inline-flex h-9 w-9 items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
+                            data-i18n-title="theme"
+                            title="Cambiar Tema"
+                            aria-label="Cambiar Tema"
+                        >
+                            <i data-lucide="sun" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <nav class="mb-10" aria-label="Migas de pan">
+                    <a
+                        href="/"
+                        class="group inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+                    >
+                        <i
+                            data-lucide="arrow-left"
+                            class="w-4 h-4 group-hover:-translate-x-0.5 transition-transform"
+                        ></i>
+                        <span data-i18n-key="backToMain">Volver al gráfico principal</span>
+                    </a>
+                </nav>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end">
+                    <div class="lg:col-span-8">
+                        <p class="editorial-label text-bitcoin-orange mb-3" data-i18n-key="cyclesLabel">Ciclos</p>
+                        <h1
+                            class="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.05] animate-editorial-fade"
+                            data-i18n-key="cyclesTitle"
+                        >
+                            Los ciclos de Bitcoin, fase a fase
+                        </h1>
+                    </div>
+                    <div class="lg:col-span-4 lg:pb-1">
+                        <p class="text-base leading-relaxed text-muted-foreground" data-i18n-key="cyclesSubtitle">
+                            Cada toro y cada oso desde 2010, medido con la misma serie de precios que ves en el
+                            gráfico principal.
+                        </p>
+                    </div>
+                </div>
+            </header>
+
+            <main>
+                <section aria-labelledby="cycles-chart-title">
+                    <div class="mb-4 flex flex-col gap-1">
+                        <h2
+                            id="cycles-chart-title"
+                            class="font-heading text-sm font-semibold text-foreground"
+                            data-i18n-key="cyclesChartTitle"
+                        >
+                            Precio de Bitcoin y fases de mercado
+                        </h2>
+                        <p class="text-xs font-mono text-muted-foreground" data-i18n-key="cyclesChartHint">
+                            Pasa el cursor sobre el gráfico para ver el precio · Verde: fase alcista · Rojo: fase
+                            bajista
+                        </p>
+                    </div>
+                    <div id="cycles-chart" class="min-h-[310px] sm:min-h-[420px]"></div>
+                    <noscript>
+                        <p class="mt-4 text-sm text-muted-foreground">
+                            Activa JavaScript para ver el gráfico de ciclos. Las fases están disponibles como JSON:
+                            <a class="underline" href="/market-cycles.json">market-cycles.json</a> y la serie de
+                            precios en <a class="underline" href="/bitcoin-price-history.json">bitcoin-price-history.json</a>.
+                        </p>
+                    </noscript>
+                </section>
+
+                <div id="cycles-summary" class="grid grid-cols-2 lg:grid-cols-4 gap-6 py-8 my-10 border-y border-border"></div>
+
+                <section aria-labelledby="cycles-table-title">
+                    <div class="max-w-2xl mb-8">
+                        <p class="editorial-label text-bitcoin-orange mb-3" data-i18n-key="cyclesTableLabel">
+                            Fase a fase
+                        </p>
+                        <h2
+                            id="cycles-table-title"
+                            class="text-3xl sm:text-4xl font-heading font-semibold tracking-tight mb-3"
+                            data-i18n-key="cyclesTableTitle"
+                        >
+                            Todas las fases, con números
+                        </h2>
+                        <p class="text-base text-muted-foreground leading-relaxed" data-i18n-key="cyclesTableIntro">
+                            Duración, precio al inicio y al cierre, y variación de cada tramo. Las fechas son las del
+                            ciclo de mercado, no las del halving.
+                        </p>
+                    </div>
+                    <ol id="cycles-list" class="border-t border-border"></ol>
+                    <p class="mt-4 text-xs text-muted-foreground" data-i18n-key="cyclesDataNote">
+                        Precios de cierre diario en USD. La variación compara el primer y el último cierre dentro de
+                        cada fase.
+                    </p>
+                </section>
+
+                <!-- Vuelta al gráfico -->
+                <div class="mt-20 pt-10 pb-4 border-t border-border flex flex-col sm:flex-row sm:items-end justify-between gap-8">
+                    <div>
+                        <p class="editorial-label text-bitcoin-orange mb-3" data-i18n-key="chartSectionLabel">
+                            Gráfico
+                        </p>
+                        <p
+                            class="text-editorial-section font-heading font-semibold tracking-tight mb-2"
+                            data-i18n-key="backToChartTitle"
+                        >
+                            Vuelve al gráfico
+                        </p>
+                        <p class="text-base text-muted-foreground max-w-xl" data-i18n-key="backToChartDescription">
+                            Explora la serie completa de precios y los eventos que marcaron cada ciclo.
+                        </p>
+                    </div>
+                    <a
+                        href="/"
+                        class="group inline-flex h-12 items-center gap-3 px-6 bg-foreground text-background hover:bg-bitcoin-orange hover:text-[#160d02] transition-colors flex-shrink-0"
+                    >
+                        <i data-lucide="arrow-left" class="w-4 h-4 group-hover:-translate-x-0.5 transition-transform"></i>
+                        <span class="text-sm font-medium" data-i18n-key="backToChartCta">Ver el gráfico completo</span>
+                    </a>
+                </div>
+            </main>
+
+            <!-- Footer -->
+            <footer id="site-footer" class="mt-0 border-t border-border pb-10 pt-12" aria-label="Pie de página"></footer>
+        </div>
+
+        <!-- Modal de Glosario (dialog nativo) -->
+        <dialog
+            id="glossaryModal"
+            closedby="any"
+            aria-labelledby="glossaryModalLabel"
+            class="modal-dialog m-auto w-[calc(100%-2rem)] max-w-3xl border-0 bg-transparent p-0 text-left text-foreground"
+        >
+            <div class="flex max-h-[calc(100dvh-2rem)] flex-col overflow-hidden border border-border bg-card text-left">
+                <div class="flex items-center justify-between gap-4 border-b border-border px-6 py-5">
+                    <h2
+                        id="glossaryModalLabel"
+                        class="text-xl font-semibold tracking-tight sm:text-2xl"
+                        data-i18n-key="glossaryTitle"
+                    >
+                        Glosario de Conceptos
+                    </h2>
+                    <button
+                        type="button"
+                        data-modal-close
+                        aria-label="Cerrar"
+                        data-i18n-title="modalClose"
+                        class="-mr-2 inline-flex h-10 w-10 flex-shrink-0 items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
+                    >
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+                <div id="glossaryModalBody" class="min-h-0 overflow-y-auto px-6 py-6"></div>
+                <div class="flex justify-end border-t border-border px-6 py-4">
+                    <button
+                        type="button"
+                        data-modal-close
+                        class="inline-flex h-11 items-center justify-center border border-border px-5 text-sm font-medium text-foreground hover:border-foreground/40 hover:bg-muted transition-colors"
+                        data-i18n-key="modalClose"
+                    >
+                        Cerrar
+                    </button>
+                </div>
+            </div>
+        </dialog>
+
+        <script type="module" src="/src/cycles-main.js"></script>
+    </body>
+</html>

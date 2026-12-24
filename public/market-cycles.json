@@ -4,6 +4,7 @@
     "startDate": "2010-08-05",
     "endDate": "2011-06-09",
     "label": "Primer Bull Run Histórico",
+    "label_en": "First Historical Bull Run",
     "description_es": "El primer gran ciclo alcista. Bitcoin pasó de valer unos pocos céntimos a casi 30 dólares, atrayendo a los primeros adoptantes fuera del círculo criptográfico original.",
     "description_en": "The first major bull cycle. Bitcoin went from being worth a few cents to nearly 30 dollars, attracting the first adopters outside the original cryptographic circle."
   },
@@ -12,6 +13,7 @@
     "startDate": "2011-06-10",
     "endDate": "2011-11-20",
     "label": "Primer Mercado Bajista",
+    "label_en": "First Bear Market",
     "description_es": "Una corrección brutal tras la euforia inicial. El precio cayó un 90%, lo que puso a prueba la paciencia de los primeros inversores por primera vez.",
     "description_en": "A brutal correction following the initial euphoria. The price dropped by 90%, testing the patience of early investors for the first time."
   },
@@ -20,6 +22,7 @@
     "startDate": "2012-11-28",
     "endDate": "2013-12-05",
     "label": "Bull Run de 2013",
+    "label_en": "2013 Bull Run",
     "description_es": "Marcado por el primer halving y la llegada de Mt. Gox. Bitcoin superó los 1.000 dólares por primera vez, ganando atención mediática global.",
     "description_en": "Marked by the first halving and the rise of Mt. Gox. Bitcoin exceeded 1,000 dollars for the first time, gaining global media attention."
   },
@@ -28,6 +31,7 @@
     "startDate": "2013-12-06",
     "endDate": "2015-01-15",
     "label": "Mercado Bajista de 2014-2015",
+    "label_en": "2014–2015 Bear Market",
     "description_es": "Un periodo oscuro dominado por el colapso de Mt. Gox y dudas sobre la seguridad de Bitcoin. Fue un tiempo de construcción técnica silenciosa.",
     "description_en": "A dark period dominated by the collapse of Mt. Gox and doubts about Bitcoin's security. It was a time of silent technical building."
   },
@@ -36,6 +40,7 @@
     "startDate": "2015-01-16",
     "endDate": "2017-12-17",
     "label": "Bull Run de 2017",
+    "label_en": "2017 Bull Run",
     "description_es": "La explosión del mercado retail y las ICOs. Bitcoin rozó los 20.000 dólares y se convirtió en un tema de conversación habitual en todo el mundo.",
     "description_en": "The explosion of the retail market and ICOs. Bitcoin neared 20,000 dollars and became a regular topic of conversation worldwide."
   },
@@ -44,6 +49,7 @@
     "startDate": "2017-12-18",
     "endDate": "2018-12-16",
     "label": "Invierno Cripto de 2018",
+    "label_en": "2018 Crypto Winter",
     "description_es": "Tras la burbuja de las ICOs, el mercado entró en una fase de desilusión. Sin embargo, se sentaron las bases para la infraestructura institucional futura.",
     "description_en": "Following the ICO bubble, the market entered a phase of disillusionment. However, the foundations for future institutional infrastructure were laid."
   },
@@ -52,6 +58,7 @@
     "startDate": "2018-12-17",
     "endDate": "2019-06-27",
     "label": "Mini Bull Run de 2019",
+    "label_en": "2019 Mini Bull Run",
     "description_es": "Una recuperación inesperada impulsada por el interés institucional y el anuncio de proyectos como Libra (Facebook).",
     "description_en": "An unexpected recovery driven by institutional interest and the announcement of projects like Libra (Facebook)."
   },
@@ -60,6 +67,7 @@
     "startDate": "2019-06-28",
     "endDate": "2020-03-17",
     "label": "Corrección y Caída COVID-19",
+    "label_en": "Correction and COVID-19 Crash",
     "description_es": "Una fase de corrección que culminó en el pánico global por la pandemia, donde Bitcoin demostró su resiliencia al recuperarse rápidamente.",
     "description_en": "A correction phase that culminated in the global pandemic panic, where Bitcoin proved its resilience by recovering quickly."
   },
@@ -68,6 +76,7 @@
     "startDate": "2020-03-18",
     "endDate": "2021-11-11",
     "label": "Bull Run de 2021",
+    "label_en": "2021 Bull Run",
     "description_es": "La era de la adopción institucional (Tesla, MicroStrategy) y El Salvador como país pionero. Bitcoin alcanzó nuevos máximos históricos por encima de los 60.000 dólares.",
     "description_en": "The era of institutional adoption (Tesla, MicroStrategy) and El Salvador as a pioneer country. Bitcoin reached new all-time highs above 60,000 dollars."
   },
@@ -76,6 +85,7 @@
     "startDate": "2021-11-12",
     "endDate": "2022-11-22",
     "label": "Mercado Bajista de 2022",
+    "label_en": "2022 Bear Market",
     "description_es": "Marcado por el colapso de Terra/Luna y FTX. Un año duro que limpió el mercado de actores insolventes y reforzó la importancia de la autocustodia.",
     "description_en": "Marked by the collapse of Terra/Luna and FTX. A tough year that cleared the market of insolvent actors and reinforced the importance of self-custody."
   },
@@ -84,6 +94,7 @@
     "startDate": "2022-11-23",
     "endDate": "2024-03-14",
     "label": "Rally Post-FTX y Pre-Halving 2024",
+    "label_en": "Post-FTX Rally and Pre-Halving 2024",
     "description_es": "Recuperación impulsada por la expectativa de los ETFs al contado y el cuarto halving. Bitcoin recuperó su fuerza tras el 'criptoinvierno'.",
     "description_en": "Recovery driven by the anticipation of spot ETFs and the fourth halving. Bitcoin regained its strength after the 'crypto winter'."
   },
@@ -92,6 +103,7 @@
     "startDate": "2024-03-15",
     "endDate": "2024-08-06",
     "label": "Corrección Previa al Halving y Consolidación",
+    "label_en": "Pre-Halving Correction and Consolidation",
     "description_es": "Una fase de 'toma de beneficios' y dudas antes del impacto real de la reducción de oferta. El mercado se preparó para la siguiente fase del ciclo.",
     "description_en": "A 'profit-taking' phase and doubts before the real impact of the supply reduction. The market prepared for the next phase of the cycle."
   },
@@ -100,24 +112,26 @@
     "startDate": "2024-08-07",
     "endDate": "2025-10-06",
     "label": "Bull Run del Ciclo Post-Halving 2024",
+    "label_en": "Post-Halving 2024 Bull Run",
     "description_es": "La fase de expansión típica tras un halving, con una demanda creciente de inversores institucionales a través de los ETFs.",
     "description_en": "The typical expansion phase following a halving, with growing demand from institutional investors through ETFs."
   },
   {
     "type": "bear",
     "startDate": "2025-10-07",
-    "endDate": "2026-02-28",
-    "label": "Mercado Bajista y Corrección de 2026",
-    "description_es": "Un periodo de enfriamiento tras la euforia del ciclo post-halving. El mercado buscó un suelo estable tras los excesos del año anterior.",
-    "description_en": "A cooling-off period following the euphoria of the post-halving cycle. The market sought a stable floor after the previous year's excesses."
+    "endDate": "2026-12-05",
+    "label": "Mercado Bajista de 2025-2026",
+    "label_en": "2025-2026 Bear Market",
+    "description_es": "Tras el máximo de octubre de 2025 en 124.728 $, Bitcoin entró en un mercado bajista prolongado: corrección hasta 58.524 $ en junio, rebotes fallidos y, finalmente, un mínimo de 43.023 $ el 5 de diciembre de 2026, un 65% por debajo del máximo. La incertidumbre macro y el susto cuántico de diciembre marcaron el final de la caída.",
+    "description_en": "After the October 2025 peak at $124,728, Bitcoin entered a prolonged bear market: a correction to $58,524 in June, failed rebounds and, finally, a low of $43,023 on December 5, 2026, 65% below the peak. Macro uncertainty and the December quantum scare marked the end of the decline."
   },
   {
     "type": "bull",
-    "startDate": "2026-03-01",
-    "endDate": "2026-05-02",
-    "label": "Recuperación y Consolidación Actual",
-    "description_es": "El mercado actual muestra una consolidación sólida, con Bitcoin actuando cada vez más como un activo de reserva global.",
-    "description_en": "The current market shows solid consolidation, with Bitcoin increasingly acting as a global reserve asset."
+    "startDate": "2026-12-06",
+    "endDate": "2026-12-24",
+    "label": "Rebote desde el mínimo de diciembre",
+    "label_en": "Rebound from the December Low",
+    "description_es": "Primeros días de recuperación tras el mínimo de 43.023 $: el precio rebotó hasta unos 48.100 $ a finales de diciembre de 2026. Es un rebote incipiente; su continuidad como nuevo ciclo alcista está por confirmar.",
+    "description_en": "First days of recovery after the $43,023 low: the price bounced to around $48,100 in late December 2026. It is an early rebound; whether it becomes a new bull cycle remains to be confirmed."
   }
-
-  ]
+]

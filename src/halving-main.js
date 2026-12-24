@@ -1,5 +1,5 @@
 import './index.css';
-import { initTheme } from './modules/utils.js';
+import { initTheme, toggleTheme, getPreferredLanguage } from './modules/utils.js';
 import { setTranslations, setLanguage } from './modules/i18n.js';
 import { initHalvingInfographic } from './modules/halving.js';
 import { initUI, renderEducationalContent } from './modules/ui.js';
@@ -16,7 +16,7 @@ async function init() {
         initUI(); // Initialize modals and glossary links
         renderEducationalContent(translations); // Initialize footer quote
 
-        const savedLang = localStorage.getItem('bitcoinHistoryLang') || 'es';
+        const savedLang = getPreferredLanguage();
 
         // Setup language switcher
         document.getElementById('lang-es').addEventListener('click', () =>
@@ -47,14 +47,14 @@ async function init() {
         };
 
         themeToggleButton.addEventListener('click', () => {
-            const currentTheme = document.documentElement.getAttribute('data-bs-theme');
-            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-            document.documentElement.setAttribute('data-bs-theme', newTheme);
-            localStorage.setItem('theme', newTheme);
+            const newTheme = toggleTheme();
             updateThemeButtonIcon(newTheme);
         });
 
         updateThemeButtonIcon(document.documentElement.getAttribute('data-bs-theme'));
+        window.addEventListener('themechange', (event) => {
+            updateThemeButtonIcon(event.detail.theme);
+        });
         setLanguage(savedLang, {
             onLanguageChange: () => {
                 initHalvingInfographic();
