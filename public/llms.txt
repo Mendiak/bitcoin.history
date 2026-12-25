@@ -1,6 +1,6 @@
 # Bitcoin History
 
-Interactive archive of Bitcoin's price history (2010-07-17 to 2026-12-24) mapped against the key technological, regulatory and market events that shaped the network. Bilingual Spanish/English.
+Interactive archive of Bitcoin's price history (2010-07-17 to 2026-12-25) mapped against the key technological, regulatory and market events that shaped the network. Bilingual Spanish/English.
 
 ## Pages
 
@@ -29,7 +29,7 @@ Interactive archive of Bitcoin's price history (2010-07-17 to 2026-12-24) mapped
 
 ## Data
 
-- Price series: 5993 daily BTC/USD closes from 2010-07-17 to 2026-12-24, sourced from Kaggle, Bitcoinity and Coinbase (daily cron update at 03:17 UTC). Raw JSON: `/bitcoin-price-history.json`.
+- Price series: 5994 daily BTC/USD closes from 2010-07-17 to 2026-12-25, sourced from Kaggle, Bitcoinity and Coinbase (daily cron update at 03:17 UTC). Raw JSON: `/bitcoin-price-history.json`.
 - Event dataset: 61 documented milestones with category, date and bilingual descriptions, each with sources: `/events.json`.
 - Market cycles: 15 curated phases: `/market-cycles.json`.
 - Full index: `/sitemap.xml`.
